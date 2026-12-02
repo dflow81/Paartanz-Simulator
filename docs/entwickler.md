@@ -119,9 +119,13 @@ Lenkt die Engine das Paar vom Rand weg (Zusatzdrehung `extra` je Schritt des Her
 
 `WAND` in `js/engine.js` (`an`, `start`: `W`/`DW`/`LOD`, Gewichte `kv`, `kb`, `ko`). Für Tänze in `FORTSCHREITEND` startet das Paar mit `startWand(i)` an der langen Seite (weitere Paare an den Seiten C und B). In `simulate()` bewertet die Raumlenkung dann statt der Nähe zur Mitte das Vorankommen entlang `lodVon(p)` (Tanzrichtung der nächsten Wand), den Abstand zur Bahn `BAHN()` und den kleinsten Partnerabstand in der nächsten Figur. **Ballsaal:** `simulate(blocks,{andere:[…]})` bewertet bei der Lenkung zusätzlich den Abstand zu den Wegen anderer Paare (`WAND.ka`); `startWand(i,F,n)` verteilt n Paare gleichmäßig auf der Bahn. **Eckfiguren:** `ECKFIGUR` je Tanz, `eckBlock()` schiebt vor der nächsten Figur eine passende ein, wenn die Wand voraus näher als `ECK_ABST` ist (einmal je Ecke, `letzteEcke`). Die App schaltet das über `#wandOn`/`#wandStart`/`#eckeOn` ein (gespeichert unter `tanzsim_wand`); die Node-Tests rechnen ohne, außer dem eigenen Test dafür.
 
+## Bogenweg der Dame
+
+`bogenweg()` (am Ende von `simBlock`) prüft jeden Schritt der Dame: Führt ihr Weg (Fuß `from→to`, Gewicht `supB→supA`) näher als `BOGEN.r` an der Position des Herrn zur Schrittmitte vorbei, bekommt der Schritt einen Wegpunkt `via`/`supVia` im Abstand `BOGEN.w`; `evalRaw` folgt dann einer Kurve durch diesen Punkt.
+
 ## Offene Folgeaufgaben
 
 - Figurgenaue Technikdaten: Belegt sind 72 Figuren (`TECHNIK_DATEN`), alle übrigen Technikangaben sind abgeleitet.
 - 54 Figuren sind in `figuren/quellen.js` mit der Quelle abgeglichen (18 Latein, 36 Standard). Noch schematisch: 85 Figuren, darunter Windmill, Curly Whip, Chugging, Stalking Walks, Catapult (Jive), Plait, Rolling off the Arm, Three Step Turn, Contra Bota Fogos, Samba Locks, Criss Cross Voltas (Samba), Sixteen, Grand Circle, La Passe, Spanish Lines, Fregolina, Syncopated Separation (Paso), Sliding Doors, Three Alemanas, Continuous Hip Twist, Opening Out from Reverse Top (Rumba), Turkish Towel, Chase, Hip Twist Spiral (Cha-Cha). Gründe: Die Quelltabellen sind dort in sich widersprüchlich (Drehungen von Herr und Dame passen nicht zusammen, derselbe Fuß zweimal), oder die Figur beginnt in Promenade, Tandem oder Kontra-Stellung, die die Engine bei eigenen Damenschritten nicht als Anfangsstellung kennt.
-- Engine: Beim Wechsel aus Seit- oder Hinterstellung (Spanish Lines, Catapult, La Passe) geht die gegengleiche Dame geradlinig statt im Bogen um den Herrn herum; diese Figuren bleiben deshalb schematisch.
+- La Passe (Paso Doble) bleibt schematisch: die Dame umrundet den Herrn mit 16 Schritten zu dicht.
 - Weitere Figuren der Abgleichliste: siehe `docs/figurenluecken.md` (mit Gründen bei bewusst offen gelassenen Figuren).

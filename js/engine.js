@@ -186,6 +186,7 @@ function startWand(i=0,F,n=1){ const st=F&&START_LOD.has(F.dance)?'LOD':WAND.sta
   const [x,z]=seiten[k][1](r), lod=seiten[k][2];
   return startH(x,z,lod-(st==='W'?Math.PI/2:st==='DW'?Math.PI/4:0)); }
 function simBlock(b,H,D,beat,extra,hs,ds){
+  const hs0=hs.length, ds0=ds.length;   // für den Bogenweg der Dame (Ende der Funktion)
   const F=b.F, sty=styleOf(F.dance), c0=parseInt(F.steps[0].c);
   // Takt: Die Figur beginnt auf Zählzeit c0 (z. B. Cha-Cha auf „2“), betont wird die „1“ jedes Takts
   const meta={fig:figTitle(F),item:b.item,rep:b.rep,reps:b.reps,sty,name:F.name,blockStart:beat,meter:taktVon(F.dance),off:c0>0?c0-1:0};
@@ -273,6 +274,7 @@ function simBlock(b,H,D,beat,extra,hs,ds){
   const end=Math.max(tH,tD);
   if(end-tH>1e-6) hs.push(Object.assign(doStep(H,{f:'L',dir:'halt',c:''},sty,tH,end-tH),meta,{hold:H.hold,holdPrev:H.hold}));
   if(end-tD>1e-6) ds.push(Object.assign(doStep(D,{f:'L',dir:'halt',c:''},sty,tD,end-tD),meta));
+  bogenweg(hs,ds,hs0,ds0);
   return {end,out:Math.max(out,outside(pairCtr(H,D)))};
 }
 /* Eckfiguren (Wandmodus): Kommt das Paar an eine Ecke, wird vor der nächsten Figur eine Figur mit Linksdrehung eingeschoben,
@@ -289,6 +291,22 @@ function eckBlock(prevF,nextF,p0,figs){
     return {F:{...C,name:'Ecke: '+C.name},rep:1,reps:1,ecke:lod.join()}; }
   return null;
 }
+/* Bogenweg: Führt der Weg der Dame (Fuß und Körpergewicht) näher als BOGEN.r am Herrn vorbei, geht sie in einem Bogen um ihn herum
+   statt durch ihn hindurch (Wegpunkt seitlich am Herrn im Abstand BOGEN.w). evalRaw folgt dann einer Kurve durch diesen Punkt. */
+const BOGEN={r:.3,w:.36};   // r: ab diesem Abstand zum Herrn wird ausgewichen, w: Abstand des Wegpunkts
+function wegpunkt(a,b,m){ const ab=sub(b,a), l2=dot(ab,ab); if(l2<1e-6) return null;
+  const t=clamp(dot(sub(m,a),ab)/l2,0,1), q=add(a,ab.map(x=>x*t)), v=sub(q,m), d=Math.hypot(v[0],v[1]);
+  if(d>=BOGEN.r||t<.05||t>.95) return null;
+  const n=d>1e-3?v.map(x=>x/d):[-ab[1]/Math.sqrt(l2),ab[0]/Math.sqrt(l2)];   // genau durch die Mitte: zur Seite ausweichen
+  return add(m,n.map(x=>x*BOGEN.w)); }
+function bogenweg(hs,ds,hs0,ds0){
+  if(hs.length<=hs0) return;
+  for(let i=ds0;i<ds.length;i++){ const s=ds[i]; if(!s.from||!s.to||s.kind==='halt') continue;
+    const m=evalRaw(hs,s.start+s.d*.5).sup;
+    const w=wegpunkt(s.supB,s.supA,m); if(w) s.supVia=w;
+    const f=wegpunkt(s.from,s.to,m); if(f) s.via=f; }
+}
+const durch=(a,b,w,t)=>{ const c=add(w.map(x=>2*x),add(a,b).map(x=>-.5*x)), q=1-t; return [a[0]*q*q+2*c[0]*q*t+b[0]*t*t,a[1]*q*q+2*c[1]*q*t+b[1]*t*t]; };   // Kurve von a nach b durch w (bei t = ½)
 function simulate(blocks,st){
   const H=structuredClone(st.H), F0=blocks[0].F;
   const D=st.D?structuredClone(st.D):startD(H,styleOf(F0.dance),HOLDS[F0.steps[0].hold]?F0.steps[0].hold:'zu');
@@ -350,7 +368,7 @@ function evalRaw(steps,tb){
   for(let k=0;k<steps.length;k++) if(tb<steps[k].start+steps[k].d){i=k;break;}
   const s=steps[i], u=clamp((tb-s.start)/s.d,0,1), ue=Math.min(1,u/s.fe), ef=ease(ue), bump=Math.sin(Math.PI*ue), e=ease(u);
   const wt=sm((u-.25*s.fe)/(Math.min(1,s.fe+.3)-.25*s.fe));      // Gewichtsübertragung folgt dem Fuß
-  let p=lerp(s.from,s.to,ef), lift=0, pitch=s.pit[0]*(1-sm(ue/.5))+s.pit[2]*sm((ue-.5)/.5);
+  let p=s.via?durch(s.from,s.to,s.via,ef):lerp(s.from,s.to,ef), lift=0, pitch=s.pit[0]*(1-sm(ue/.5))+s.pit[2]*sm((ue-.5)/.5);
   if(s.kind==='halt') pitch=s.pit[0];
   else if(s.kind==='step'){ lift=(s.dist>.03?s.sty.lift+s.dist*.05:.01)*bump;
     pitch+=s.pit[1]*sm((ue-.45)/.55)*(1-sm((u-s.fe)/Math.max(.08,Math.min(.25,1-s.fe)))); }
@@ -359,6 +377,6 @@ function evalRaw(steps,tb){
   const feet={};
   feet[s.f]={p,lift,pitch,yaw:mix(s.yaw[0],s.yaw[1],ef)};
   feet[s.o]={p:s.other,lift:0,pitch:mix(s.opit[0],s.opit[1],sm((wt-.3)/.7)),yaw:mix(s.oyaw[0],s.oyaw[1],e)};
-  return {feet,sup:lerp(s.supB,s.supA,wt),side:mix(s.sideB,s.sideA,wt),h:mix(s.hB,s.hA,e),
+  return {feet,sup:s.supVia?durch(s.supB,s.supA,s.supVia,wt):lerp(s.supB,s.supA,wt),side:mix(s.sideB,s.sideA,wt),h:mix(s.hB,s.hA,e),
     rise:mix(s.rise[0],s.rise[1],s.late?sm((u-.45)/.55):sm(u)),idx:i,step:s,u};
 }

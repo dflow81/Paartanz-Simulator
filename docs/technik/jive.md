@@ -762,18 +762,28 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/miami_special.html
 
 ## Catapult (Dame wird hinaus- und zurückgeschleudert)
 
+Quelle: http://dance.djurredeboer.nl/latin/jive/catapult.html
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 | 2 | 2 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 3 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  | ● | LOD | – |
+| 3 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 | 4 | a | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 5 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 6 | 5 | R | R / L | BF |  |  | ● | ● | – | – |  | ● | gegen LOD | – |
-| 7 | a | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 8 | 6 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 5 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 6 | 1 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 7 | a | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 8 | 2 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 9 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 10 | 4 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 11 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 12 | a | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 13 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 14 | 3 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 15 | a | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 16 | 4 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 
 **Dame**
 
@@ -784,9 +794,17 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/miami_special.html
 | 3 | 3 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 | 4 | a | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 | 5 | 4 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 6 | 5 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 6 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 | 7 | a | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 8 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
+| 8 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 9 | 3 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 10 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 11 | 1 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 12 | a | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 13 | 2 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 14 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  |  | W | – |
+| 15 | a | R | R / L | BF |  |  | ● | ● | – | – |  |  | DW gegen LOD | – |
+| 16 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Stalking Walks
 

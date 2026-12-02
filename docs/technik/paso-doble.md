@@ -512,33 +512,27 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/twist_turn.html
 | 7 | 7 | L | L / R | B/BF |  |  | ● | ● | – | – |  |  | W | – |
 | 8 | 8 | R | R / L | B/BF |  |  | ● | ● | – | – |  |  | W | – |
 
-## Spanish Lines
+## Spanish Lines †
+
+Quelle: http://dance.djurredeboer.nl/latin/paso/spanish_lines.html
 
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 2 | 2 | L | L / R | HF | ● |  |  | ● | – | – |  |  | LOD | – |
-| 3 | 3 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 4 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 5 | 5 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 6 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 7 | 7 | R | R / L | BF |  |  | ● | ● | – | – |  |  | LOD | – |
-| 8 | 8 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
+| 1 | 1 | R | R / L | HF | ● |  |  | ● | – | – |  | ● | LOD | – |
+| 2 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | DW | – |
+| 3 | 3 | R | R / L | BF |  |  | ● | ● | – | – | ● |  | gegen LOD | – |
+| 4 | 4 | L | R / L | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 **Dame**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 2 | 2 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 3 | 3 | L | L / R | HF | ● |  |  | ● | – | – | ● |  | LOD | – |
-| 4 | 4 | R | R / L | HF | ● |  |  | ● | – | – | ● |  | gegen LOD | – |
-| 5 | 5 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 6 | 6 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 7 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
-| 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
+| 1 | 1 | L | L / R | HF | ● |  |  | ● | – | – |  | ● | C | – |
+| 2 | 2 | R | R / L | BF |  |  | ● | ● | – | – |  |  | DC gegen LOD | – |
+| 3 | 3 | L | L / R | BF |  |  | ● | ● | – | – | ● |  | W | – |
+| 4 | 4 | R | L / R | T |  | ● |  |  | – | – |  |  | W | – |
 
 ## Coup de Pique †
 

@@ -403,14 +403,14 @@ Stand: 560 Figuren in 32 Tänzen.
 | Windmill | 3 | ★★★ | Effekt und Variation | 1 2 3 a 4 5 a 6 (6) | L→R / R→L | beide Hände | 28: Grundschritt in offener Haltung, Grundschritt in offener Haltung, Windmill | vorhanden, schematisch |
 | Stop and Go (Dame dreht ein, Stopp, dreht aus) | 3 | ★★★★★ | Platz- und Positionswechsel | 1 2 3 a 4 5 6 7 a 8 (8) | L→R / R→L | Hand L–R | 28: American Spin, Stop and Go, Link | neu, vereinfacht |
 | Spanish Arms | 3 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 a 4 1 a 2 3 4 1 a 2 3 a 4 (12) | L→R / R→L | beide Hände | 28: Grundschritt in offener Haltung, Grundschritt in offener Haltung, Windmill | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/spanish_arms.html) |
-| Rolling off the Arm | 3 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 a 4 1 2 3 a 4 (8) | L→R / R→L | Hand R–L | 28: Rolling off the Arm, Miami Special, Grundschritt | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/rolling_off_arm.html) |
+| Rolling off the Arm | 3 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 a 4 1 2 3 a 4 (8) | L→R / R→L | Hand R–L | 28: Rolling off the Arm, Miami Special, Catapult | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/rolling_off_arm.html) |
 | Curly Whip | 4 | ★★★★ | Drehung | 1 2 3 a 4 5 6 7 a 8 (8) | L→R / R→L | geschlossen | 28: Grundschritt, Grundschritt mit Linksdrehung, Kicks am Platz | vorhanden, schematisch |
 | Toe Heel Swivels | 4 | ★★★★★ | Effekt und Variation | 1 2 3 4 1 3 4 1 3 4 1 2 3 4 (16) | L→R / R→L | beide Hände → Promenade | 28: Fallaway Rock, Grundschritt, Grundschritt mit Linksdrehung | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/toe_heel.html) |
 | Simple Spin (Dame dreht ganz rechts) | 4 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 (2) | L→R / R→L | ohne → Hand L–R | 28: American Spin, Stop and Go, Link | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/simple_spin.html) |
 | Miami Special | 4 | ★★★★★ | Platz- und Positionswechsel | 1 2 3 a 4 1 a 2 (6) | L→R / R→L | Hand R–L → Hand L–R | 28: American Spin, Stop and Go, Link | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/miami_special.html) |
 | Chugging | 5 | ★ | Effekt und Variation | 1 2 3 4 5 6 (6) | L→R / R→L | beide Hände | 28: Grundschritt in offener Haltung, Grundschritt in offener Haltung, Windmill | vorhanden, schematisch |
 | Stalking Walks | 5 | ★★ | Effekt und Variation | 1 2 3 4 5 a 6 7 a 8 (8) | L→R / R→L | Hand L–R | 28: American Spin, Stop and Go, Link | vorhanden, schematisch |
-| Catapult (Dame wird hinaus- und zurückgeschleudert) | 5 | ★★★★★ | Platz- und Positionswechsel | 1 2 3 a 4 5 a 6 (6) | L→R / R→L | Hand L–R | 28: American Spin, Stop and Go, Link | vorhanden, schematisch |
+| Catapult (Dame wird hinaus- und zurückgeschleudert) | 5 | ★★★★★ | Platz- und Positionswechsel | 1 2 3 a 4 1 a 2 3 4 1 a 2 3 a 4 (12) | L→R / R→L | Hand R–L | 28: Rolling off the Arm, Miami Special, Catapult | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/jive/catapult.html) |
 
 ## Paso Doble
 
@@ -421,7 +421,7 @@ Stand: 560 Figuren in 32 Tänzen.
 | Linksdrehung am Platz | 1* | ★★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
 | Rechtsdrehung am Platz | 1* | ★★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
 | Appell und Attacke | 2 | ★ | Effekt und Variation | 1 2 3 4 (4) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
-| Ecart (Appell, vor, seit, kreuzen) | 2 | ★ | Promenade und offene Figuren | 1 2 3 4 (4) | R→L / L→R | geschlossen → Promenade | 24: Grand Circle, Coup de Pique, Sur Place | vorhanden |
+| Ecart (Appell, vor, seit, kreuzen) | 2 | ★ | Promenade und offene Figuren | 1 2 3 4 (4) | R→L / L→R | geschlossen → Promenade | 24: Grand Circle, Spanish Lines, Coup de Pique | vorhanden |
 | Sur Place (am Platz) | 2 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
 | Grundschritt vorwärts | 2 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
 | Chassés nach rechts | 2 | ★★ | Verbindung und Wechsel | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
@@ -433,9 +433,9 @@ Stand: 560 Figuren in 32 Tänzen.
 | Banderillas (am Platz mit Kicks) | 3 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden |
 | La Passe | 3 | ★★★ | Promenade und offene Figuren | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden, schematisch |
 | Grand Circle | 3 | ★★★★ | Drehung | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | Promenade → geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden, schematisch |
-| Twist Turn | 3 | ★★★★★ | Drehung | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen → Promenade | 24: Grand Circle, Coup de Pique, Sur Place | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/paso/twist_turn.html) |
-| Spanish Lines | 3 | ★★★★★ | Effekt und Variation | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden, schematisch |
-| Flamenco Taps | 4 | ★★ | Effekt und Variation | 1 2 & 3 4 (4) | L→R / R→L | ohne | 18: Flamenco Taps, Sur Place, Appell und Attacke | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html) |
+| Spanish Lines | 3 | ★★★★ | Effekt und Variation | 1 2 3 4 (4) | R→R / L→L | Promenade → Hand L–R | 17: Sur Place, Appell und Attacke, Linksdrehung am Platz | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/paso/spanish_lines.html) |
+| Twist Turn | 3 | ★★★★★ | Drehung | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen → Promenade | 24: Grand Circle, Spanish Lines, Coup de Pique | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/paso/twist_turn.html) |
+| Flamenco Taps | 4 | ★★ | Effekt und Variation | 1 2 & 3 4 (4) | L→R / R→L | ohne | 17: Flamenco Taps, Sur Place, Appell und Attacke | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html) |
 | Syncopated Separation | 4 | ★★★ | Platz- und Positionswechsel | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden, schematisch |
 | Coup de Pique | 4 | ★★★★ | Effekt und Variation | 1 2 3 & 4 (4) | R→L / L→R | Promenade → geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden, [Quelle](http://dance.djurredeboer.nl/latin/paso/coup_de_pique.html) |
 | Farol | 4 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 4 5 6 7 8 (8) | R→L / L→R | geschlossen | 24: Sur Place, Grundschritt vorwärts, Grundschritt rückwärts | vorhanden, schematisch |

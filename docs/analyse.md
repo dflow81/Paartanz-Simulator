@@ -143,8 +143,10 @@ Dubletten wurden nicht gelöscht, weil gespeicherte eigene Folgen auf diese Figu
 - Jive – Toe Heel Swivels: http://dance.djurredeboer.nl/latin/jive/toe_heel.html
 - Jive – Simple Spin (Dame dreht ganz rechts): http://dance.djurredeboer.nl/latin/jive/simple_spin.html
 - Jive – Miami Special: http://dance.djurredeboer.nl/latin/jive/miami_special.html
+- Jive – Catapult (Dame wird hinaus- und zurückgeschleudert): http://dance.djurredeboer.nl/latin/jive/catapult.html
 - Paso Doble – Separation: http://dance.djurredeboer.nl/latin/paso/separation.html
 - Paso Doble – Twist Turn: http://dance.djurredeboer.nl/latin/paso/twist_turn.html
+- Paso Doble – Spanish Lines: http://dance.djurredeboer.nl/latin/paso/spanish_lines.html
 - Paso Doble – Coup de Pique: http://dance.djurredeboer.nl/latin/paso/coup_de_pique.html
 - Paso Doble – Flamenco Taps: http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html
 - Langsamer Walzer – Fallaway Whisk: https://www.dancecentral.info/ballroom/international-style/waltz/fallaway-whisk (Darstellung schematisch)

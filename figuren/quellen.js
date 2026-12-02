@@ -221,6 +221,27 @@ for(const [id,pfad] of Object.entries({b_w_otelemark:'waltz/open_telemark',b_w_w
 INFO.b_w_rpivot=[2,'dreh','Reverse Pivot: nach den ersten drei Schritten der Linksdrehung auf „&“ ein kleiner Schritt rück in CBMP mit ½ Linksdrehung auf dem Ballen. Endet vorwärts, bereit für die nächste Linksdrehung.'];
 
 
+
+/* ---------- Paso Doble: Spanish Lines (Silber, Grundform in Inverted CPP) – beginnt in der Promenade; mit Bogenweg der Dame umsetzbar ---------- */
+tanz('Paso Doble',120,{
+  b_pd_spanish:['Spanish Lines',[S('R','kreuz',15,1,'1',0,'prom'),S('L','seit',15,1,'2',-45,'LR'),S('R','rueck',15,1,'3',-135,'LR'),tip(S('L','tap',10,1,'4',0,'LR'),'Spanische Linie: linker Fuß vor ohne Gewicht, Knie gebeugt')],
+    [S('L','kreuz',15,1,'1'),S('R','seit',15,1,'2',45),S('L','rueck',15,1,'3',135),S('R','tap',10,1,'4')]],
+});
+belegt('b_pd_spanish','latin/paso/spanish_lines.html');
+
+
+/* ---------- Mit Bogenweg der Dame umsetzbar: Jive Catapult (La Passe bleibt schematisch: die Dame umrundet den Herrn zu dicht) ---------- */
+{ const chs=(f,dir,len,c1,c2,t=0,h,dir2=dir)=>[S(f,dir,len,.75,c1,0,h),S(f==='L'?'R':'L','schliessen',0,.25,'a',0,h),S(f,dir2,len,1,c2,t,h)];
+tanz('Jive',150,{
+  /* Catapult (rechts in rechts, hier Hand R–L): Die Dame geht am Herrn vorbei in den Tandem vor ihm, Rock im Tandem, dann dreht sie ganz rechts und kommt zurück */
+  b_j_catapult:['Catapult (Dame wird hinaus- und zurückgeschleudert)',[S('L','rueck',20,1,'1',0,'RL'),S('R','platz',0,1,'2',0,'RL'),...chs('L','vor',8,'3','4',0,'RL'),...chs('R','vor',8,'1','2',0,'schatten'),
+    tip(S('L','vor',15,1,'3',0,'schatten'),'Checked Forward Walk mit Fußgleiten'),S('R','seit',15,1,'4',0,'schatten'),...chs('L','seit',8,'1','2',0,'RL'),...chs('R','vor',8,'3','4',0,'RL')],
+    [S('R','rueck',20,1,'1'),S('L','platz',0,1,'2'),S('R','vor',40,.75,'3'),S('L','schliessen',0,.25,'a'),tip(S('R','vor',50,1,'4',180),'Catapult: die Dame geht am Herrn vorbei in den Tandem hinter ihm'),
+     S('L','diagRueck',34,.75,'1'),S('R','schliessen',0,.25,'a'),S('L','diagRueck',34,1,'2'),S('R','rueck',20,1,'3'),S('L','platz',0,1,'4'),
+     S('R','vor',20,.75,'1'),S('L','schliessen',0,.25,'a'),tip(S('R','vor',15,1,'2',-360),'… dreht ganz rechts und kommt zurück'),S('L','vor',10,.75,'3',-90),S('R','platz',0,.25,'a',-45),S('L','rueck',10,1,'4',-45)]],
+});
+BUILTIN.b_j_catapult.ganz=true; belegt('b_j_catapult','latin/jive/catapult.html'); }
+
 /* Fußarbeit aus den Schritttabellen der Quelle (B = Ballen, F = flach, H = Ferse, T = Spitze, W = ganzer Fuß, i/e = Innenkante) */
 const fw=(id,H,D=H)=>{ const z=x=>x.split(' ').map(y=>y.replace(/-/g,' ')); TECHNIK_DATEN[id]={H:{fuss:z(H)},D:{fuss:z(D)}}; };
 fw('b_j_toeheel','BF BF T H BF T H BF T H BF T H BF');
@@ -236,6 +257,7 @@ fw('b_sa_nroll','HF B BF BF B BF');
 fw('b_pd_sep','WF HF HB B B B B BF','WF BF BF B B B B BF');
 fw('b_pd_twist','WF HF HF BF B B-beider-Füße,-dann-F B/BF B/BF','WF HF HF HF HF HB,-dann-F B/BF B/BF');
 fw('b_pd_coup','i/e-T T BF B B');
+fw('b_pd_spanish','HF BF BF T','HF BF BF T');
 fw('b_w_fwhisk','TH TH TH','HT TH TH');
 
 /* Standard: Fußarbeit nach BallroomGuide (Herr; Dame) */

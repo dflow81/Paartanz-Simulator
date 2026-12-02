@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 2026-12-02: Bogenweg der Dame
+
+- Engine: Führt der Weg der Dame näher als 30 cm am Herrn vorbei, geht sie in einem Bogen um ihn herum (Fuß und Körpergewicht folgen einer Kurve), statt durch ihn hindurch. In der Bibliothek sinken enge Stellen unter 25 cm von 76 auf 52 Figurenpaare.
+- Damit nach der Quelle umgesetzt: **Paso Doble Spanish Lines** (mindestens 28 cm Abstand, vorher 4–12 cm) und **Jive Catapult** (die Dame geht am Herrn vorbei in den Tandem hinter ihm). La Passe bleibt schematisch (die Dame umrundet den Herrn zu dicht).
+
 ## 2026-12-02: Eckfiguren, Generator für die Wand, Ballsaal, Übung Ausrichtung
 
 - **Übung Ausrichtung** (Profi-Bereich): Die Wiedergabe hält am Anfang jeder Figur an, du wählst, wohin der Herr schaut (in Tanzrichtung, diagonal zur Mitte, zur Mitte … zur Wand, diagonal zur Wand); die App zeigt richtig oder falsch, die richtige Antwort und den Punktestand und tanzt weiter.
