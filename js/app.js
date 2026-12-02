@@ -30,10 +30,10 @@ const updBpm=()=>{$('speedv').textContent=speedEl.value; $('bpmv').textContent=s
 speedEl.oninput=updBpm;
 /* An der Wand entlang in Tanzrichtung: Einstellung merken (Standard: an, Start mit Blick zur Wand) */
 WAND.an=true; try{ Object.assign(WAND,JSON.parse(localStorage.getItem('tanzsim_wand'))||{}); }catch(e){}
-$('wandOn').checked=WAND.an; $('wandStart').value=WAND.start;
-$('wandOn').onchange=$('wandStart').onchange=()=>{ WAND.an=$('wandOn').checked; WAND.start=$('wandStart').value; $('wandStart').disabled=!WAND.an;
-  try{ localStorage.setItem('tanzsim_wand',JSON.stringify({an:WAND.an,start:WAND.start})); }catch(e){} if(src) setSource(src); };
-$('wandStart').disabled=!WAND.an;
+$('wandOn').checked=WAND.an; $('wandStart').value=WAND.start; $('eckeOn').checked=WAND.ecke!==false;
+$('wandOn').onchange=$('wandStart').onchange=$('eckeOn').onchange=()=>{ WAND.an=$('wandOn').checked; WAND.start=$('wandStart').value; WAND.ecke=$('eckeOn').checked; $('wandStart').disabled=$('eckeOn').disabled=!WAND.an;
+  try{ localStorage.setItem('tanzsim_wand',JSON.stringify({an:WAND.an,start:WAND.start,ecke:WAND.ecke})); }catch(e){} if(src) setSource(src); };
+$('wandStart').disabled=$('eckeOn').disabled=!WAND.an;
 $('room').onchange=()=>{ const [w,d]=$('room').value.split('x').map(Number); buildRoom(w,d); if(src) setSource(src); };
 const playBtn=$('play');
 const setPlaying=p=>{playing=p;stepTarget=null;playBtn.textContent=p?'⏸ Pause':'▶ Start';};

@@ -172,6 +172,10 @@ test('Annemarie-Polka: 16 Zählzeiten, beide gleiche Füße, Dame bleibt nah (20
     for(let b=0;b<t.total;b+=.25){ const a=evalRaw(t.H,b),d=evalRaw(t.D,b), x=Math.hypot(a.sup[0]-d.sup[0],a.sup[1]-d.sup[1]); mn=Math.min(mn,x); mx=Math.max(mx,x); const p=[(a.sup[0]+d.sup[0])/2,(a.sup[1]+d.sup[1])/2], w=Math.atan2(p[1],p[0]); if(pa!==null){ let dw=w-pa; if(dw>Math.PI) dw-=2*Math.PI; if(dw<-Math.PI) dw+=2*Math.PI; ang+=dw; } pa=w; }
     if(mn<.18||mx>.7) bad.push((an?'Wand':'Mitte')+': Abstand '+mn.toFixed(2)+'–'+mx.toFixed(2)); if(an&&ang>-1.5) bad.push('nur '+Math.round(-ang*57.3)+'° in Tanzrichtung'); }
   WAND.an=false; return bad; })()`)));
+test('Eckfiguren: an der Wand werden an Ecken passende Figuren eingeschoben (Fuß und Haltung stimmen)',()=>liste(R(`(()=>{ const bad=[]; WAND.an=true; WAND.ecke=true; WAND.start='W';
+  for(const k of ['k_quick1','k_tango2','s_foxtrott4']){ lastSteer=0; const s=DEFAULT_SEQS[k], t=simulate(flatten({items:[].concat(s.items,s.items,s.items)}),{H:startWand(0,BUILTIN[s.items[0].fig])});
+    const n=new Set(t.H.filter(x=>/Ecke:/.test(x.fig||'')).map(x=>x.blockStart)).size; if(!n) bad.push(k+': keine Eckfigur'); if(t.H.concat(t.D).some(x=>x.warn)) bad.push(k+': Fußfehler'); }
+  WAND.an=false; return bad; })()`)));
 test('Salsa-Kursfolgen bleiben im kubanischen Stil',()=>liste(R(`['k_salsa1','k_salsa2','k_salsa3'].flatMap(k=>DEFAULT_SEQS[k].items.filter(i=>!['b_s_rueckb','b_s_dile','b_s_ench','b_s_vacilala','b_s_sombrero','b_s_kreuzgs','b_s_setenta','b_s_kentucky','b_s_adios','b_s_tumba','b_s_montana'].includes(i.fig)).map(i=>k+': '+i.fig))`)));
 test('bestehendes Profil mit eigener Folge bekommt die neuen Vorlagen dazu',()=>{ const alt={figures:{},seqs:{s_eigen:{name:'Meine',bpm:100,items:[{fig:'b_d_gs',rep:1}]},s_walzer:{name:'geändert',bpm:90,items:[{fig:'b_w_box',rep:3}]}},seen:['s_walzer','s_eigen']};
   const c2=ladeAlles(alt), r=lauf(c2,`[!!user.seqs.s_eigen, user.seqs.s_walzer.name, !!user.seqs.k_slowfox1, !!user.seqs.k_salsa2, user.seen.includes('k_quick1')]`); return r.join()==='true,geändert,true,true,true'||r.join(); });

@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 2026-12-02: Eckfiguren
+
+- Im Wandmodus wird an jeder Ecke eine passende Eckfigur eingeschoben (Slowfox Richtungswechsel oder Linksdrehung, Quickstep Linksdrehung mit Chassé oder Quick Open Reverse, Walzer Karree mit Linksdrehung, Tango Wiegeschritt mit Linksdrehung, Foxtrott/Marschfox/Two Step/Nordic Tango Linksdrehung, Wiener Walzer Linksdrehung …). Sie muss nach Fuß und Haltung zur vorigen und nächsten Figur passen und erscheint als „Ecke: …“. Abschaltbar unter „Raum und Kleidung“. Über alle Folgen der fortschreitenden Tänze: 141 Eckfiguren, 79 von 87 Folgen laufen in Tanzrichtung.
+
 ## 2026-12-02: Annemarie-Polka
 
 - Neue Haltungen **Sweetheart** (Herr links hinter der Dame, beide Hände über ihren Schultern) und **rechte Hand hoch** (Drehung unter der rechten Hand); die Annemarie-Polka nutzt beide.

@@ -170,7 +170,7 @@ const outside=p=>Math.max(0,Math.abs(p[0])-(ROOM.w/2-ROOM.margin))+Math.max(0,Ma
    wenn er in Tanzrichtung schaut. In fortschreitenden Tänzen bevorzugt die Raumlenkung dann Wege, die entlang der Tanzrichtung vorankommen,
    in einer Bahn etwa BAHN() Meter von der Wand; an den Ecken wird links herum weitergetanzt. Start an der langen Seite, Blick zur Wand
    (oder diagonal zur Wand bzw. in Tanzrichtung). Die App schaltet das ein (WAND.an), die Tests rechnen ohne. */
-const WAND={an:false,start:'W',kv:.06,kb:.03,ko:10};   // kv: Vorankommen, kb: Bahn, ko: Rand (Gewichte der Raumlenkung)
+const WAND={an:false,start:'W',ecke:true,kv:.06,kb:.03,ko:10};   // ecke: an Ecken eine Eckfigur einschieben   // kv: Vorankommen, kb: Bahn, ko: Rand (Gewichte der Raumlenkung)
 const FORTSCHREITEND=new Set(['Langsamer Walzer','Wiener Walzer','Tango','Slowfox','Quickstep','Foxtrott','Marschfox','Tango Americano','Nordic Tango','Tangowalzer','Walzer-Musette','Polka','Two Step','Tango Argentino','Annemarie-Polka']);   // Samba und Paso Doble werden hier überwiegend am Platz getanzt
 const wandAbst=p=>Math.min(ROOM.w/2-Math.abs(p[0]),ROOM.d/2-Math.abs(p[1]));
 const BAHN=()=>Math.min(1.7,Math.min(ROOM.w,ROOM.d)/2-.3);
@@ -271,23 +271,44 @@ function simBlock(b,H,D,beat,extra,hs,ds){
   if(end-tD>1e-6) ds.push(Object.assign(doStep(D,{f:'L',dir:'halt',c:''},sty,tD,end-tD),meta));
   return {end,out:Math.max(out,outside(pairCtr(H,D)))};
 }
+/* Eckfiguren (Wandmodus): Kommt das Paar an eine Ecke, wird vor der nächsten Figur eine Figur mit Linksdrehung eingeschoben,
+   die nach Fuß und Haltung zur vorigen und zur nächsten Figur passt (erste passende aus der Liste des Tanzes). */
+const ECKFIGUR={'Slowfox':['b_sf_cod','b_sf_links','b_sf_lv','b_sf_hover'],'Quickstep':['b_q_links','b_q_qor','b_q_viertel'],'Langsamer Walzer':['b_w_links','b_w_rev'],'Tango':['b_t_wiegel','b_t_links'],
+  'Foxtrott':['b_f_links'],'Wiener Walzer':['b_ww_links'],'Marschfox':['b_mf_links'],'Tango Argentino':['b_ta_cunita'],'Tangowalzer':['b_tw_links'],'Polka':['b_p_drehl'],
+  'Two Step':['b_ts_links'],'Nordic Tango':['b_nt_links']};
+const ECK_ABST=2.8;   // Abstand zur Wand voraus (Paarmitte), ab dem eine Eckfigur getanzt wird
+function eckBlock(prevF,nextF,p0,figs){
+  const lod=lodVon(p0), voraus=lod[0]?ROOM.w/2-lod[0]*p0[0]:ROOM.d/2-lod[1]*p0[1];
+  if(voraus>ECK_ABST||typeof uebergang!=='function') return null;
+  for(const id of ECKFIGUR[nextF.dance]||[]){ const C=figs[id]; if(!C||C===nextF) continue;
+    const mc=figMeta(C,id); if((prevF&&!uebergang(figMeta(prevF),mc).ok)||!uebergang(mc,figMeta(nextF)).ok) continue;
+    return {F:{...C,name:'Ecke: '+C.name},rep:1,reps:1,ecke:lod.join()}; }
+  return null;
+}
 function simulate(blocks,st){
   const H=structuredClone(st.H), F0=blocks[0].F;
   const D=st.D?structuredClone(st.D):startD(H,styleOf(F0.dance),HOLDS[F0.steps[0].hold]?F0.steps[0].hold:'zu');
-  const hs=[],ds=[]; let beat=0;
-  for(let i=0;i<blocks.length;i++){
-    let best=0, bc=Infinity; const wand=wandHier(blocks[i].F), p0=pairCtr(H,D), lod=wand?lodVon(p0):null;
+  const hs=[],ds=[]; let beat=0, prevF=st.prevF||null, letzteEcke=st.letzteEcke||null;
+  /* Eine Figur tanzen: Raumlenkung wählen (Vorausschau über die folgenden Figuren), dann die Figur simulieren */
+  const tanze=(blk,voraus)=>{
+    let best=0, bc=Infinity; const wand=wandHier(blk.F), p0=pairCtr(H,D), lod=wand?lodVon(p0):null;
     for(const e of st.noSteer?[0]:STEER){   // noSteer: schnelle Probe ohne Raumlenkung (Folgen-Generator)
       const h=structuredClone(H), d=structuredClone(D); let c=Math.abs(e)*.002+(e*lastSteer<0?.03:0);
-      for(let k=0,sch=0;k<3&&(!wand||sch<16);k++){ const hh=[],dd=[], r=simBlock(blocks[(i+k)%blocks.length],h,d,0,e,hh,dd); sch+=r.end; c+=r.out*(k?5:10)*(wand?WAND.ko/10:1);   // an der Wand höchstens etwa 16 Schläge vorausschauen, sonst wird an langen Seiten zu früh gekurvt
-        if(wand&&!k){ let mn=9; for(let b=0;b<hh.at(-1).start+hh.at(-1).d;b+=.25){ const a=evalRaw(hh,b),q=evalRaw(dd,b); mn=Math.min(mn,Math.hypot(a.sup[0]-q.sup[0],a.sup[1]-q.sup[1])); } c+=Math.max(0,.2-mn)*20; } }   // an der Wand: Lenkungen meiden, bei denen sich die Partner zu nahe kommen   // Annahme: die Kurve wird beibehalten
+      for(let k=0,sch=0;k<voraus.length&&(!wand||sch<16);k++){ const hh=[],dd=[], r=simBlock(voraus[k],h,d,0,e,hh,dd); sch+=r.end; c+=r.out*(k?5:10)*(wand?WAND.ko/10:1);   // Annahme: die Kurve wird beibehalten; an der Wand höchstens etwa 16 Schläge voraus
+        if(wand&&!k){ let mn=9; for(let b=0;b<hh.at(-1).start+hh.at(-1).d;b+=.25){ const a=evalRaw(hh,b),q=evalRaw(dd,b); mn=Math.min(mn,Math.hypot(a.sup[0]-q.sup[0],a.sup[1]-q.sup[1])); } c+=Math.max(0,.2-mn)*20; } }   // an der Wand: Lenkungen meiden, bei denen sich die Partner zu nahe kommen
       const p=pairCtr(h,d); c+=wand?-WAND.kv*dot(sub(p,p0),lod)+WAND.kb*Math.abs(wandAbst(p)-BAHN()):Math.hypot(p[0],p[1])*.004;   // an der Wand: vorankommen in Tanzrichtung, in der Bahn bleiben
       if(c<bc-1e-9){ bc=c; best=e; }
     }
     if(best) lastSteer=best;
-    beat=simBlock(blocks[i],H,D,beat,best,hs,ds).end;
+    beat=simBlock(blk,H,D,beat,best,hs,ds).end; prevF=blk.F;
+  };
+  for(let i=0;i<blocks.length;i++){
+    const nb=k=>blocks[(i+k)%blocks.length];
+    if(WAND.ecke&&!st.noSteer&&wandHier(blocks[i].F)){ const eb=eckBlock(prevF,blocks[i].F,pairCtr(H,D),st.figs||allFigs());
+      if(eb&&eb.ecke!==letzteEcke){ letzteEcke=eb.ecke; eb.item=blocks[i].item; tanze(eb,[eb,nb(0),nb(1)]); } }
+    tanze(blocks[i],[nb(0),nb(1),nb(2)]);
   }
-  return {H:hs,D:ds,total:beat,end:{H,D}};
+  return {H:hs,D:ds,total:beat,end:{H,D,prevF,letzteEcke}};
 }
 /* Zwei aufeinanderfolgende Abläufe verbinden, damit die Bewegung über die Nahtstelle hinweg weich bleibt */
 function chain(a,b){
