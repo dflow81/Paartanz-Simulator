@@ -18,7 +18,7 @@ function setSource(s){
   src=s; blocks=flatten(s);
   if(!blocks.length){tl=null;$('seqlist').innerHTML='<div>Diese Folge enthält keine Schritte.</div>';return;}
   const wand=wandHier(blocks[0].F);   // an der Wand entlang: Start an der langen Seite, weitere Paare an den anderen Seiten
-  tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F):startH(...startPos(i))}); p.H.reset(); p.D.reset(); } }); lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; clearPrints(); clearDiagram(); herr.reset(); dame.reset();
+  const nPaare=1+extra.filter(p=>p.on).length; tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F,nPaare):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; { const andere=[tl]; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F,nPaare):startH(...startPos(i)),andere:andere.slice()}); andere.push(p.tl); p.H.reset(); p.D.reset(); } }); }   // Ballsaal: jedes weitere Paar weicht den schon berechneten aus lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; clearPrints(); clearDiagram(); herr.reset(); dame.reset();
   const figs=allFigs(), warn=new Set(tl.H.concat(tl.D).filter(r=>r.warn).map(r=>r.item));
   $('seqlist').innerHTML=s.items.map((it,i)=>`<div data-i="${i}">${i+1}. ${figs[it.fig]?esc(figLabel(figs[it.fig])):'(fehlt)'}${it.rep>1?' ×'+it.rep:''}${warn.has(i)?' <span title="Ein Schritt beginnt mit dem Fuß, auf dem gerade das Gewicht steht.">⚠ falscher Fuß</span>':''}<span class="turtle" data-slow="${i}" title="Diese Figur in Zeitlupe tanzen (halbes Tempo)">🐢</span></div>`).join('')
     +(sp=>sp.ok?'':`<div class="loopbad" title="${esc(sp.gruende.join('; '))}">↻ ⚠ Beim Neubeginn passt der Anschluss nicht (${esc(sp.gruende[0]||'')})</div>`)(schleifePruefen(s.items));
@@ -594,9 +594,9 @@ function drawPair(h,d,tlx,dt){
   return {pH,pD,s,sty};
 }
 /* Weitere Paare auf der Tanzfläche: Sie tanzen dieselbe Folge, beginnen aber an einer anderen Stelle und in eine andere Richtung */
-const startPos=i=>i?[-ROOM.w*.24,-ROOM.d*.2,Math.PI/2]:[ROOM.w*.24,ROOM.d*.2,Math.PI];
+const startPos=i=>[[ROOM.w*.24,ROOM.d*.2,Math.PI],[-ROOM.w*.24,-ROOM.d*.2,Math.PI/2],[ROOM.w*.24,-ROOM.d*.22,-Math.PI/2],[-ROOM.w*.26,ROOM.d*.22,0]][i%4];
 function setPairs(n){
-  while(extra.length<n-1){ const i=extra.length; extra.push({H:new Dancer([0x2f6b4f,0x6b4a2a][i],false),D:new Dancer([0xe2a21c,0x8a4fd0][i],true),tl:null,on:false}); }
+  while(extra.length<n-1){ const i=extra.length; extra.push({H:new Dancer([0x2f6b4f,0x6b4a2a,0x3b3f8a,0x5a5a5a][i%4],false),D:new Dancer([0xe2a21c,0x8a4fd0,0x1fa3a3,0xd2691e][i%4],true),tl:null,on:false}); }
   extra.forEach((p,i)=>{ p.on=i<n-1; p.H.setVisible(p.on); p.D.setVisible(p.on); });
   if(src) setSource(src);
 }
@@ -615,7 +615,7 @@ function animate(){
     if(beat>=tl.total){ // Folge beginnt von vorn – weitertanzen ab aktueller Position
       markStep(tl.H.at(-1),'H'); markStep(tl.D.at(-1),'D');
       taktBasis+=tl.total; beat=Math.min(beat-tl.total,tl.total*.5); if(stepTarget!==null) stepTarget=Math.max(0,stepTarget-tl.total);
-      tl=tl.next||simulate(blocks,tl.end); for(const p of extra) if(p.on&&p.tl) p.tl=simulate(blocks,p.tl.end);
+      tl=tl.next||simulate(blocks,tl.end); { const andere=[tl]; for(const p of extra) if(p.on&&p.tl){ p.tl=simulate(blocks,{...p.tl.end,andere:andere.slice()}); andere.push(p.tl); } }
       lastH=lastD=-1; lastBeatIdx=-99; lastSaid=-1;
     }
     if(!tl.next&&beat>tl.total-1){ tl.next=simulate(blocks,tl.end); chain(tl,tl.next); }   // Anschluss vorausberechnen: weicher Übergang beim Neubeginn
