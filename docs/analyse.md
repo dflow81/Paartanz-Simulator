@@ -4,7 +4,7 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 
 ## Bestand
 
-- **31 Tänze**, **557 Figuren**, **192 Beispiel- und Kursfolgen**
+- **32 Tänze**, **560 Figuren**, **194 Beispiel- und Kursfolgen**
 - Vollständige Zuordnung jeder Figur (Tanz, Startfuß, Endfuß, Haltung, Schwierigkeit): [figurenkatalog.md](figurenkatalog.md)
 
 | Tanz | Figuren | Stufe festgelegt | Stufe geschätzt |
@@ -40,6 +40,7 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Nordic Tango | 9 | 0 | 9 |
 | Mambo | 8 | 0 | 8 |
 | Marschfox | 10 | 0 | 10 |
+| Annemarie-Polka | 3 | 3 | 0 |
 
 ## Dubletten
 
@@ -148,14 +149,17 @@ Dubletten wurden nicht gelöscht, weil gespeicherte eigene Folgen auf diese Figu
 - Paso Doble – Flamenco Taps: http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html
 - Langsamer Walzer – Fallaway Whisk: https://www.dancecentral.info/ballroom/international-style/waltz/fallaway-whisk (Darstellung schematisch)
 - Langsamer Walzer – Reverse Pivot (nach halber Linksdrehung, 1 2 3 &): http://dance.djurredeboer.nl/standard/waltz/reverse_pivot.html
+- Annemarie-Polka – Annemarie-Polka (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf (Darstellung schematisch)
+- Annemarie-Polka – Teil 1: Hacke tippen (links, links, rechts, rechts): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf (Darstellung schematisch)
+- Annemarie-Polka – Teil 2: Shuffles mit Damendrehung: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf (Darstellung schematisch)
 
 ## Unvollständige Figuren
 
 - Figuren ohne Schritte, Startfuß oder Endfuß: **0** (wird von `node tests/test.js` geprüft)
-- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 557
+- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 560
 
 ## Inkonsistente Figuren (Figuren-Qualitätsprüfung)
 
-557 Figuren geprüft: **0 Fehler, 0 Warnungen**.
+560 Figuren geprüft: **0 Fehler, 0 Warnungen**.
 
 Keine Auffälligkeiten.

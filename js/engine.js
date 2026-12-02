@@ -48,6 +48,7 @@ const TANZ_DATEN={
   'Blues':{stil:'social',takt:4,zaehl:'1–4',phrase:2},
   "Rock'n'Roll":{stil:'bounce',takt:4,zaehl:'1–6',phrase:2},
   'Polka':{stil:'bounce',takt:4,zaehl:'1 & 2',phrase:2},
+  'Annemarie-Polka':{stil:'bounce',takt:4,zaehl:'1–8 (Hacke), 1&2 3&4 5&6 7&8 (Shuffle)',phrase:8},
   'Salsa':{stil:'latin',takt:4,zaehl:'1 2 3 – 5 6 7',phrase:4},
   'Bachata':{stil:'latin',takt:4,zaehl:'1 2 3 Tap',phrase:4},
   'Merengue':{stil:'latin',takt:4,zaehl:'1–8',phrase:2},
@@ -170,20 +171,22 @@ const outside=p=>Math.max(0,Math.abs(p[0])-(ROOM.w/2-ROOM.margin))+Math.max(0,Ma
    in einer Bahn etwa BAHN() Meter von der Wand; an den Ecken wird links herum weitergetanzt. Start an der langen Seite, Blick zur Wand
    (oder diagonal zur Wand bzw. in Tanzrichtung). Die App schaltet das ein (WAND.an), die Tests rechnen ohne. */
 const WAND={an:false,start:'W',kv:.06,kb:.03,ko:10};   // kv: Vorankommen, kb: Bahn, ko: Rand (Gewichte der Raumlenkung)
-const FORTSCHREITEND=new Set(['Langsamer Walzer','Wiener Walzer','Tango','Slowfox','Quickstep','Foxtrott','Marschfox','Tango Americano','Nordic Tango','Tangowalzer','Walzer-Musette','Polka','Two Step','Tango Argentino']);   // Samba und Paso Doble werden hier überwiegend am Platz getanzt
+const FORTSCHREITEND=new Set(['Langsamer Walzer','Wiener Walzer','Tango','Slowfox','Quickstep','Foxtrott','Marschfox','Tango Americano','Nordic Tango','Tangowalzer','Walzer-Musette','Polka','Two Step','Tango Argentino','Annemarie-Polka']);   // Samba und Paso Doble werden hier überwiegend am Platz getanzt
 const wandAbst=p=>Math.min(ROOM.w/2-Math.abs(p[0]),ROOM.d/2-Math.abs(p[1]));
 const BAHN=()=>Math.min(1.7,Math.min(ROOM.w,ROOM.d)/2-.3);
 function lodVon(p){ const s=[[ROOM.d/2-p[1],[1,0]],[ROOM.w/2-p[0],[0,-1]],[p[1]+ROOM.d/2,[-1,0]],[p[0]+ROOM.w/2,[0,1]]]; return s.reduce((a,b)=>b[0]<a[0]?b:a)[1]; }
 const wandHier=F=>WAND.an&&FORTSCHREITEND.has(F&&F.dance);
 /* Startplatz: Paar 0 an der langen Seite A, weitere Paare an den Seiten C und B; Blickrichtung nach WAND.start */
-function startWand(i=0){ const b=Math.min(BAHN()+(WAND.start==='W'?.6:0),Math.min(ROOM.w,ROOM.d)/2-.2), r=Math.min(Math.max(b+.6,2.2),ROOM.w/2-.3);   // so weit von der Ecke, dass die lange Seite die nächste Wand ist   // mit Blick zur Wand etwas weiter innen: die erste Figur geht auf die Wand zu
+const START_LOD=new Set(['Annemarie-Polka']);   // Kreistänze: der Herr beginnt mit Blick in Tanzrichtung
+function startWand(i=0,F){ const st=F&&START_LOD.has(F.dance)?'LOD':WAND.start; const b=Math.min(BAHN()+(st==='W'?.6:0),Math.min(ROOM.w,ROOM.d)/2-.2), r=Math.min(Math.max(b+.6,2.2),ROOM.w/2-.3);   // so weit von der Ecke, dass die lange Seite die nächste Wand ist   // mit Blick zur Wand etwas weiter innen: die erste Figur geht auf die Wand zu
   const [x,z,lod]=[[-ROOM.w/2+r,ROOM.d/2-b,Math.PI/2],[ROOM.w/2-r,-ROOM.d/2+b,-Math.PI/2],[ROOM.w/2-b,ROOM.d/2-Math.min(1.8,ROOM.d/2-.4),Math.PI]][i%3];
-  return startH(x,z,lod-(WAND.start==='W'?Math.PI/2:WAND.start==='DW'?Math.PI/4:0)); }
+  return startH(x,z,lod-(st==='W'?Math.PI/2:st==='DW'?Math.PI/4:0)); }
 function simBlock(b,H,D,beat,extra,hs,ds){
   const F=b.F, sty=styleOf(F.dance), c0=parseInt(F.steps[0].c);
   // Takt: Die Figur beginnt auf Zählzeit c0 (z. B. Cha-Cha auf „2“), betont wird die „1“ jedes Takts
   const meta={fig:figTitle(F),item:b.item,rep:b.rep,reps:b.reps,sty,name:F.name,blockStart:beat,meter:taktVon(F.dance),off:c0>0?c0-1:0};
-  const own=Array.isArray(F.dame)&&F.dame.length>0, tw=s=>extra&&s.dir!=='halt'?{...s,turn:(+s.turn||0)+extra}:s;
+  const own=Array.isArray(F.dame)&&F.dame.length>0, ohneLenk=/^(halt|tap|tapSeit|tapRueck|kick)$/, nsB=F.steps.filter(s=>!ohneLenk.test(s.dir)).length, ex=extra*Math.min(1,8/Math.max(1,nsB)),
+    tw=s=>ex&&!ohneLenk.test(s.dir)?{...s,turn:(+s.turn||0)+ex}:s;   // Raumlenkung je Schritt; Tipps ohne Gewicht drehen nicht mit, lange Figuren (über 8 Schritte) anteilig weniger
   if(own){ // Figur beginnt in einer festen Stellung (z. B. aus dem Fächer): Steht die Dame ganz woanders, etwa beim Üben in Schleife, beginnt sie dort
     const h0=HOLDS[F.steps[0].hold]?F.steps[0].hold:'zu', g0=holdGeo(h0,sty);
     if(g0.exact||g0.face===0){ const want=startD(H,sty,h0), c=lerp(D.L,D.R,.5), w=lerp(want.L,want.R,.5); if(Math.hypot(c[0]-w[0],c[1]-w[1])>.4) Object.assign(D,want); }
@@ -240,9 +243,10 @@ function simBlock(b,H,D,beat,extra,hs,ds){
       const r0=doStep(Dsh,s,sty,t,d,null,shift), m=manC.findLast(q=>q.t<=t+1e-6)||manC[0], a=dirv(m.hs), b=dirv(m.hr), v=sub(r0.to,m.sh);
       const to=add(add(m.real,b.fw,dot(v,a.fw)),b.lf,dot(v,a.lf));
       return doStep(Dx,s,sty,t,d,s.dir==='halt'?null:{to,h2:Dsh.h+(m.hr-m.hs)}); };
+    const inSchatten=v=>{ const a=dirv(H.h), b=dirv(Hs.h); return add(b.fw.map(x=>x*dot(v,a.fw)),b.lf,dot(v,a.lf)); };   // Raum → ungelenkter Schatten
     const run=(Dx,sh,rec)=>{ let t=beat; const Dsh=manC.length?structuredClone(Dx):null, off={L:[0,0],R:[0,0]}, teil=pre&&pre.map(x=>x/preI.length);
       F.dame.forEach((s,i)=>{ const d=Math.max(.25,+s.d||1); let sf=null;
-        if(i>=half) sf=sh;
+        if(i>=half) sf=Dsh&&sh?inSchatten(sh):sh;   // die Nachführung ist im Raum berechnet, die Schattenschritte sind ungelenkt
         else if(pre&&s.dir!=='halt'){ const f=s.f==='R'?'R':'L', o=f==='L'?'R':'L';
           if(s.dir==='platz'){ const c=sub(off[o],off[f]); if(Math.hypot(c[0],c[1])>1e-4){ sf=c; sf.platz=true; } off[f]=[...off[o]]; }
           else { sf=preI.includes(i)?teil:null; off[f]=sf?add(off[o],sf):[...off[o]]; } }
@@ -275,7 +279,7 @@ function simulate(blocks,st){
     let best=0, bc=Infinity; const wand=wandHier(blocks[i].F), p0=pairCtr(H,D), lod=wand?lodVon(p0):null;
     for(const e of st.noSteer?[0]:STEER){   // noSteer: schnelle Probe ohne Raumlenkung (Folgen-Generator)
       const h=structuredClone(H), d=structuredClone(D); let c=Math.abs(e)*.002+(e*lastSteer<0?.03:0);
-      for(let k=0;k<3;k++){ const hh=[],dd=[]; c+=simBlock(blocks[(i+k)%blocks.length],h,d,0,e,hh,dd).out*(k?5:10)*(wand?WAND.ko/10:1);
+      for(let k=0,sch=0;k<3&&(!wand||sch<16);k++){ const hh=[],dd=[], r=simBlock(blocks[(i+k)%blocks.length],h,d,0,e,hh,dd); sch+=r.end; c+=r.out*(k?5:10)*(wand?WAND.ko/10:1);   // an der Wand höchstens etwa 16 Schläge vorausschauen, sonst wird an langen Seiten zu früh gekurvt
         if(wand&&!k){ let mn=9; for(let b=0;b<hh.at(-1).start+hh.at(-1).d;b+=.25){ const a=evalRaw(hh,b),q=evalRaw(dd,b); mn=Math.min(mn,Math.hypot(a.sup[0]-q.sup[0],a.sup[1]-q.sup[1])); } c+=Math.max(0,.2-mn)*20; } }   // an der Wand: Lenkungen meiden, bei denen sich die Partner zu nahe kommen   // Annahme: die Kurve wird beibehalten
       const p=pairCtr(h,d); c+=wand?-WAND.kv*dot(sub(p,p0),lod)+WAND.kb*Math.abs(wandAbst(p)-BAHN()):Math.hypot(p[0],p[1])*.004;   // an der Wand: vorankommen in Tanzrichtung, in der Bahn bleiben
       if(c<bc-1e-9){ bc=c; best=e; }

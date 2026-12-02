@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 2026-12-02: Annemarie-Polka
+
+- Neuer Tanz **Annemarie-Polka** (Partytanz im Kreis, 16 Zählzeiten, Sweetheart-Position, Herr und Dame mit denselben Schritten): linke Ferse zweimal vorn auftippen, rechte Ferse zweimal, vier Shuffles vorwärts, bei den letzten beiden dreht die Dame je ½ rechts unter seiner rechten Hand. Nach der Tanzbeschreibung von Bernhard & Bianca (Couple-Linedance Potsdam, 2020). Dazu die Teile einzeln zum Üben und zwei Folgen. Im Wandmodus läuft sie im Kreis in Tanzrichtung, der Herr beginnt mit Blick in Tanzrichtung.
+- Engine: Bei der Raumlenkung von Figuren mit eigenen Damenschritten wurde die Nachführung am Figurenende falsch gedreht angewendet; bei viel Lenkung entfernte sich die Dame (bei der Annemarie-Polka bis 2,8 m). Behoben.
+- Engine: Tipps ohne Gewicht drehen bei der Raumlenkung nicht mehr mit, lange Figuren (über 8 Schritte) werden anteilig weniger gelenkt; im Wandmodus schaut die Lenkung höchstens etwa 16 Schläge voraus. Im Wandmodus laufen jetzt 80 von 87 Folgen in Tanzrichtung (vorher 77 von 85).
+
 ## 2026-11-24: An der Wand entlang in Tanzrichtung
 
 - Neue Einstellung unter „Raum und Kleidung“: **An der Wand entlang in Tanzrichtung** (Standard: an). In den fortschreitenden Tänzen (Langsamer und Wiener Walzer, Tango, Slowfox, Quickstep, Foxtrott, Marschfox, Tango Americano, Nordic Tango, Tangowalzer, Walzer-Musette, Polka, Two Step, Tango Argentino) beginnt das Paar an der langen Seite der Fläche und tanzt gegen den Uhrzeigersinn an der Wand entlang, an den Ecken links herum.

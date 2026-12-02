@@ -2,7 +2,7 @@
 
 Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte nicht von Hand bearbeiten.
 
-Stand: 557 Figuren in 31 Tänzen.
+Stand: 560 Figuren in 32 Tänzen.
 
 **Kursstufen:** 1 = Einsteiger (WTP 1), 2 = Bronze, 3 = Silber, 4 = Gold, 5 = Goldstar, 6 = Turnier, 7 = Freies Tanzen. Sie sind eine Orientierung am Aufbau üblicher Kurse, keine offizielle Zuordnung eines Verbands. Mit * markierte Stufen sind aus dem Schwierigkeitsgrad geschätzt.
 
@@ -719,4 +719,12 @@ Stand: 557 Figuren in 31 Tänzen.
 | Linksdrehung gehend | 2* | ★ | Drehung | 1 2 3 4 (4) | L→R / R→L | geschlossen | 10: Gehschritte vorwärts, Gehschritte rückwärts, Wechselschritt | vorhanden |
 | Rechtsdrehung gehend | 2* | ★ | Drehung | 1 2 3 4 (4) | L→R / R→L | geschlossen | 10: Gehschritte vorwärts, Gehschritte rückwärts, Wechselschritt | vorhanden |
 | Promenade | 2* | ★ | Promenade und offene Figuren | 1 2 3 4 (4) | L→R / R→L | Promenade | 10: Promenade, Gehschritte vorwärts, Gehschritte rückwärts | vorhanden |
+
+## Annemarie-Polka
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Teil 1: Hacke tippen (links, links, rechts, rechts) | 1 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | L→R / L→R | Schatten | 3: Annemarie-Polka, Teil 1: Hacke tippen, Teil 2: Shuffles mit Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) |
+| Annemarie-Polka (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 4 5 6 7 8 1 & 2 3 & 4 5 & 6 7 & 8 (16) | L→R / L→R | Schatten | 3: Annemarie-Polka, Teil 1: Hacke tippen, Teil 2: Shuffles mit Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) |
+| Teil 2: Shuffles mit Damendrehung | 1 | ★★★★★ | Solo- und Unterarmdrehung | 1 & 2 3 & 4 5 & 6 7 & 8 (8) | L→R / L→R | Schatten | 3: Annemarie-Polka, Teil 1: Hacke tippen, Teil 2: Shuffles mit Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) |
 

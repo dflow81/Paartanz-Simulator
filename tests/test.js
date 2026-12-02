@@ -18,7 +18,7 @@ const c=ladeAlles();
 const R=code=>lauf(c,code);
 
 /* ---------- 1–3, 9, 12: Figuren laden, gültige Schritte, Start- und Endfuß ---------- */
-test('mindestens 450 Figuren in 31 Tänzen geladen',()=>R(`Object.keys(BUILTIN).length>=450&&DANCES.length===31`)||R(`Object.keys(BUILTIN).length+' Figuren, '+DANCES.length+' Tänze'`));
+test('mindestens 450 Figuren in 32 Tänzen geladen',()=>R(`Object.keys(BUILTIN).length>=450&&DANCES.length===32`)||R(`Object.keys(BUILTIN).length+' Figuren, '+DANCES.length+' Tänze'`));
 test('jeder Schritt hat gültigen Fuß, Richtung, Länge, Dauer, Drehung, Haltung und Zählzeit',()=>liste(R(`(()=>{ const bad=[];
   for(const [k,F] of Object.entries(BUILTIN)) for(const [w,st] of [['H',F.steps],['D',F.dame||[]]]) st.forEach((s,i)=>{
     const p=k+'/'+w+(i+1);
@@ -166,6 +166,12 @@ test('An der Wand entlang: Folgen laufen gegen den Uhrzeigersinn, bleiben auf de
     if(ang>-1.5) bad.push(k+': nur '+Math.round(-ang*57.3)+'° in Tanzrichtung'); if(wmin<.6) bad.push(k+': '+wmin.toFixed(2)+' m an der Wand'); if(mn<.18) bad.push(k+': Partner '+mn.toFixed(2)+' m'); }
   WAND.an=false; return bad; })()`)));
 test('An der Wand entlang: Start an der langen Seite, Herr mit Blick zur Wand (Wand rechts in Tanzrichtung)',()=>{ const r=R(`(()=>{ WAND.start='W'; const H=startWand(0), fw=[Math.sin(H.h),Math.cos(H.h)]; return H.sup[1]>0&&Math.abs(fw[1]-1)<1e-6&&lodVon(H.sup)[0]===1; })()`); return r===true||'Startstellung falsch'; });
+test('Annemarie-Polka: 16 Zählzeiten, beide gleiche Füße, Dame bleibt nah (20–60 cm), im Kreis in Tanzrichtung',()=>liste(R(`(()=>{ const bad=[], F=BUILTIN.b_am_ganz, m=figMeta(F,'b_am_ganz');
+  if(m.schlaege!==16) bad.push('Schläge '+m.schlaege); if(F.steps.some((s,i)=>F.dame[i].f!==s.f)) bad.push('Füße nicht gleich');
+  for(const an of [false,true]){ WAND.an=an; lastSteer=0; const t=simulate(flatten({items:[{fig:'b_am_ganz',rep:8}]}),{H:an?startWand(0,F):startH()}); let mn=9,mx=0,ang=0,pa=null;
+    for(let b=0;b<t.total;b+=.25){ const a=evalRaw(t.H,b),d=evalRaw(t.D,b), x=Math.hypot(a.sup[0]-d.sup[0],a.sup[1]-d.sup[1]); mn=Math.min(mn,x); mx=Math.max(mx,x); const p=[(a.sup[0]+d.sup[0])/2,(a.sup[1]+d.sup[1])/2], w=Math.atan2(p[1],p[0]); if(pa!==null){ let dw=w-pa; if(dw>Math.PI) dw-=2*Math.PI; if(dw<-Math.PI) dw+=2*Math.PI; ang+=dw; } pa=w; }
+    if(mn<.18||mx>.7) bad.push((an?'Wand':'Mitte')+': Abstand '+mn.toFixed(2)+'–'+mx.toFixed(2)); if(an&&ang>-1.5) bad.push('nur '+Math.round(-ang*57.3)+'° in Tanzrichtung'); }
+  WAND.an=false; return bad; })()`)));
 test('Salsa-Kursfolgen bleiben im kubanischen Stil',()=>liste(R(`['k_salsa1','k_salsa2','k_salsa3'].flatMap(k=>DEFAULT_SEQS[k].items.filter(i=>!['b_s_rueckb','b_s_dile','b_s_ench','b_s_vacilala','b_s_sombrero','b_s_kreuzgs','b_s_setenta','b_s_kentucky','b_s_adios','b_s_tumba','b_s_montana'].includes(i.fig)).map(i=>k+': '+i.fig))`)));
 test('bestehendes Profil mit eigener Folge bekommt die neuen Vorlagen dazu',()=>{ const alt={figures:{},seqs:{s_eigen:{name:'Meine',bpm:100,items:[{fig:'b_d_gs',rep:1}]},s_walzer:{name:'geändert',bpm:90,items:[{fig:'b_w_box',rep:3}]}},seen:['s_walzer','s_eigen']};
   const c2=ladeAlles(alt), r=lauf(c2,`[!!user.seqs.s_eigen, user.seqs.s_walzer.name, !!user.seqs.k_slowfox1, !!user.seqs.k_salsa2, user.seen.includes('k_quick1')]`); return r.join()==='true,geändert,true,true,true'||r.join(); });

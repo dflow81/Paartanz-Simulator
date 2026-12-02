@@ -35,6 +35,7 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Nordic Tango | 4/4 | S Q | 2 | 116 | Standard ohne Heben und Senken | 9 | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
 | Mambo | 4/4 | 1 2 3 – 5 6 7 | 4 | 190 | Latein mit Hüftaktion | 8 | 2 | 6 | 1 | 0 | 1 | 0 | 0 | 0 |
 | Marschfox | 4/4 | S S | 2 | 120 | Schwungtanz mit Heben und Senken | 10 | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 |
+| Annemarie-Polka | 4/4 | 1–8 (Hacke), 1&2 3&4 5&6 7&8 (Shuffle) | 8 | 120 | federnd | 3 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Beispiele des Folgen-Generators
 

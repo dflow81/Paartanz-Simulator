@@ -54,3 +54,4 @@ Jede Figur hat für **jeden Schritt von Herr und Dame**: Belastungsfuß, freier 
 - [Nordic Tango](technik/nordic-tango.md) – 9 Figuren
 - [Mambo](technik/mambo.md) – 8 Figuren
 - [Marschfox](technik/marschfox.md) – 10 Figuren
+- [Annemarie-Polka](technik/annemarie-polka.md) – 3 Figuren
