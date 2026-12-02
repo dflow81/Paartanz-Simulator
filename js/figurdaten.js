@@ -202,13 +202,17 @@ function folgeErzeugen(o){
     return dfs([]);
   }
   /* Tanzrichtung: In den fortschreitenden Tänzen werden mehrere Entwürfe verglichen; genommen wird der, der am meisten vorankommt */
-  const vorankommen=q=>{ try{ const t=simulate(flatten({items:q.map(fig=>({fig,rep:1}))},figs),{H:startH(),noSteer:true}), H=t.end.H; return (H.sup[1]-startH().sup[1])/t.total; }catch(e){ return -9; } };
+  const wandGen=o.wand!==false&&typeof WAND!=='undefined'&&WAND.an&&FORTSCHREITEND.has(o.tanz);   // an der Wand: Entwürfe nach dem Umlauf in Tanzrichtung vergleichen
+  const umlauf=q=>{ const ls=lastSteer; try{ lastSteer=0; const it=q.map(fig=>({fig,rep:1})), t=simulate(flatten({items:it.concat(it)},figs),{H:startWand(0,figs[q[0]]),figs}); let ang=0,pa=null;
+      for(let b=0;b<t.total;b+=.5){ const a=evalRaw(t.H,b),d=evalRaw(t.D,b), w=Math.atan2((a.sup[1]+d.sup[1])/2,(a.sup[0]+d.sup[0])/2); if(pa!==null){ let dw=w-pa; if(dw>Math.PI) dw-=2*Math.PI; if(dw<-Math.PI) dw+=2*Math.PI; ang+=dw; } pa=w; }
+      return -ang/t.total; }catch(e){ return -9; } finally{ lastSteer=ls; } };
+  const vorankommen=q=>{ if(wandGen) return umlauf(q); try{ const t=simulate(flatten({items:q.map(fig=>({fig,rep:1}))},figs),{H:startH(),noSteer:true}), H=t.end.H; return (H.sup[1]-startH().sup[1])/t.total; }catch(e){ return -9; } };
   let letzte=null;
   for(let versuch=0;versuch<6;versuch++){
     const rnd=versuch?(()=>{ const r=rnd0(); return (r+versuch*.618)%1; }):rnd0;   // jeder weitere Versuch mischt anders
     let seq=entwurf(rnd);
     if(!seq) break;
-    if(o.richtung&&styleOf(o.tanz).std){ let best=vorankommen(seq); for(let i=0;i<4;i++){ const q=entwurf(()=>(rnd()+i*.37)%1); if(q){ const v=vorankommen(q); if(v>best){ best=v; seq=q; } } } }
+    if((o.richtung&&styleOf(o.tanz).std)||wandGen){ let best=vorankommen(seq); for(let i=0;i<(wandGen?2:4);i++){ const q=entwurf(()=>(rnd()+i*.37)%1); if(q){ const v=vorankommen(q); if(v>best){ best=v; seq=q; } } } }
     const items=seq.map(fig=>({fig,rep:1})), p=folgePruefen(items,{tanz:o.tanz,bisStufe:bis,wdh:o.wdh,schleife},figs);
     const warnungen=seq.length>L?[`${seq.length-L} Figur(en) mehr als gewünscht, damit ${o.ende?'die Endfigur, ':''}${o.zurueck?'die Grundhaltung, ':''}${schleife?'der Anschluss an den Anfang ':''}erreicht wird`.replace(/, (erreicht)/,' $1')]:[];
     if(!p.fehler.length) return {items,fehler:[],warnungen:warnungen.concat(p.warnungen),hinweise:p.hinweise};
