@@ -1,7 +1,9 @@
 # Änderungsprotokoll
 
-## 2026-12-02: Bogenweg der Dame
+## 2026-12-02: Bogenweg der Dame, Partnerwechsel
 
+- **Annemarie-Polka mit Partnerwechsel:** Mit mehreren Paaren an der Wand wandert jede Dame am Ende jeder Runde während ihrer zwei halben Drehungen zum Herrn des Paares davor und tanzt die nächste Runde mit ihm (Schalter unter „Raum und Kleidung“).
+- Wandmodus: Übungsfolge Tango Argentino 1 neu zusammengestellt (lief falsch herum). Jetzt laufen 81 von 87 Folgen in Tanzrichtung, keine kommt der Wand oder den Partnern zu nahe; die Annäherung in der Tango-Kursfolge Gold ist durch den Bogenweg behoben.
 - Engine: Führt der Weg der Dame näher als 30 cm am Herrn vorbei, geht sie in einem Bogen um ihn herum (Fuß und Körpergewicht folgen einer Kurve), statt durch ihn hindurch. In der Bibliothek sinken enge Stellen unter 25 cm von 76 auf 52 Figurenpaare.
 - Damit nach der Quelle umgesetzt: **Paso Doble Spanish Lines** (mindestens 28 cm Abstand, vorher 4–12 cm) und **Jive Catapult** (die Dame geht am Herrn vorbei in den Tandem hinter ihm). La Passe bleibt schematisch (die Dame umrundet den Herrn zu dicht).
 

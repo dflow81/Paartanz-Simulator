@@ -577,8 +577,11 @@ function syncMusic(dt){
   if(db&&playing&&!music.paused){ const f=x=>x-Math.floor(x), err=f(f((music.currentTime-mOff)*db/60)-f(beat)+.5)-.5; beat=Math.max(-8,beat+err*Math.min(1,dt*4)); }
 }
 /* Ein Paar zum aktuellen Zeitpunkt darstellen (Körper, Köpfe, Hände) */
-function drawPair(h,d,tlx,dt){
-  const {H:pH,D:pD}=evalPair(tlx,beat), s=pH.step, sty=s.sty;
+/* Haltung zwischen zwei Stellungen überblenden (Partnerwechsel: die Dame wandert zum nächsten Paar) */
+const mischPose=(a,b,w)=>{ const o={...a,sup:lerp(a.sup,b.sup,w),h:a.h+wrap(b.h-a.h)*w,feet:{}};
+  for(const k of ['L','R']) o.feet[k]={...a.feet[k],p:lerp(a.feet[k].p,b.feet[k].p,w),yaw:a.feet[k].yaw+wrap(b.feet[k].yaw-a.feet[k].yaw)*w}; return o; };
+function drawPair(h,d,tlx,dt,tlZiel,w){
+  const ep=evalPair(tlx,beat), pH=ep.H, pD=tlZiel&&w>0?mischPose(ep.D,evalPair(tlZiel,beat).D,w):ep.D, s=pH.step, sty=s.sty;
     // Übergang zwischen zwei Tanzhaltungen
     const hb=sm(pH.u/.6), closed=mix(isClosed(s.holdPrev),isClosed(s.hold),hb), prom=mix(isProm(s.holdPrev),isProm(s.hold),hb);
     h.update(pH,sty,dt,beat,{prom:.3*prom,closed}); d.update(pD,sty,dt,beat,{prom:-.3*prom,closed});
@@ -620,8 +623,13 @@ function animate(){
     }
     if(!tl.next&&beat>tl.total-8){ tl.next=simulate(blocks,tl.end); chain(tl,tl.next); }   // Anschluss vorausberechnen: weicher Übergang beim Neubeginn
     else if(tl.next&&beat>tl.total-8){ const andere=[tl.next]; for(const p of extra){ if(!p.on||!p.tl) continue; if(!p.next){ p.next=simulate(blocks,{...p.tl.end,andere:andere.slice()}); break; } andere.push(p.next); } }   // weitere Paare: höchstens eines pro Bild vorausberechnen (kein Ruckeln am Rundenende)
-    const {pH,pD,s,sty}=drawPair(herr,dame,tl,dt);
-    for(const p of extra) if(p.on&&p.tl) drawPair(p.H,p.D,p.tl,dt);
+    /* Annemarie-Polka mit Partnerwechsel: in jeder Runde wandert jede Dame während ihrer Drehungen (Schlag 12–16) zum Herrn des Paares davor */
+    const paare=[{H:herr,D:dame,tl}].concat(extra.filter(p=>p.on&&p.tl).map(p=>({H:p.H,D:p.D,tl:p.tl}))), n=paare.length;
+    const wechsel=$('wechselOn').checked&&n>1&&WAND.an&&blocks.length&&blocks.every(b=>b.F===BUILTIN.b_am_ganz);
+    let pH,pD,s,sty;
+    if(wechsel){ const abs=taktBasis+Math.max(0,beat), r=Math.floor(abs/16), m=abs-16*r, w=sm((m-12)/4);
+      paare.forEach((p,i)=>{ const dame_=paare[((i-r)%n+n)%n].D, e=drawPair(p.H,dame_,p.tl,dt,paare[(i+1)%n].tl,w); if(!i) ({pH,pD,s,sty}=e); }); }
+    else { ({pH,pD,s,sty}=drawPair(herr,dame,tl,dt)); for(const p of extra) if(p.on&&p.tl) drawPair(p.H,p.D,p.tl,dt); }
     dress(sty);
     curItem=s.item;
     if(typeof quizPruefen==='function') quizPruefen(s);   // Übung Ausrichtung (js/profi.js)

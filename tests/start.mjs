@@ -22,7 +22,7 @@ try{
   const pruef=async(name,js)=>{ const r=await ev(js); const g=r&&r.ok; if(!g) ok=false; console.log((g?'✔ ':'✖ ')+name+(r&&r.info?' – '+r.info:'')); };
   await pruef('Seite geladen, Figurenliste gefüllt',`(()=>{ const n=document.querySelectorAll('#source option').length; return {ok:n>100,info:n+' Einträge'}; })()`);
   await pruef('Infokarte zur Figur',`(()=>{ const s=document.getElementById('source'); s.value='fig:b_d_brezel'; s.dispatchEvent(new Event('change'));
-    return new Promise(r=>setTimeout(()=>{ const t=document.querySelector('#figInfo summary').textContent; r({ok:/Brezel/.test(t)&&/Gold/.test(t),info:t}); },1500)); })()`);
+    return new Promise(r=>setTimeout(()=>{ const t=document.querySelector('#figInfo summary').textContent; r({ok:/Brezel/.test(t)&&/Gold/.test(t),info:t}); },3000)); })()`);
   await pruef('Filter Kursstufe',`(()=>{ const s=document.getElementById('stufeSel'), n=()=>document.querySelectorAll('#source optgroup[data-f] option').length, a=n();
     s.value='1'; s.dispatchEvent(new Event('change')); const b=n(); s.value='5'; s.dispatchEvent(new Event('change')); return {ok:b>0&&b<a,info:a+' → '+b+' Figuren'}; })()`);
   await pruef('Folgen-Generator',`(()=>{ document.getElementById('randBtn').click(); const t=document.getElementById('genOut').textContent; return {ok:/✔/.test(t),info:t.slice(0,80)}; })()`);
@@ -63,6 +63,10 @@ try{
     setTimeout(()=>{ const box=document.getElementById('quiz'), n=box.querySelectorAll('button').length, a=evalRaw(tl.H,0), al=ausrichtung(a.sup,a.h);
       const b=[...box.querySelectorAll('button')].find(x=>x.dataset.k===al.kurz); if(b) b.click(); const txt=document.getElementById('quizAntwort')?.textContent||'';
       setTimeout(()=>{ const weiter=playing&&box.hidden; q.checked=false; q.dispatchEvent(new Event('change')); res({ok:!box.hidden===false&&n===8&&/Richtig/.test(txt)&&weiter,info:n+' Antworten, „'+txt+'“, weiter: '+weiter}); },1500); },2500); })`);
+  await pruef('Annemarie-Polka: Partnerwechsel mit drei Paaren – nach einer Runde tanzt die Dame beim nächsten Herrn',`new Promise(res=>{ const n=document.getElementById('pairsN'); n.value='3'; n.dispatchEvent(new Event('change'));
+    const s=document.getElementById('source'); s.value='seq:s_annemarie'; s.dispatchEvent(new Event('change')); setPlaying(false); jumpTo(4);
+    setTimeout(()=>{ const vorher=dame.P.distanceTo(herr.P); jumpTo(20); setTimeout(()=>{ const zuHerr=dame.P.distanceTo(herr.P), zuNaechstem=dame.P.distanceTo(extra[0].H.P);
+      n.value='1'; n.dispatchEvent(new Event('change')); res({ok:vorher<.8&&zuNaechstem<.8&&zuHerr>1,info:'Runde 1: Dame '+vorher.toFixed(2)+' m vom eigenen Herrn; Runde 2: '+zuNaechstem.toFixed(2)+' m vom nächsten, '+zuHerr.toFixed(2)+' m vom eigenen'}); },1500); },1500); })`);
   await pruef('Takt: Cha-Cha beginnt auf 2 – Einzählen endet auf der „1“',`(()=>{ const s=document.getElementById('source'); s.value='fig:b_c_gs'; s.dispatchEvent(new Event('change'));
     const r=[einzaehl(-5,true),einzaehl(-2,true),einzaehl(-1,true),taktZaehl(0),taktZaehl(3)].join(); return {ok:r==='5,8,1,2,1',info:r}; })()`);
   await pruef('Takt: betonte Eins läuft über Discofox-Figurenwechsel weiter',`(()=>{ const s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change'));

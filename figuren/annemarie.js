@@ -5,8 +5,8 @@
      5&6 7&8  zwei Shuffles vorwärts, linke Hände lösen, die Dame dreht dabei je ½ rechts herum; danach wieder Sweetheart
    Herr und Dame tanzen dieselben Schritte mit demselben Fuß. Die Sweetheart-Position (Herr links hinter der Dame, Hände über ihren
    Schultern) ist die Haltung „sweet“, die Damendrehung unter seiner rechten Hand „hochR“.
-   Im Spreewald wird die Annemarie-Polka auch mit Partnerwechsel getanzt (die Dame dreht zum nächsten Herrn); das ist mit einem Paar
-   nicht darstellbar. Die Schrittlängen sind geschätzt. */
+   Im Spreewald wird die Annemarie-Polka auch mit Partnerwechsel getanzt (die Dame dreht zum nächsten Herrn); das zeigt die App mit
+   mehreren Paaren an der Wand (js/app.js, Schalter „Partnerwechsel“). Die Schrittlängen sind geschätzt. */
 {
 const tip=(st,t)=>({...st,tip:t});
 /* Teil 1: Hacke, 8 Zählzeiten (beide gleich) */

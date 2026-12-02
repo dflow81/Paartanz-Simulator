@@ -201,7 +201,7 @@ folge('u_twostep1','Übungsfolge Two Step 1 (Aufbaufiguren)',160,[['b_ts_rueck']
 folge('u_discofox1','Übungsfolge Discofox 1 (Aufbaufiguren)',120,[['b_d_platzw'],['b_d_seilwurf'],['b_d_sliding'],['b_d_schal'],['b_d_handwechsel'],['b_d_lasso']]);
 folge('u_discofox2','Übungsfolge Discofox 2 (Aufbaufiguren)',120,[['b_d_offenrueck'],['b_d_schulter'],['b_d_sliding'],['b_d_zu'],['b_d_kick'],['b_d_hammer']]);
 folge('u_discofox3','Übungsfolge Discofox 3 (Aufbaufiguren)',120,[['b_d_seitr'],['b_d_schulter'],['b_d_sliding'],['b_d_zu'],['b_d_gs'],['b_d_doppel']]);
-folge('u_tangoargen1','Übungsfolge Tango Argentino 1 (Aufbaufiguren)',110,[['b_ta_ruecksal'],['b_ta_baldosa'],['b_ta_salida'],['b_ta_ruecksal'],['b_ta_salida'],['b_ta_baldosa']]);
+folge('u_tangoargen1','Übungsfolge Tango Argentino 1 (Aufbaufiguren)',110,[['b_ta_ruecksal'],['b_ta_baldosa'],['b_ta_cambio'],['b_ta_ochor'],['b_ta_ocho'],['b_ta_gehr'],['b_ta_seit'],['b_ta_gehr'],['b_ta_cunita']]);
 folge('u_quickstep1','Übungsfolge Quickstep 1 (Aufbaufiguren)',200,[['b_q_6run'],['b_q_tipsyl'],['b_q_hcorte'],['b_q_hops'],['b_q_oversway'],['b_q_ffnat'],['b_q_rrturn']]);
 folge('u_quickstep2','Übungsfolge Quickstep 2 (Aufbaufiguren)',200,[['b_q_rpivot'],['b_q_rlock'],['b_q_hops'],['b_q_oversway'],['b_q_6run'],['b_q_tipsyl']]);
 folge('u_quickstep3','Übungsfolge Quickstep 3 (Aufbaufiguren)',200,[['b_q_scatter'],['b_q_tipsy'],['b_q_hops'],['b_q_pepper'],['b_q_v6'],['b_q_ffnat'],['b_q_tipsyl'],['b_q_qor']]);
