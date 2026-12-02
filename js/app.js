@@ -624,6 +624,7 @@ function animate(){
     for(const p of extra) if(p.on&&p.tl) drawPair(p.H,p.D,p.tl,dt);
     dress(sty);
     curItem=s.item;
+    if(typeof quizPruefen==='function') quizPruefen(s);   // Übung Ausrichtung (js/profi.js)
     if($('say').checked&&playing){ // etwa 1,3 Sekunden vor dem Wechsel die nächste Figur ansagen
       const la=beat+1.3*bps, nx=la<tl.total?evalDancer(tl.H,la).step:tl.H[0], key=nx.item+(la<tl.total?0:1000);
       if(key!==lastSaid&&!$('loopFig').checked){ if(lastSaid!==-1||beat<1) say(nx.name.replace(/\s*\(.*?\)/g,'')); lastSaid=key; } }

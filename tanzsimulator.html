@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1b1d24">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="tanzsimulator.css?v=2612021630">
+<link rel="stylesheet" href="tanzsimulator.css?v=2612021700">
 </head>
 <body>
 <div id="ui">
@@ -60,6 +60,7 @@
       <summary>🏅 Profi: Lehrer, Lernmodus, Turnier</summary>
       <div class="row"><button id="lehrerBtn" class="sec" title="Beschreibung, Technik, typische Fehler und Hinweise zur aktuellen Figur">👩‍🏫 Tanzlehrer-Ansicht</button><button id="profiBtn" class="sec" title="Stopp nach jedem Schritt, belasteter Fuß und nächster Schritt werden markiert">🎯 Profi-Lernmodus</button></div>
       <div class="chk"><input type="checkbox" id="turnierOn"><span>Turniermodus: Tanzrichtung, Ausrichtung, Ecken und Raumaufteilung</span></div>
+      <div class="chk"><input type="checkbox" id="quizOn"><span>Übung Ausrichtung: vor jeder Figur raten, wohin der Herr schaut</span></div>
       <div class="row"><button id="qualBtn" class="sec" title="Prüft Startfuß, Endfuß, Gewichtswechsel, Takt und Anschlussfähigkeit aller Figuren des gewählten Tanzes">🔍 Figuren-Qualitätsprüfung</button></div>
       <div id="qualOut" class="info"></div>
     </details>
@@ -239,6 +240,7 @@
     <select id="proAuto" title="Automatisch weiter nach dieser Pause"><option value="0">von Hand weiter</option><option value="2">nach 2 s weiter</option><option value="4">nach 4 s weiter</option></select></div>
   <div class="row"><button id="proZurueck" class="sec">⏮ Schritt zurück</button><button id="proWeiter" style="flex:2">Nächster Schritt ⏭</button></div>
 </div>
+<div id="quiz" hidden style="position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:20;background:rgba(20,22,30,.94);color:#eee;border:1px solid #556;border-radius:10px;padding:12px 14px;max-width:min(92vw,460px);font:14px system-ui,sans-serif"></div>
 <div id="hud"><div id="count">1</div><div id="stepname"></div><div id="damename"></div><div id="figname"></div><div id="tip"></div><div id="turnierInfo" hidden></div></div>
 <button id="streamBtn" title="Player für Spotify und Apple Music ein- oder ausblenden">🎧</button>
 <div id="streamBox" class="off">
@@ -268,37 +270,37 @@
   <span class="dot" style="background:#ff4d6d"></span>Dame &nbsp;|&nbsp; Maus: drehen / zoomen</div>
 
 <!-- Figuren-Bibliothek und Schritt-Engine (normale Skripte, damit die Seite auch direkt von der Festplatte läuft) -->
-<script src="js/basis.js?v=2612021630"></script>
-<script src="figuren/standard.js?v=2612021630"></script>
-<script src="figuren/latein.js?v=2612021630"></script>
-<script src="figuren/gesellschaft.js?v=2612021630"></script>
-<script src="figuren/karibik.js?v=2612021630"></script>
-<script src="figuren/weitere.js?v=2612021630"></script>
-<script src="figuren/mehr.js?v=2612021630"></script>
-<script src="figuren/wtp.js?v=2612021630"></script>
-<script src="figuren/neu.js?v=2612021630"></script>
-<script src="figuren/kurs.js?v=2612021630"></script>
-<script src="figuren/profi.js?v=2612021630"></script>
-<script src="figuren/belegt.js?v=2612021630"></script>
-<script src="figuren/folgen.js?v=2612021630"></script>
-<script src="figuren/info.js?v=2612021630"></script>
-<script src="figuren/lehrplan.js?v=2612021630"></script>
-<script src="figuren/quellen.js?v=2612021630"></script>
-<script src="figuren/annemarie.js?v=2612021630"></script>
-<script src="figuren/arme.js?v=2612021630"></script>
-<script src="figuren/syllabus.js?v=2612021630"></script>
-<script src="js/speicher.js?v=2612021630"></script>
-<script src="js/engine.js?v=2612021630"></script>
-<script src="js/figurdaten.js?v=2612021630"></script>
-<script src="js/technik.js?v=2612021630"></script>
-<script src="lib/three.js?v=2612021630"></script>
-<script src="lib/OrbitControls.js?v=2612021630"></script>
-<script src="lib/Reflector.js?v=2612021630"></script>
-<script src="js/szene.js?v=2612021630"></script>
-<script src="js/app.js?v=2612021630"></script>
-<script src="js/lernen.js?v=2612021630"></script>
-<script src="js/profi.js?v=2612021630"></script>
-<script src="js/stream.js?v=2612021630"></script>
-<script src="js/editor.js?v=2612021630"></script>
+<script src="js/basis.js?v=2612021700"></script>
+<script src="figuren/standard.js?v=2612021700"></script>
+<script src="figuren/latein.js?v=2612021700"></script>
+<script src="figuren/gesellschaft.js?v=2612021700"></script>
+<script src="figuren/karibik.js?v=2612021700"></script>
+<script src="figuren/weitere.js?v=2612021700"></script>
+<script src="figuren/mehr.js?v=2612021700"></script>
+<script src="figuren/wtp.js?v=2612021700"></script>
+<script src="figuren/neu.js?v=2612021700"></script>
+<script src="figuren/kurs.js?v=2612021700"></script>
+<script src="figuren/profi.js?v=2612021700"></script>
+<script src="figuren/belegt.js?v=2612021700"></script>
+<script src="figuren/folgen.js?v=2612021700"></script>
+<script src="figuren/info.js?v=2612021700"></script>
+<script src="figuren/lehrplan.js?v=2612021700"></script>
+<script src="figuren/quellen.js?v=2612021700"></script>
+<script src="figuren/annemarie.js?v=2612021700"></script>
+<script src="figuren/arme.js?v=2612021700"></script>
+<script src="figuren/syllabus.js?v=2612021700"></script>
+<script src="js/speicher.js?v=2612021700"></script>
+<script src="js/engine.js?v=2612021700"></script>
+<script src="js/figurdaten.js?v=2612021700"></script>
+<script src="js/technik.js?v=2612021700"></script>
+<script src="lib/three.js?v=2612021700"></script>
+<script src="lib/OrbitControls.js?v=2612021700"></script>
+<script src="lib/Reflector.js?v=2612021700"></script>
+<script src="js/szene.js?v=2612021700"></script>
+<script src="js/app.js?v=2612021700"></script>
+<script src="js/lernen.js?v=2612021700"></script>
+<script src="js/profi.js?v=2612021700"></script>
+<script src="js/stream.js?v=2612021700"></script>
+<script src="js/editor.js?v=2612021700"></script>
 </body>
 </html>

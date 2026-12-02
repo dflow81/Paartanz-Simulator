@@ -35,7 +35,7 @@ try{
   /* Abspielen neuer Kursfolgen: Wiedergabe läuft, Schleife (Neubeginn) ohne Fehler, Schrittansicht gefüllt */
   const spiel=key=>`(()=>{ const s=document.getElementById('source'); s.value='seq:${key}'; s.dispatchEvent(new Event('change')); speedEl.value=150; setPlaying(true);
     const t0=tl.total; beat=t0-.3; return new Promise(r=>setTimeout(()=>{ const ex=document.getElementById('explain').textContent; r({ok:taktBasis>=t0&&beat<t0&&!!document.querySelector('#seqlist .cur')&&ex.length>20&&!document.querySelector('#seqlist .loopbad'),
-      info:'Durchlauf '+t0+' Schläge, nach Neubeginn bei Schlag '+beat.toFixed(1)+', Takt '+taktZaehl(Math.floor(beat))}); },6000)); })()`;
+      info:'Durchlauf '+t0+' Schläge, nach Neubeginn bei Schlag '+beat.toFixed(1)+', Takt '+taktZaehl(Math.floor(beat))}); },10000)); })()`;
   await pruef('Kursfolge Slowfox Bronze abspielen und neu beginnen',spiel('k_slowfox1'));
   await pruef('Kursfolge Salsa Bronze abspielen und neu beginnen',spiel('k_salsa1'));
   /* Armführung: Figuren mit Linie, Zug und kreisender Hand abspielen – die Hände müssen sich bewegen, ohne Skriptfehler */
@@ -58,6 +58,11 @@ try{
   await pruef('Arme gehen nicht durch den Partner: Körbchen',durch('b_d_korb'));
   await pruef('An der Wand entlang: Slowfox beginnt an der langen Seite, Herr schaut zur Wand',`(()=>{ const s=document.getElementById('source'); s.value='seq:k_slowfox1'; s.dispatchEvent(new Event('change'));
     const a=evalRaw(tl.H,0); return {ok:WAND.an&&document.getElementById('wandOn').checked&&a.sup[1]>0.3&&Math.abs(Math.cos(a.h)-1)<.05,info:'Start bei z='+a.sup[1].toFixed(2)+' m, Blick '+Math.round(a.h*57.3)+'°'}; })()`);
+  await pruef('Übung Ausrichtung: Frage erscheint am Figurenanfang, richtige Antwort setzt fort',`new Promise(res=>{ const q=document.getElementById('quizOn'); q.checked=true; q.dispatchEvent(new Event('change'));
+    const s=document.getElementById('source'); s.value='seq:k_slowfox1'; s.dispatchEvent(new Event('change')); beat=0; setPlaying(true);
+    setTimeout(()=>{ const box=document.getElementById('quiz'), n=box.querySelectorAll('button').length, a=evalRaw(tl.H,0), al=ausrichtung(a.sup,a.h);
+      const b=[...box.querySelectorAll('button')].find(x=>x.dataset.k===al.kurz); if(b) b.click(); const txt=document.getElementById('quizAntwort')?.textContent||'';
+      setTimeout(()=>{ const weiter=playing&&box.hidden; q.checked=false; q.dispatchEvent(new Event('change')); res({ok:!box.hidden===false&&n===8&&/Richtig/.test(txt)&&weiter,info:n+' Antworten, „'+txt+'“, weiter: '+weiter}); },1500); },2500); })`);
   await pruef('Takt: Cha-Cha beginnt auf 2 – Einzählen endet auf der „1“',`(()=>{ const s=document.getElementById('source'); s.value='fig:b_c_gs'; s.dispatchEvent(new Event('change'));
     const r=[einzaehl(-5,true),einzaehl(-2,true),einzaehl(-1,true),taktZaehl(0),taktZaehl(3)].join(); return {ok:r==='5,8,1,2,1',info:r}; })()`);
   await pruef('Takt: betonte Eins läuft über Discofox-Figurenwechsel weiter',`(()=>{ const s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change'));

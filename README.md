@@ -28,6 +28,7 @@ Ein 3D-Simulator im Browser zum Lernen und Üben von Paartänzen. Herr und Dame 
 - **Führungshinweise** beim Tanzen („Herr hebt die linke Hand – die Dame dreht darunter"), auch eigene je Schritt
 - **Tempo-Trainer:** eine Figur in Schleife, jede Runde etwas schneller
 - **An der Wand entlang in Tanzrichtung:** In Walzer, Tango, Slowfox, Quickstep, Foxtrott und den anderen fortschreitenden Tänzen tanzt das Paar gegen den Uhrzeigersinn um die Fläche; der Herr beginnt mit Blick zur Wand (einstellbar)
+- **Ballsaal und Übung:** bis zu 5 Paare, die einander ausweichen; an den Ecken passende Eckfiguren; Übung „Ausrichtung“: vor jeder Figur raten, wohin der Herr schaut
 - **Teilen per Link:** Eine Tanzfolge steckt in der Adresse – der Tanzpartner öffnet sie einfach im Browser
 - **Export und Import** eigener Figuren und Folgen als Datei
 - **Übungsmusik:** ein einfacher Rhythmus passend zum Tanz, ganz ohne eigene Musikdatei; bei eigener Musik schlägt der Simulator Tänze vor, die zum Tempo passen

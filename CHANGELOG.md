@@ -1,7 +1,9 @@
 # Änderungsprotokoll
 
-## 2026-12-02: Eckfiguren, Generator für die Wand, Ballsaal
+## 2026-12-02: Eckfiguren, Generator für die Wand, Ballsaal, Übung Ausrichtung
 
+- **Übung Ausrichtung** (Profi-Bereich): Die Wiedergabe hält am Anfang jeder Figur an, du wählst, wohin der Herr schaut (in Tanzrichtung, diagonal zur Mitte, zur Mitte … zur Wand, diagonal zur Wand); die App zeigt richtig oder falsch, die richtige Antwort und den Punktestand und tanzt weiter.
+- Weitere Paare und die nächste Runde werden schon 8 Schläge vor dem Rundenende vorausberechnet, die weiteren Paare nacheinander (kein Ruckeln am Rundenende).
 - **Ballsaal-Betrieb:** bis zu 5 Paare. Im Wandmodus stehen sie gleichmäßig verteilt auf der Bahn rund um die Fläche; jedes weitere Paar kennt die Wege der schon berechneten und lenkt so, dass es ihnen nicht näher als etwa 1,3 m kommt. Auf der großen Fläche (12 × 9 m) bleiben 5 Paare immer über 1,2 m auseinander; auf der mittleren Fläche sind 3 Paare in höchstens 1,4 % der Zeit näher als 1 m (vorher bis 5,6 %). Mehr als 3 Paare sind auf der mittleren Fläche eng.
 - Folgen-Generator: Ist „An der Wand entlang“ eingeschaltet, vergleicht er bei den fortschreitenden Tänzen drei Entwürfe und nimmt den, der am weitesten in Tanzrichtung um die Fläche kommt (je nach Tanz 20–150 % mehr Umlauf; etwa 2 Sekunden).
 - Im Wandmodus wird an jeder Ecke eine passende Eckfigur eingeschoben (Slowfox Richtungswechsel oder Linksdrehung, Quickstep Linksdrehung mit Chassé oder Quick Open Reverse, Walzer Karree mit Linksdrehung, Tango Wiegeschritt mit Linksdrehung, Foxtrott/Marschfox/Two Step/Nordic Tango Linksdrehung, Wiener Walzer Linksdrehung …). Sie muss nach Fuß und Haltung zur vorigen und nächsten Figur passen und erscheint als „Ecke: …“. Abschaltbar unter „Raum und Kleidung“. Über alle Folgen der fortschreitenden Tänze: 141 Eckfiguren, 79 von 87 Folgen laufen in Tanzrichtung.

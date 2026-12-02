@@ -78,3 +78,20 @@ setInterval(()=>{ if(!$('turnierOn').checked||!tl) return; const t=clamp(beat,0,
 /* ---------- Figuren-Qualitätsprüfung ---------- */
 $('qualBtn').onclick=()=>{ const out=$('qualOut'); out.textContent='Prüfe …'; setTimeout(()=>{ const d=curDance()===ALL?null:curDance(), r=qualitaetAlle(d);
   out.innerHTML=`<b>${r.geprueft} Figuren${d?' ('+esc(d)+')':''} geprüft: ${r.fehler} Fehler, ${r.warnungen} Warnungen.</b>`+r.liste.slice(0,40).map(x=>`<div class="qz"><b>${esc(x.tanz)} – ${esc(x.name)}</b>${x.q.map(q=>`<br><span class="${q.art==='fehler'?'qf':'qw'}">${q.art==='fehler'?'✖':'⚠'} ${esc(q.text)}</span>`).join('')}</div>`).join('')+(r.liste.length>40?`<div>… und ${r.liste.length-40} weitere</div>`:''); },30); };
+
+/* ---------- Übung Ausrichtung: vor jeder Figur raten, wohin der Herr schaut (LOD, DC, C … wie im Turniermodus) ---------- */
+let quizSchluessel=null; const quizStand={ok:0,n:0};
+function quizPruefen(s){
+  if(!$('quizOn').checked||!playing||!tl||!s||s.blockStart===undefined) return;
+  const key=s.blockStart+'|'+taktBasis; if(key===quizSchluessel) return; quizSchluessel=key;
+  const a=evalRaw(tl.H,Math.max(0,s.blockStart)), al=ausrichtung(a.sup,a.h), box=$('quiz');
+  setPlaying(false);
+  box.innerHTML=`<b>Wohin schaut der Herr am Anfang von „${esc(s.name||'')}“?</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">`+
+    AUSRICHT.map(([g,k,l])=>`<button data-k="${k}" style="padding:6px;text-align:left"><b>${k}</b> – ${esc(l)}</button>`).join('')+`</div><div id="quizAntwort" style="margin-top:8px;min-height:1.2em"></div>`;
+  box.hidden=false;
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const ok=b.dataset.k===al.kurz; quizStand.n++; if(ok) quizStand.ok++;
+    box.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(x.dataset.k===al.kurz) x.style.outline='2px solid #4c4'; else if(x===b) x.style.outline='2px solid #c44'; });
+    $('quizAntwort').innerHTML=(ok?'✔ Richtig':'✖ Richtig wäre <b>'+al.kurz+'</b> – '+esc(al.lang))+` · ${quizStand.ok} von ${quizStand.n} richtig`;
+    setTimeout(()=>{ box.hidden=true; setPlaying(true); },ok?900:2200); });
+}
+$('quizOn').onchange=()=>{ quizSchluessel=null; if(!$('quizOn').checked) $('quiz').hidden=true; };
