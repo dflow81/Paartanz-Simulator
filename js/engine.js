@@ -84,7 +84,7 @@ function styleOf(d){ if(TANZ_DATEN[d]) return STYLES[TANZ_DATEN[d].stil]; d=(d||
 const holdGeo=(hold,sty)=>hold==='zu'||hold==='prom'?{gap:sty.gap,off:sty.off,face:Math.PI}:hold==='hoch'?{gap:.62,off:0,face:Math.PI}:
   hold==='offen'||hold==='kreuz'?{gap:.8,off:0,face:Math.PI}:hold==='korb'?{gap:.1,off:.37,face:0,spin:1}:hold==='schatten'?{gap:.32,off:.12,face:0,spin:-1}:
   hold==='faecher'?{gap:.32,off:-.75,face:-Math.PI/2,exact:true}:hold==='hochB'?{gap:.62,off:0,face:Math.PI}:hold==='hammer'?{gap:.5,off:.08,face:Math.PI}:
-  hold==='schulter'?{gap:.42,off:0,face:Math.PI}:hold==='schal'?{gap:-.3,off:0,face:Math.PI}:hold==='brezel'?{gap:.1,off:.37,face:0}:{gap:.85,off:0,face:Math.PI};
+  hold==='sweet'?{gap:.36,off:.18,face:0,spin:-1}:hold==='hochR'?{gap:.5,off:.1,face:Math.PI}:hold==='schulter'?{gap:.42,off:0,face:Math.PI}:hold==='schal'?{gap:-.3,off:0,face:Math.PI}:hold==='brezel'?{gap:.1,off:.37,face:0}:{gap:.85,off:0,face:Math.PI};
 const RISE={'1':.15,'2':1,'3':0,'4':.15,'5':1,'6':0,S:.2,Q:.75,'&':1,a:1};
 
 const startH=(x=0,z=0,h=0)=>{ const lf=dirv(h).lf; return {L:[x+lf[0]*.1,z+lf[1]*.1],R:[x-lf[0]*.1,z-lf[1]*.1],yL:h,yR:h,pL:0,pR:0,h,sup:[x,z],side:0,rise:0,hold:null}; };

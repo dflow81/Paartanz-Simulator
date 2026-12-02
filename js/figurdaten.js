@@ -97,7 +97,7 @@ function grundHaltung(dance){
      Promenade, nach Technikbuch käme vorher eine Figur, die in der Promenade endet (z. B. Link).
    Die Richtung im Raum ist kein Hindernis: Alle Figuren sind relativ zur Blickrichtung beschrieben, und die
    Engine lenkt das Paar beim Tanzen so, dass es auf der Fläche bleibt. Ob das gelingt, prüft folgePruefen(). */
-const HALT_ART={zu:'eng',prom:'eng',offen:'hand',LR:'hand',RL:'hand',hoch:'hand',kreuz:'hand',frei:'hand',korb:'seite',schatten:'seite',faecher:'faecher',hochB:'hand',hammer:'hand',schal:'hand',brezel:'hand',schulter:'eng'};
+const HALT_ART={zu:'eng',prom:'eng',offen:'hand',LR:'hand',RL:'hand',hoch:'hand',kreuz:'hand',frei:'hand',korb:'seite',schatten:'seite',faecher:'faecher',hochB:'hand',hammer:'hand',schal:'hand',brezel:'hand',schulter:'eng',sweet:'seite',hochR:'hand'};
 function uebergang(A,B){
   const g=[]; let ok=true, wechsel=false, vereinfacht=false;
   if(A.tanz!==B.tanz){ ok=false; g.push('anderer Tanz ('+A.tanz+' / '+B.tanz+')'); }

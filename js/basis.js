@@ -19,13 +19,15 @@ const HOLDS={zu:['geschlossen','geschlossene Tanzhaltung'],prom:['Promenade','Pr
   schal:['Schal','ihre rechte Hand liegt mit seiner linken auf seiner rechten Schulter'],
   brezel:['Brezel','beide Armpaare hinter den Rücken verschränkt'],
   schulter:['Schulterfassung','ihre Hände auf seinen Schultern, seine an ihrer Taille'],
+  sweet:['Sweetheart','Herr links hinter der Dame, beide schauen in dieselbe Richtung, beide Hände über ihren Schultern gefasst'],
+  hochR:['rechte Hand hoch','rechte Hände über dem Kopf der Dame gefasst (Drehung unter der rechten Hand)'],
   frei:['ohne','ohne Fassung']};
 const MIRROR={vor:'rueck',rueck:'vor',vorAussen:'rueckAussen',rueckAussen:'vorAussen',diagVor:'diagRueck',diagRueck:'diagVor',kreuz:'kreuzHinter',kreuzHinter:'kreuz',tap:'tap',tapRueck:'tap'};
 
 /* Führungshinweise, die beim Wechsel in eine Haltung automatisch eingeblendet werden (ein Schritt kann mit „tip“ einen eigenen haben) */
 const HOLD_TIP={zu:'Zurück in die geschlossene Tanzhaltung',prom:'Zur Promenade öffnen – beide schauen zur gefassten Hand',
   offen:'Auf Abstand gehen, beide Hände fassen',LR:'Nur seine linke Hand hält ihre rechte',RL:'Nur seine rechte Hand hält ihre linke',
-  hoch:'Herr hebt die linke Hand – die Dame dreht darunter',kreuz:'Kreuzhandfassung: rechts in rechts, links in links',
+  hoch:'Herr hebt die linke Hand – die Dame dreht darunter',sweet:'Sweetheart: hinter die Dame, beide Hände über ihren Schultern fassen',hochR:'Linke Hände lösen, die rechten Hände heben – die Dame dreht darunter',kreuz:'Kreuzhandfassung: rechts in rechts, links in links',
   korb:'Dame ins Körbchen eindrehen, an seine rechte Seite',hochB:'Beide Arme hoch – Tunnel',hammer:'Ihr rechter Arm wird hinter ihren Rücken gewickelt',schal:'Ihre Hand gleitet auf seine Schulter (Schal)',brezel:'Arme hinter den Rücken verschränken (Brezel)',schulter:'Dame legt die Hände auf seine Schultern',schatten:'Dame vor den Herrn drehen (Schattenposition)',faecher:'Dame in den Fächer führen – sie geht an seine linke Seite, sein linker Arm öffnet sich',frei:'Hände lösen'};
 /* Armführung innerhalb einer Haltung (Schritt-Feld „arm“): Linie, Zug, Stopp */
 const ARME={aus:'Linie (freier Arm gestreckt)',zug:'Zug (Hand holt heran)',stopp:'Stopp (Hand hält dagegen)'};

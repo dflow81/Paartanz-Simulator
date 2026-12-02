@@ -2,6 +2,7 @@
 
 ## 2026-12-02: Annemarie-Polka
 
+- Neue Haltungen **Sweetheart** (Herr links hinter der Dame, beide Hände über ihren Schultern) und **rechte Hand hoch** (Drehung unter der rechten Hand); die Annemarie-Polka nutzt beide.
 - Neuer Tanz **Annemarie-Polka** (Partytanz im Kreis, 16 Zählzeiten, Sweetheart-Position, Herr und Dame mit denselben Schritten): linke Ferse zweimal vorn auftippen, rechte Ferse zweimal, vier Shuffles vorwärts, bei den letzten beiden dreht die Dame je ½ rechts unter seiner rechten Hand. Nach der Tanzbeschreibung von Bernhard & Bianca (Couple-Linedance Potsdam, 2020). Dazu die Teile einzeln zum Üben und zwei Folgen. Im Wandmodus läuft sie im Kreis in Tanzrichtung, der Herr beginnt mit Blick in Tanzrichtung.
 - Engine: Bei der Raumlenkung von Figuren mit eigenen Damenschritten wurde die Nachführung am Figurenende falsch gedreht angewendet; bei viel Lenkung entfernte sich die Dame (bei der Annemarie-Polka bis 2,8 m). Behoben.
 - Engine: Tipps ohne Gewicht drehen bei der Raumlenkung nicht mehr mit, lange Figuren (über 8 Schritte) werden anteilig weniger gelenkt; im Wandmodus schaut die Lenkung höchstens etwa 16 Schläge voraus. Im Wandmodus laufen jetzt 80 von 87 Folgen in Tanzrichtung (vorher 77 von 85).
