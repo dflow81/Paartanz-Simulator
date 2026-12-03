@@ -335,7 +335,7 @@ function reach(p,a,ra,b,rb){ for(let i=0;i<4;i++) for(const [c,r] of [[a,ra],[b,
 function handTargets(hold,sty,herr,dame,fx){ const t=haltungsHaende(hold,sty,herr,dame); return fx&&fx.arm?armFuehrung(t,hold,herr,dame,fx):t; }
 /* Welche Hände sind in einer Haltung gefasst? Die übrigen sind frei. */
 const GEFASST={zu:'HL HR DL DR',prom:'HL HR DL DR',offen:'HL HR DL DR',kreuz:'HL HR DL DR',korb:'HL HR DL DR',schatten:'HL HR DL DR',hochB:'HL HR DL DR',hammer:'HL HR DL DR',brezel:'HL HR DL DR',schulter:'HL HR DL DR',
-  LR:'HL DR',faecher:'HL DR',hoch:'HL DR',schal:'HL DR',RL:'HR DL',hochR:'HR DR',sweet:'HL HR DL DR',frei:''};
+  LR:'HL DR',faecher:'HL DR',hoch:'HL DR',schal:'HL DR',RL:'HR DL',hochR:'HR DR',sweet:'HL HR DL DR',sweetL:'HL HR DL DR',frei:''};
 function armFuehrung(t,hold,herr,dame,fx){
   const u=clamp(fx.u||0,0,1), w=Math.sin(Math.PI*u), ein=sm(u/.35), g=(GEFASST[hold]||'').split(' ').filter(Boolean);
   const paar=g.length===2?g:g.length===4?['HL','DR']:[];
@@ -389,7 +389,7 @@ function haltungsHaende(hold,sty,herr,dame){
     case 'hochR': { // rechte Hände gefasst über dem Kopf dessen, der sich dreht (Annemarie-Polka: die Dame dreht unter seiner rechten Hand)
       const P=(herr.spin||0)>(dame.spin||0)+.4?herr:dame, j=P.headPos.clone(); j.y+=.25*P.k; j.addScaledVector(P.fw,.09*Math.min(1,(P.spin||0)/2.5));
       reach(j,herr.sh.R,hr,dame.sh.R,dr); t.HR=j; t.DR=j.clone(); return t; }
-    case 'sweet': { // Sweetheart: der Herr links hinter der Dame, ihre Hände über ihren Schultern in seinen (rechts in rechts, links in links)
+    case 'sweet': case 'sweetL': { // Sweetheart: der Herr links hinter der Dame, ihre Hände über ihren Schultern in seinen (rechts in rechts, links in links)
       const r=dame.sh.R.clone().addScaledVector(dame.fw,.02), l=dame.sh.L.clone().addScaledVector(dame.fw,.02); r.y+=.07*dame.k; l.y+=.07*dame.k;
       reach(r,herr.sh.R,hr,dame.sh.R,dr); reach(l,herr.sh.L,hr,dame.sh.L,dr); return {HR:r,DR:r.clone(),HL:l,DL:l.clone()}; }
     case 'hochB': { // beide Hände gefasst und über dem Kopf der Dame (Tunnel)

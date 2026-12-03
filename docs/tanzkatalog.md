@@ -38,6 +38,10 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Annemarie-Polka | 4/4 | 1–8 (Hacke), 1&2 3&4 5&6 7&8 (Shuffle) | 8 | 120 | federnd | 3 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sixteen Step | 4/4 | 1–8 (Tippen, Stampfen, Drehung), 1&2 3&4 5&6 7&8 (Shuffle) | 8 | 124 | federnd | 4 | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Barn Dance | 4/4 | 1–8 | 8 | 112 | federnd | 5 | 2 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cowboy Cha Cha | 4/4 | 1 2 3&4 5 6 7&8 | 4 | 112 | Latein mit Hüftaktion | 4 | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Paula | 4/4 | 1–8, 1–16, 1&2 3&4 5&6 7&8 | 8 | 120 | federnd | 3 | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tango With The Sheriff | 4/4 | 1–8 | 8 | 124 | Standard ohne Heben und Senken | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Country Western Cha Cha | 4/4 | 1 2 3&4 5 6 7&8 | 8 | 112 | Latein mit Hüftaktion | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Beispiele des Folgen-Generators
 

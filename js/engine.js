@@ -51,6 +51,10 @@ const TANZ_DATEN={
   'Annemarie-Polka':{stil:'bounce',takt:4,zaehl:'1–8 (Hacke), 1&2 3&4 5&6 7&8 (Shuffle)',phrase:8},
   'Sixteen Step':{stil:'bounce',takt:4,zaehl:'1–8 (Tippen, Stampfen, Drehung), 1&2 3&4 5&6 7&8 (Shuffle)',phrase:8},
   'Barn Dance':{stil:'bounce',takt:4,zaehl:'1–8',phrase:8},
+  'Cowboy Cha Cha':{stil:'latin',takt:4,zaehl:'1 2 3&4 5 6 7&8',phrase:4},
+  'Paula':{stil:'bounce',takt:4,zaehl:'1–8, 1–16, 1&2 3&4 5&6 7&8',phrase:8},
+  'Tango With The Sheriff':{stil:'tango',takt:4,zaehl:'1–8',phrase:8},
+  'Country Western Cha Cha':{stil:'latin',takt:4,zaehl:'1 2 3&4 5 6 7&8',phrase:8},
   'Salsa':{stil:'latin',takt:4,zaehl:'1 2 3 – 5 6 7',phrase:4},
   'Bachata':{stil:'latin',takt:4,zaehl:'1 2 3 Tap',phrase:4},
   'Merengue':{stil:'latin',takt:4,zaehl:'1–8',phrase:2},
@@ -86,7 +90,7 @@ function styleOf(d){ if(TANZ_DATEN[d]) return STYLES[TANZ_DATEN[d].stil]; d=(d||
 const holdGeo=(hold,sty)=>hold==='zu'||hold==='prom'?{gap:sty.gap,off:sty.off,face:Math.PI}:hold==='hoch'?{gap:.62,off:0,face:Math.PI}:
   hold==='offen'||hold==='kreuz'?{gap:.8,off:0,face:Math.PI}:hold==='korb'?{gap:.1,off:.37,face:0,spin:1}:hold==='schatten'?{gap:.32,off:.12,face:0,spin:-1}:
   hold==='faecher'?{gap:.32,off:-.75,face:-Math.PI/2,exact:true}:hold==='hochB'?{gap:.62,off:0,face:Math.PI}:hold==='hammer'?{gap:.5,off:.08,face:Math.PI}:
-  hold==='sweet'?{gap:.36,off:.18,face:0,spin:-1}:hold==='hochR'?{gap:.5,off:.1,face:Math.PI}:hold==='schulter'?{gap:.42,off:0,face:Math.PI}:hold==='schal'?{gap:-.3,off:0,face:Math.PI}:hold==='brezel'?{gap:.1,off:.37,face:0}:{gap:.85,off:0,face:Math.PI};
+  hold==='sweet'?{gap:.36,off:.18,face:0,spin:-1}:hold==='sweetL'?{gap:.36,off:-.18,face:0,spin:1}:hold==='hochR'?{gap:.5,off:.1,face:Math.PI}:hold==='schulter'?{gap:.42,off:0,face:Math.PI}:hold==='schal'?{gap:-.3,off:0,face:Math.PI}:hold==='brezel'?{gap:.1,off:.37,face:0}:{gap:.85,off:0,face:Math.PI};
 const RISE={'1':.15,'2':1,'3':0,'4':.15,'5':1,'6':0,S:.2,Q:.75,'&':1,a:1};
 
 const startH=(x=0,z=0,h=0)=>{ const lf=dirv(h).lf; return {L:[x+lf[0]*.1,z+lf[1]*.1],R:[x-lf[0]*.1,z-lf[1]*.1],yL:h,yR:h,pL:0,pR:0,h,sup:[x,z],side:0,rise:0,hold:null}; };
@@ -173,13 +177,13 @@ const outside=p=>Math.max(0,Math.abs(p[0])-(ROOM.w/2-ROOM.margin))+Math.max(0,Ma
    in einer Bahn etwa BAHN() Meter von der Wand; an den Ecken wird links herum weitergetanzt. Start an der langen Seite, Blick zur Wand
    (oder diagonal zur Wand bzw. in Tanzrichtung). Die App schaltet das ein (WAND.an), die Tests rechnen ohne. */
 const WAND={an:false,start:'W',ecke:true,kv:.06,kb:.03,ko:10,ka:4};   // ecke: an Ecken eine Eckfigur einschieben   // kv: Vorankommen, kb: Bahn, ko: Rand (Gewichte der Raumlenkung)
-const FORTSCHREITEND=new Set(['Langsamer Walzer','Wiener Walzer','Tango','Slowfox','Quickstep','Foxtrott','Marschfox','Tango Americano','Nordic Tango','Tangowalzer','Walzer-Musette','Polka','Two Step','Tango Argentino','Annemarie-Polka','Sixteen Step','Barn Dance']);   // Samba und Paso Doble werden hier überwiegend am Platz getanzt
+const FORTSCHREITEND=new Set(['Langsamer Walzer','Wiener Walzer','Tango','Slowfox','Quickstep','Foxtrott','Marschfox','Tango Americano','Nordic Tango','Tangowalzer','Walzer-Musette','Polka','Two Step','Tango Argentino','Annemarie-Polka','Sixteen Step','Barn Dance','Paula']);   // Samba und Paso Doble werden hier überwiegend am Platz getanzt
 const wandAbst=p=>Math.min(ROOM.w/2-Math.abs(p[0]),ROOM.d/2-Math.abs(p[1]));
 const BAHN=()=>Math.min(1.7,Math.min(ROOM.w,ROOM.d)/2-.3);
 function lodVon(p){ const s=[[ROOM.d/2-p[1],[1,0]],[ROOM.w/2-p[0],[0,-1]],[p[1]+ROOM.d/2,[-1,0]],[p[0]+ROOM.w/2,[0,1]]]; return s.reduce((a,b)=>b[0]<a[0]?b:a)[1]; }
 const wandHier=F=>WAND.an&&FORTSCHREITEND.has(F&&F.dance);
 /* Startplatz: Paar 0 an der langen Seite A, weitere Paare an den anderen Seiten; Blickrichtung nach WAND.start */
-const START_LOD=new Set(['Annemarie-Polka','Sixteen Step']);   // Kreistänze: der Herr beginnt mit Blick in Tanzrichtung
+const START_LOD=new Set(['Annemarie-Polka','Sixteen Step','Paula']);   // Kreistänze: der Herr beginnt mit Blick in Tanzrichtung
 function startWand(i=0,F,n=1){ const st=F&&START_LOD.has(F.dance)?'LOD':WAND.start, b=Math.min(BAHN()+(st==='W'?.6:0),Math.min(ROOM.w,ROOM.d)/2-.2);
   /* n Paare gleichmäßig auf der Bahn rund um die Fläche verteilt (gegen den Uhrzeigersinn ab Seite A), Paar 0 an der langen Seite A */
   const X=ROOM.w/2-b, Z=ROOM.d/2-b, P=4*(X+Z), s0=Math.min(Math.max(.6,2.2-(ROOM.w/2-X)),X), sl=((s0+i*P/Math.max(1,n))%P+P)%P;

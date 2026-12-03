@@ -57,3 +57,7 @@ Jede Figur hat für **jeden Schritt von Herr und Dame**: Belastungsfuß, freier 
 - [Annemarie-Polka](technik/annemarie-polka.md) – 3 Figuren
 - [Sixteen Step](technik/sixteen-step.md) – 4 Figuren
 - [Barn Dance](technik/barn-dance.md) – 5 Figuren
+- [Cowboy Cha Cha](technik/cowboy-cha-cha.md) – 4 Figuren
+- [Paula](technik/paula.md) – 3 Figuren
+- [Tango With The Sheriff](technik/tango-with-the-sheriff.md) – 1 Figuren
+- [Country Western Cha Cha](technik/country-western-cha-cha.md) – 1 Figuren

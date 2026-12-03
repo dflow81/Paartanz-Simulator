@@ -4,7 +4,7 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 
 ## Bestand
 
-- **34 Tänze**, **569 Figuren**, **198 Beispiel- und Kursfolgen**
+- **38 Tänze**, **578 Figuren**, **203 Beispiel- und Kursfolgen**
 - Vollständige Zuordnung jeder Figur (Tanz, Startfuß, Endfuß, Haltung, Schwierigkeit): [figurenkatalog.md](figurenkatalog.md)
 
 | Tanz | Figuren | Stufe festgelegt | Stufe geschätzt |
@@ -43,6 +43,10 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Annemarie-Polka | 3 | 3 | 0 |
 | Sixteen Step | 4 | 4 | 0 |
 | Barn Dance | 5 | 5 | 0 |
+| Cowboy Cha Cha | 4 | 4 | 0 |
+| Paula | 3 | 3 | 0 |
+| Tango With The Sheriff | 1 | 1 | 0 |
+| Country Western Cha Cha | 1 | 1 | 0 |
 
 ## Dubletten
 
@@ -165,14 +169,23 @@ Dubletten wurden nicht gelöscht, weil gespeicherte eigene Folgen auf diese Figu
 - Barn Dance – Teil 2: Grapevine und Rolling Vine mit Klatschen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
 - Barn Dance – Teil 3: Hitch-Schritte in Tanzrichtung: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
 - Barn Dance – Teil 4: auseinander und wieder zusammen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
+- Cowboy Cha Cha – Cowboy Cha Cha (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf (Darstellung schematisch)
+- Cowboy Cha Cha – Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf (Darstellung schematisch)
+- Cowboy Cha Cha – Teil 2: Back Rock, Shuffle ½ rechts, Back Rock, Shuffle ¼ links: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf (Darstellung schematisch)
+- Cowboy Cha Cha – Teil 3: zwei Step Turns: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf (Darstellung schematisch)
+- Paula – Paula (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf (Darstellung schematisch)
+- Paula – Teil 1: Stampfen, Seite tippen, ¼ rechts: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf (Darstellung schematisch)
+- Paula – Teil 2: Kick, zurück, zwei ganze Drehungen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf (Darstellung schematisch)
+- Tango With The Sheriff – Tango With The Sheriff (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Tango%20With%20A%20Sheriff.pdf (Darstellung schematisch)
+- Country Western Cha Cha – Country & Western Cha Cha (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Country%20Western%20Cha%20Cha.pdf (Darstellung schematisch)
 
 ## Unvollständige Figuren
 
 - Figuren ohne Schritte, Startfuß oder Endfuß: **0** (wird von `node tests/test.js` geprüft)
-- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 569
+- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 578
 
 ## Inkonsistente Figuren (Figuren-Qualitätsprüfung)
 
-569 Figuren geprüft: **0 Fehler, 0 Warnungen**.
+578 Figuren geprüft: **0 Fehler, 0 Warnungen**.
 
 Keine Auffälligkeiten.

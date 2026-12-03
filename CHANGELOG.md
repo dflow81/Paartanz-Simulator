@@ -1,5 +1,15 @@
 # Änderungsprotokoll
 
+## 2026-12-03: Weitere Country-Paartänze
+
+- Vier weitere Tänze aus derselben Quelle (Couple-Linedance Potsdam):
+  - **Cowboy Cha Cha** (Kelly Gellette & Michelle Stremche, 20 Zählzeiten, 4 Wände): Sweetheart mit der Dame links, beide gleich; bei den halben Drehungen am Platz wechselt sie die Seite, zum Schluss zwei Step Turns.
+  - **Paula** (Kreistanz, 32 Zählzeiten, Sweetheart): stampfen, Seite tippen, Kicks, je eine ganze Drehung rechts und links mit fünf Schritten, vier Shuffles.
+  - **Tango With The Sheriff** (Adrian Churm, 48 Zählzeiten, 4 Wände, geschlossene Haltung): Box, Seitschritte mit Stampfen, Rocks, Jazz Box, Kreuzschritte mit Sweep, Hitches. Die Dame tanzt gegengleich.
+  - **Country & Western Cha Cha** (48 Zählzeiten, geschlossene Haltung): Rocks und Shuffles, Step Turns der Dame in die Schattenposition und zurück, Cross Rocks, Rocks mit ¼ Drehung, ganze Drehungen am Platz.
+- Neue Haltung **Sweetheart links** (die Dame steht links vom Herrn).
+- Der Two Step der Quelle (Shuffle, Schritt) wurde nicht übernommen; der vorhandene Two Step mit „schnell, schnell, lang, lang“ bleibt.
+
 ## 2026-12-03: Sixteen Step und Barn Dance
 
 - Zwei neue Country-Kreistänze für Paare nach den Tanzbeschreibungen von Bernhard & Bianca (Couple-Linedance Potsdam, dieselbe Quelle wie die Annemarie-Polka):

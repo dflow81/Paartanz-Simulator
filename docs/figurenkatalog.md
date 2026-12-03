@@ -2,7 +2,7 @@
 
 Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte nicht von Hand bearbeiten.
 
-Stand: 569 Figuren in 34 Tänzen.
+Stand: 578 Figuren in 38 Tänzen.
 
 **Kursstufen:** 1 = Einsteiger (WTP 1), 2 = Bronze, 3 = Silber, 4 = Gold, 5 = Goldstar, 6 = Turnier, 7 = Freies Tanzen. Sie sind eine Orientierung am Aufbau üblicher Kurse, keine offizielle Zuordnung eines Verbands. Mit * markierte Stufen sind aus dem Schwierigkeitsgrad geschätzt.
 
@@ -746,4 +746,33 @@ Stand: 569 Figuren in 34 Tänzen.
 | Teil 4: auseinander und wieder zusammen | 1 | ★★★★ | Platz- und Positionswechsel | 1 2 3 4 5 6 7 8 (8) | L→R / R→L | ohne → beide Hände | 5: Barn Dance, Teil 1: Seite, ran, Seite, tippen, Teil 2: Grapevine und Rolling Vine mit Klatschen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
 | Barn Dance (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 (32) | L→R / R→L | beide Hände | 5: Barn Dance, Teil 1: Seite, ran, Seite, tippen, Teil 2: Grapevine und Rolling Vine mit Klatschen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
 | Teil 2: Grapevine und Rolling Vine mit Klatschen | 1 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 4 5 6 7 8 (8) | L→R / R→L | ohne | 5: Teil 2: Grapevine und Rolling Vine mit Klatschen, Teil 4: auseinander und wieder zusammen, Barn Dance | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
+
+## Cowboy Cha Cha
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Cowboy Cha Cha (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 & 4 5 6 7 & 8 1 2 3 & 4 5 6 7 & 8 1 2 3 4 (20) | L→R / L→R | Sweetheart links | 3: Cowboy Cha Cha, Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links, Teil 3: zwei Step Turns | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) |
+| Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links | 1 | ★★★★★ | Grundschritt | 1 2 3 & 4 5 6 7 & 8 (8) | L→R / L→R | Sweetheart links → Sweetheart | 1: Teil 2: Back Rock, Shuffle ½ rechts, Back Rock, Shuffle ¼ links | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) |
+| Teil 2: Back Rock, Shuffle ½ rechts, Back Rock, Shuffle ¼ links | 1 | ★★★★★ | Drehung | 1 2 3 & 4 5 6 7 & 8 (8) | L→R / L→R | Sweetheart → Sweetheart links | 3: Cowboy Cha Cha, Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links, Teil 3: zwei Step Turns | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) |
+| Teil 3: zwei Step Turns | 1 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 4 (4) | L→R / L→R | Sweetheart links | 3: Cowboy Cha Cha, Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links, Teil 3: zwei Step Turns | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) |
+
+## Paula
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Teil 1: Stampfen, Seite tippen, ¼ rechts | 1 | ★★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→R / R→R | Sweetheart | 1: Teil 2: Kick, zurück, zwei ganze Drehungen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf) |
+| Paula (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 1 & 2 3 & 4 5 & 6 7 & 8 (32) | R→L / R→L | Sweetheart | 2: Paula, Teil 1: Stampfen, Seite tippen, ¼ rechts | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf) |
+| Teil 2: Kick, zurück, zwei ganze Drehungen | 1 | ★★★★★ | Drehung | 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 (16) | L→L / L→L | Sweetheart → ohne | 2: Paula, Teil 1: Stampfen, Seite tippen, ¼ rechts | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf) |
+
+## Tango With The Sheriff
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Tango With The Sheriff (ganzer Ablauf) | 1 | ★★★ | Grundschritt | 1 3 4 5 7 8 1 2 4 5 6 8 1 2 3 5 6 7 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 (48) | L→R / R→L | geschlossen | 1: Tango With The Sheriff | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Tango%20With%20A%20Sheriff.pdf) |
+
+## Country Western Cha Cha
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Country & Western Cha Cha (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 & 4 5 6 7 & 8 1 2 3 & 4 5 6 7 & 8 1 2 3 & 4 5 6 7 & 8 1 2 3 & 4 5 6 7 & 8 1 2 3 & 4 5 6 7 & 8 1 2 3 & 4 5 6 7 & 8 (48) | L→R / R→L | geschlossen | 1: Country & Western Cha Cha | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Country%20Western%20Cha%20Cha.pdf) |
 

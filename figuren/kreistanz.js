@@ -1,4 +1,4 @@
-/* Country-Kreistänze für Paare (Tanzrichtung gegen den Uhrzeigersinn), nach den Tanzbeschreibungen von Bernhard & Bianca
+/* Country-Paartänze (Kreistänze in Tanzrichtung gegen den Uhrzeigersinn und Wandtänze), nach den Tanzbeschreibungen von Bernhard & Bianca
    (Couple-Linedance Potsdam, Choreographie jeweils unbekannt):
      Sixteen Step (24 Zählzeiten, Sweetheart, Stand 1.9.2021)
        1–8   R Ferse vorn, R tippen, R Ferse vorn, R abstellen, L Ferse vorn, L abstellen, R Spitze hinten, R tippen
@@ -14,6 +14,7 @@
 {
 const Q='https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/';
 const tip=(st,t)=>({...st,tip:t});
+const ohneH=st=>st.map(x=>{ const {hold,...r}=x; return r; });
 const shuffle=(f,c,h,l=22)=>{ const o=f==='L'?'R':'L'; return [S(f,'vor',l,.5,c[0],0,h),S(o,'schliessen',0,.5,'&',0,h),S(f,'vor',l,1,c[1],0,h)]; };
 
 /* ---------- Sixteen Step ---------- */
@@ -66,4 +67,80 @@ INFO.b_bd_hitch=[1,'prom','Teil 3 des Barn Dance: Nebeneinander in Tanzrichtung,
 INFO.b_bd_zurueck=[1,'pos','Teil 4 des Barn Dance: Zueinander drehen, drei Schritte auseinander, klatschen, drei Schritte zusammen, klatschen.','s'];
 folge('s_barndance','Barn Dance (viermal)',112,[['b_bd_ganz',4]]);
 folge('s_barndance_ueben','Barn Dance – Teile üben, dann ganz',112,[['b_bd_seit',1],['b_bd_vine',1],['b_bd_hitch',1],['b_bd_zurueck',1],['b_bd_ganz',2]]);
+/* ---------- Cowboy Cha Cha (Kelly Gellette & Michelle Stremche, 20 Zählzeiten, 4 Wände, Stand 23.6.2021) ----------
+   Sweetheart, aber die Dame beginnt LINKS vom Herrn; beide tanzen dieselben Schritte. Bei jeder halben Drehung am Platz wechselt sie die Seite. */
+const ccTeil1=[tip(S('L','vor',15,1,'1',0,'sweetL'),'Rock: links vor …'),S('R','platz',0,1,'2',0,'sweetL'),tip(S('L','platz',0,.5,'3',0,'sweetL'),'Cha-Cha am Platz'),S('R','platz',0,.5,'&',0,'sweetL'),S('L','platz',0,1,'4',0,'sweetL'),
+  tip(S('R','rueck',15,1,'5',0,'sweetL'),'Rechts zurück, Gewicht wieder links'),S('L','platz',0,1,'6',0,'sweetL'),tip(S('R','vor',10,.5,'7',90,'sweet'),'Shuffle mit ½ Drehung links – die Dame steht jetzt rechts'),S('L','schliessen',0,.5,'&',90,'sweet'),S('R','vor',10,1,'8',0,'sweet')];
+const ccTeil2=[tip(S('L','rueck',15,1,'1',0,'sweet'),'Links zurück, Gewicht wieder rechts'),S('R','platz',0,1,'2',0,'sweet'),tip(S('L','vor',10,.5,'3',-90,'sweetL'),'Shuffle mit ½ Drehung rechts – die Dame wieder links'),S('R','schliessen',0,.5,'&',-90,'sweetL'),S('L','vor',10,1,'4',0,'sweetL'),
+  tip(S('R','rueck',15,1,'5',0,'sweetL'),'Rechts zurück, Gewicht wieder links'),S('L','platz',0,1,'6',0,'sweetL'),tip(S('R','vor',20,.5,'7',45,'sweetL'),'Shuffle mit ¼ Drehung links – das Paar dreht um seine Mitte'),S('L','schliessen',0,.5,'&',45,'sweetL'),S('R','vor',12,1,'8',0,'sweetL')];
+/* Bei der Vierteldrehung dreht das Paar um seine gemeinsame Mitte: er geht dabei etwas vor, sie etwas zurück (sonst stünde sie danach vor ihm) */
+const ccTeil2D=[...ohneH(ccTeil2.slice(0,7)),S('R','rueck',15,.5,'7',45),S('L','schliessen',0,.5,'&',45),S('R','rueck',10,1,'8',0)];
+const ccTeil3=[tip(S('L','vor',15,1,'1',0,'sweetL'),'Step Turn: links vor – gleich die linken Hände lösen, die rechten heben'),S('R','platz',0,1,'2',-180,'hochR'),S('L','vor',15,1,'3',0,'hochR'),tip(S('R','platz',0,1,'4',-180,'sweetL'),'Linke Hände wieder fassen – Sweetheart')];
+tanz('Cowboy Cha Cha',112,{
+  b_cc_ganz:['Cowboy Cha Cha (ganzer Ablauf)',[...ccTeil1,...ccTeil2,...ccTeil3],[...ohneH(ccTeil1),...ccTeil2D,...ohneH(ccTeil3)]],
+  b_cc_teil1:['Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links',ccTeil1,ohneH(ccTeil1)],
+  b_cc_teil2:['Teil 2: Back Rock, Shuffle ½ rechts, Back Rock, Shuffle ¼ links',ccTeil2,ccTeil2D],
+  b_cc_dreh:['Teil 3: zwei Step Turns',ccTeil3,ohneH(ccTeil3)],
+});
+
+/* ---------- Paula (32 Zählzeiten, Kreis, Sweetheart, beide gleich; Übersetzung Henry Fuß) ----------
+   Wie bei den ganzen Drehungen gefasst wird, sagt die Beschreibung nicht; hier lösen beide die Hände und fassen danach wieder. */
+const paulaA=[tip(S('R','tap',0,1,'1',0,'sweet'),'Rechts zweimal aufstampfen (Gewicht bleibt links)'),S('R','tap',0,1,'2',0,'sweet'),tip(S('R','seit',25,1,'3',0,'sweet'),'Rechts zur Seite, links tippen'),S('L','tap',0,1,'4',0,'sweet'),
+  tip(S('L','seit',25,1,'5',0,'sweet'),'Links zur Seite, rechts tippen'),S('R','tap',0,1,'6',0,'sweet'),tip(S('R','schliessen',0,1,'7',-90,'sweet'),'¼ rechts, links tippen'),S('L','tap',0,1,'8',0,'sweet')];
+const voll=(f,c0,richt,h)=>{ const o=[]; for(let i=0;i<5;i++){ const g=i%2?(f==='L'?'R':'L'):f; o.push(S(g,'vor',8,1,String(c0+i),richt*72,h)); } return o; };
+const paulaB=[tip(S('L','seit',25,1,'1',90,'sweet'),'¼ links, links zur Seite'),tip(S('R','kick',20,1,'2',0,'sweet'),'Rechts vor kicken'),S('R','rueck',22,1,'3',0,'sweet'),S('L','rueck',22,1,'4',0,'sweet'),S('R','kick',20,1,'5',0,'frei'),
+  ...voll('R',6,-1,'frei').map((x,i)=>i?x:tip(x,'Ganze Drehung rechts herum mit fünf Schritten')),tip(S('L','kick',20,1,'11',0,'frei'),'Links vor kicken'),...voll('L',12,1,'frei').map((x,i)=>i?x:tip(x,'Ganze Drehung links herum mit fünf Schritten'))];
+const paulaC=[...shuffle('R',['1','2'],'sweet').map((x,i)=>i?x:tip(x,'Wieder Sweetheart – vier Shuffles vorwärts')),...shuffle('L',['3','4'],'sweet'),...shuffle('R',['5','6'],'sweet'),...shuffle('L',['7','8'],'sweet')];
+tanz('Paula',120,{
+  b_pa_ganz:['Paula (ganzer Ablauf)',[...paulaA,...paulaB,...paulaC],ohneH([...paulaA,...paulaB,...paulaC])],
+  b_pa_teil1:['Teil 1: Stampfen, Seite tippen, ¼ rechts',paulaA,ohneH(paulaA)],
+  b_pa_teil2:['Teil 2: Kick, zurück, zwei ganze Drehungen',paulaB,ohneH(paulaB)],
+});
+
+/* ---------- Tango With The Sheriff (Adrian Churm, 48 Zählzeiten, 4 Wände, geschlossene Haltung, Stand 27.10.2019) ----------
+   Hier sind nur die Schritte des Herrn eingetragen; die Dame tanzt gegengleich. In Teil 4 und 6 weicht die Damenbeschreibung davon ab. */
+tanz('Tango With The Sheriff',124,{
+  b_sh_ganz:['Tango With The Sheriff (ganzer Ablauf)',[
+    tip(S('L','vor',30,2,'1'),'Box: links vor, halten'),S('R','seit',30,1,'3'),S('L','schliessen',0,1,'4'),S('R','rueck',30,2,'5'),S('L','seit',30,1,'7'),S('R','schliessen',0,1,'8'),
+    tip(S('L','seit',35,1,'1'),'Links zur Seite, rechts heranziehen …'),S('R','tap',0,2,'2'),tip(S('R','tap',0,1,'4'),'… und aufstampfen'),S('R','seit',35,1,'5'),S('L','tap',0,2,'6'),S('L','tap',0,1,'8'),
+    tip(S('L','vor',15,1,'1'),'Rock vor, zurück, vor, halten'),S('R','platz',0,1,'2'),S('L','vor',30,2,'3'),S('R','vor',15,1,'5'),S('L','platz',0,1,'6'),S('R','vor',30,2,'7'),
+    tip(S('L','vor',25,1,'1'),'Jazz Box mit ¼ Drehung links'),S('R','rueck',25,1,'2'),S('L','seit',25,1,'3',90),S('R','schliessen',0,1,'4'),S('L','vor',25,1,'5'),S('R','seit',15,1,'6'),S('L','seit',30,1,'7'),S('R','schliessen',0,1,'8'),
+    tip(S('L','kreuzSeit',20,1,'1'),'Kreuzen, Seite, hinten kreuzen, rechts nach hinten ziehen'),S('R','seit',25,1,'2'),S('L','kreuzSeitHinter',20,1,'3'),S('R','tapRueck',20,1,'4'),S('R','kreuzSeitHinter',20,1,'5'),S('L','seit',25,1,'6'),S('R','kreuzSeit',20,1,'7'),S('L','tap',0,1,'8'),
+    tip(S('L','diagVor',22,1,'1'),'Diagonal vor, Knie heben'),S('R','kick',15,1,'2'),S('R','diagVor',22,1,'3'),S('L','kick',15,1,'4'),tip(S('L','vor',15,1,'5'),'Rock vor, zurück, vor, schließen'),S('R','platz',0,1,'6'),S('L','vor',25,1,'7'),S('R','schliessen',0,1,'8')]],
+});
+
+/* ---------- Country & Western Cha Cha (48 Zählzeiten, 1 Wand, geschlossene Haltung, Stand 19.7.2020) ---------- */
+const sh=(f,dir,l,c,turn=0,h)=>{ const o=f==='L'?'R':'L'; return [S(f,dir,l,.5,c[0],turn/2,h),S(o,dir==='platz'?'platz':'schliessen',0,.5,'&',turn/2,h),S(f,dir,l,1,c[1],0,h)]; };
+const cwHerr=[
+  tip(S('L','vor',15,1,'1',0,'zu'),'Rock vor, Shuffle zurück'),S('R','platz',0,1,'2',0,'zu'),...sh('L','rueck',12,['3','4'],0,'zu'),tip(S('R','rueck',15,1,'5',0,'LR'),'Seine rechte, ihre linke Hand lösen – Back Rock, Shuffle vor'),S('L','platz',0,1,'6',0,'LR'),...sh('R','vor',12,['7','8'],0,'LR'),
+  tip(S('L','vor',15,1,'1',0,'LR'),'Step Turn ½ rechts (die Hände über seinen Kopf)'),S('R','platz',0,1,'2',-180,'LR'),...sh('L','vor',12,['3','4'],0,'LR'),tip(S('R','vor',15,1,'5',0,'LR'),'Step Turn ½ links'),S('L','platz',0,1,'6',180,'LR'),...sh('R','vor',12,['7','8'],0,'LR'),
+  tip(S('L','vor',15,1,'1',0,'LR'),'Rock vor, Shuffle zurück'),S('R','platz',0,1,'2',0,'LR'),...sh('L','rueck',12,['3','4'],0,'zu'),tip(S('R','rueck',15,1,'5',0,'zu'),'Geschlossene Haltung – Back Rock, Shuffle vor'),S('L','platz',0,1,'6',0,'zu'),...sh('R','vor',12,['7','8'],0,'zu'),
+  tip(S('L','kreuz',12,1,'1',0,'zu'),'Vor kreuzen, Gewicht zurück, Cha-Cha am Platz'),S('R','platz',0,1,'2',0,'zu'),...sh('L','platz',0,['3','4'],0,'zu'),S('R','kreuz',12,1,'5',0,'zu'),S('L','platz',0,1,'6',0,'zu'),...sh('R','platz',0,['7','8'],0,'zu'),
+  tip(S('L','vor',15,1,'1',-90,'LR'),'Seine rechte Hand lösen – vor mit ¼ rechts und zurück'),S('R','platz',0,1,'2',90,'LR'),...sh('L','platz',0,['3','4'],0,'LR'),tip(S('R','vor',15,1,'5',90,'RL'),'Handwechsel – vor mit ¼ links und zurück'),S('L','platz',0,1,'6',-90,'RL'),...sh('R','platz',0,['7','8'],0,'RL'),
+  tip(S('L','platz',0,1,'1',-180,'frei'),'Ganze Drehung rechts, die Hände kurz berühren'),S('R','platz',0,1,'2',-180,'frei'),...sh('L','platz',0,['3','4'],0,'frei'),tip(S('R','platz',0,1,'5',180,'frei'),'Ganze Drehung links'),S('L','platz',0,1,'6',180,'frei'),...sh('R','platz',0,['7','8'],0,'zu')];
+const cwDame=[
+  S('R','rueck',15,1,'1'),S('L','platz',0,1,'2'),...sh('R','vor',12,['3','4']),S('L','vor',15,1,'5'),S('R','platz',0,1,'6'),...sh('L','rueck',12,['7','8']),
+  S('R','rueck',15,1,'1'),S('L','platz',0,1,'2'),...sh('R','vor',12,['3','4']),tip(S('L','vor',15,1,'5'),'Dame: Step Turn ½ rechts'),S('R','platz',0,1,'6',-180),...sh('L','vor',12,['7','8']),
+  tip(S('R','vor',15,1,'1'),'Dame: Step Turn ½ links, zurück zum Herrn'),S('L','platz',0,1,'2',180),...sh('R','vor',12,['3','4']),S('L','vor',15,1,'5'),S('R','platz',0,1,'6'),...sh('L','rueck',12,['7','8']),
+  S('R','kreuzHinter',12,1,'1'),S('L','platz',0,1,'2'),...sh('R','platz',0,['3','4']),S('L','kreuzHinter',12,1,'5'),S('R','platz',0,1,'6'),...sh('L','platz',0,['7','8']),
+  S('R','vor',15,1,'1',90),S('L','platz',0,1,'2',-90),...sh('R','platz',0,['3','4']),S('L','vor',15,1,'5',-90),S('R','platz',0,1,'6',90),...sh('L','platz',0,['7','8']),
+  S('R','platz',0,1,'1',180),S('L','platz',0,1,'2',180),...sh('R','platz',0,['3','4']),S('L','platz',0,1,'5',-180),S('R','platz',0,1,'6',-180),...sh('L','platz',0,['7','8'])];
+tanz('Country Western Cha Cha',112,{ b_cw_ganz:['Country & Western Cha Cha (ganzer Ablauf)',cwHerr,cwDame] });
+
+const PQ={b_cc_:'Cowboy%20Cha%20Cha%20.pdf',b_pa_:'Paula-32_circle.pdf',b_sh_:'Tango%20With%20A%20Sheriff.pdf',b_cw_:'Country%20Western%20Cha%20Cha.pdf'};
+for(const k of Object.keys(BUILTIN)){ const p=Object.keys(PQ).find(x=>k.startsWith(x)); if(p){ BUILTIN[k].ganz=true; QUELLEN[k]=Q+PQ[p]; } }
+INFO.b_cc_ganz=[1,'gs','Cowboy Cha Cha: Sweetheart mit der Dame links, beide tanzen dieselben Schritte. Rocks, Cha-Chas und Shuffles mit halben Drehungen am Platz – dabei wechselt die Dame jeweils die Seite. Zum Schluss zwei Step Turns unter den rechten Händen. Jede Runde endet ¼ weiter links (4 Wände).','s'];
+INFO.b_cc_teil1=[1,'gs','Teil 1 des Cowboy Cha Cha: Rock vor, Cha-Cha am Platz, Back Rock, Shuffle mit ½ Drehung links.','s'];
+INFO.b_cc_teil2=[1,'dreh','Teil 2 des Cowboy Cha Cha: Back Rock, Shuffle ½ rechts, Back Rock, Shuffle ¼ links.','s'];
+INFO.b_cc_dreh=[1,'solo','Teil 3 des Cowboy Cha Cha: linke Hände lösen, zwei Step Turns je ½ rechts, dann wieder Sweetheart.','s'];
+INFO.b_pa_ganz=[1,'gs','Paula: Kreistanz in Sweetheart, beide gleich. Stampfen, Seite tippen, ¼ rechts; ¼ links, Kick, zwei Schritte zurück, ganze Drehung rechts und links mit je fünf Schritten; vier Shuffles vorwärts.','s'];
+INFO.b_pa_teil1=[1,'gs','Teil 1 der Paula: zweimal stampfen, Seite tippen rechts und links, ¼ rechts.','s'];
+INFO.b_pa_teil2=[1,'dreh','Teil 2 der Paula: ¼ links, Kick, zwei Schritte zurück, Kick, ganze Drehung rechts, Kick, ganze Drehung links.','s'];
+INFO.b_sh_ganz=[1,'gs','Tango With The Sheriff: Country-Paartanz in geschlossener Haltung, 48 Zählzeiten. Box, Seitschritte mit Heranziehen und Stampfen, Rocks, Jazz Box mit ¼ links, Kreuzschritte mit Sweep, diagonale Schritte mit Hitch. Jede Runde ¼ weiter links.','s'];
+INFO.b_cw_ganz=[1,'gs','Country & Western Cha Cha: in geschlossener Haltung, 48 Zählzeiten. Rocks und Shuffles, Step Turns mit Handwechsel (die Dame dreht in die Schattenposition und zurück), Cross Rocks, Rocks mit ¼ Drehung, ganze Drehungen am Platz.','s'];
+folge('s_cowboycha','Cowboy Cha Cha (viermal)',112,[['b_cc_ganz',4]]);
+folge('s_cowboycha_ueben','Cowboy Cha Cha – Teile üben, dann ganz',112,[['b_cc_teil1',1],['b_cc_teil2',1],['b_cc_dreh',1],['b_cc_ganz',2]]);
+folge('s_paula','Paula (viermal)',120,[['b_pa_ganz',4]]);
+folge('s_sheriff','Tango With The Sheriff (viermal)',124,[['b_sh_ganz',4]]);
+folge('s_cwcha','Country & Western Cha Cha (zweimal)',112,[['b_cw_ganz',2]]);
 }
