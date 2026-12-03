@@ -4,7 +4,7 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 
 **Grundlage:** eine aus dem Fachwissen zusammengestellte Abgleichliste (`figuren/syllabus.js`) mit den allgemein bekannten Figurennamen der Medaillenprogramme, vor allem nach der englischen Technik (ISTD). Die offiziellen Lehrpläne von ADTV, DTV, ISTD und WDSF lagen nicht vor. Die Zuordnung zu den Stufen ist deshalb eine Orientierung und kann je nach Verband und Ausgabe abweichen. „Goldstar“ und „Turnier“ sind keine einheitlichen Verbandsstufen, sondern eine eigene Einordnung.
 
-Für diese Tänze gibt es keine Abgleichliste, weil kein vergleichbares Medaillenprogramm hinterlegt ist: Foxtrott, Blues, Rock'n'Roll, Polka, Bachata, Merengue, Boogie-Woogie, Tango Argentino, West Coast Swing, Walzer-Musette, Tangowalzer, Disco-Samba, Two Step, Bugg, Cumbia, Tango Americano, Nordic Tango, Mambo, Marschfox, Annemarie-Polka.
+Für diese Tänze gibt es keine Abgleichliste, weil kein vergleichbares Medaillenprogramm hinterlegt ist: Foxtrott, Blues, Rock'n'Roll, Polka, Bachata, Merengue, Boogie-Woogie, Tango Argentino, West Coast Swing, Walzer-Musette, Tangowalzer, Disco-Samba, Two Step, Bugg, Cumbia, Tango Americano, Nordic Tango, Mambo, Marschfox, Annemarie-Polka, Sixteen Step, Barn Dance.
 
 ## Priorisierte Liste der fehlenden Figuren
 

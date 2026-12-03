@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## 2026-12-03: Sixteen Step und Barn Dance
+
+- Zwei neue Country-Kreistänze für Paare nach den Tanzbeschreibungen von Bernhard & Bianca (Couple-Linedance Potsdam, dieselbe Quelle wie die Annemarie-Polka):
+  - **Sixteen Step** (24 Zählzeiten, Sweetheart): Fersen und Spitze tippen, zweimal stampfen, er tanzt einen Rocking Chair, während sie sich mit zwei Step Turns einmal links herum dreht, dann vier Shuffles vorwärts.
+  - **Barn Dance** (32 Zählzeiten, gegenüber mit beiden Händen, er schaut zur Wand): Seite-ran-Seite, Grapevine mit Abklatschen (sie rollt mit ganzer Drehung), nebeneinander vier Hitch-Schritte in Tanzrichtung, rückwärts auseinander und wieder zusammen.
+  - Je ein ganzer Ablauf, die einzelnen Teile zum Üben und zwei Folgen (viermal ganz; Teile üben, dann ganz). Beide laufen im Wandmodus in Tanzrichtung.
+- Den Sweetheart Scottish derselben Quelle gibt es nicht: Nach der Beschreibung schauen Herr und Dame am Ende in entgegengesetzte Richtungen.
+
 ## 2026-12-02: Bogenweg der Dame, Partnerwechsel
 
 - **Annemarie-Polka mit Partnerwechsel:** Mit mehreren Paaren an der Wand wandert jede Dame am Ende jeder Runde während ihrer zwei halben Drehungen zum Herrn des Paares davor und tanzt die nächste Runde mit ihm (Schalter unter „Raum und Kleidung“).

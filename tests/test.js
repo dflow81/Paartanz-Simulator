@@ -18,7 +18,7 @@ const c=ladeAlles();
 const R=code=>lauf(c,code);
 
 /* ---------- 1–3, 9, 12: Figuren laden, gültige Schritte, Start- und Endfuß ---------- */
-test('mindestens 450 Figuren in 32 Tänzen geladen',()=>R(`Object.keys(BUILTIN).length>=450&&DANCES.length===32`)||R(`Object.keys(BUILTIN).length+' Figuren, '+DANCES.length+' Tänze'`));
+test('mindestens 450 Figuren in 34 Tänzen geladen',()=>R(`Object.keys(BUILTIN).length>=450&&DANCES.length===34`)||R(`Object.keys(BUILTIN).length+' Figuren, '+DANCES.length+' Tänze'`));
 test('jeder Schritt hat gültigen Fuß, Richtung, Länge, Dauer, Drehung, Haltung und Zählzeit',()=>liste(R(`(()=>{ const bad=[];
   for(const [k,F] of Object.entries(BUILTIN)) for(const [w,st] of [['H',F.steps],['D',F.dame||[]]]) st.forEach((s,i)=>{
     const p=k+'/'+w+(i+1);
@@ -171,6 +171,13 @@ test('Annemarie-Polka: 16 Zählzeiten, beide gleiche Füße, Dame bleibt nah (20
   for(const an of [false,true]){ WAND.an=an; lastSteer=0; const t=simulate(flatten({items:[{fig:'b_am_ganz',rep:8}]}),{H:an?startWand(0,F):startH()}); let mn=9,mx=0,ang=0,pa=null;
     for(let b=0;b<t.total;b+=.25){ const a=evalRaw(t.H,b),d=evalRaw(t.D,b), x=Math.hypot(a.sup[0]-d.sup[0],a.sup[1]-d.sup[1]); mn=Math.min(mn,x); mx=Math.max(mx,x); const p=[(a.sup[0]+d.sup[0])/2,(a.sup[1]+d.sup[1])/2], w=Math.atan2(p[1],p[0]); if(pa!==null){ let dw=w-pa; if(dw>Math.PI) dw-=2*Math.PI; if(dw<-Math.PI) dw+=2*Math.PI; ang+=dw; } pa=w; }
     if(mn<.18||mx>.7) bad.push((an?'Wand':'Mitte')+': Abstand '+mn.toFixed(2)+'–'+mx.toFixed(2)); if(an&&ang>-1.5) bad.push('nur '+Math.round(-ang*57.3)+'° in Tanzrichtung'); }
+  WAND.an=false; return bad; })()`)));
+test('Sixteen Step und Barn Dance: Quelle, Zählzeiten, Abstand 25 cm bis 2,3 m, an der Wand in Tanzrichtung',()=>liste(R(`(()=>{ const bad=[];
+  for(const [k,n] of [['b_ss_ganz',24],['b_bd_ganz',32]]){ const F=BUILTIN[k], m=figMeta(F,k); if(m.schlaege!==n) bad.push(k+' Schläge '+m.schlaege); if(!QUELLEN[k]) bad.push(k+' ohne Quelle');
+    for(const an of [false,true]){ WAND.an=an; lastSteer=0; const t=simulate(flatten({items:[{fig:k,rep:4}]}),{H:an?startWand(0,F):startH()}); let mn=9,mx=0,ang=0,pa=null;
+      if(t.H.concat(t.D).some(x=>x.warn)) bad.push(k+' Fußfehler');
+      for(let b=0;b<t.total;b+=.25){ const a=evalRaw(t.H,b),d=evalRaw(t.D,b), x=Math.hypot(a.sup[0]-d.sup[0],a.sup[1]-d.sup[1]); mn=Math.min(mn,x); mx=Math.max(mx,x); const p=[(a.sup[0]+d.sup[0])/2,(a.sup[1]+d.sup[1])/2], w=Math.atan2(p[1],p[0]); if(pa!==null){ let dw=w-pa; if(dw>Math.PI) dw-=2*Math.PI; if(dw<-Math.PI) dw+=2*Math.PI; ang+=dw; } pa=w; }
+      if(mn<.25||mx>2.3) bad.push(k+(an?' Wand':' Mitte')+': Abstand '+mn.toFixed(2)+'–'+mx.toFixed(2)); if(an&&ang>-1.5) bad.push(k+': nur '+Math.round(-ang*57.3)+'° in Tanzrichtung'); } }
   WAND.an=false; return bad; })()`)));
 test('Eckfiguren: an der Wand werden an Ecken passende Figuren eingeschoben (Fuß und Haltung stimmen)',()=>liste(R(`(()=>{ const bad=[]; WAND.an=true; WAND.ecke=true; WAND.start='W';
   for(const k of ['k_quick1','k_tango2','s_foxtrott4']){ lastSteer=0; const s=DEFAULT_SEQS[k], t=simulate(flatten({items:[].concat(s.items,s.items,s.items)}),{H:startWand(0,BUILTIN[s.items[0].fig])});

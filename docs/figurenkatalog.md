@@ -2,7 +2,7 @@
 
 Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte nicht von Hand bearbeiten.
 
-Stand: 560 Figuren in 32 Tänzen.
+Stand: 569 Figuren in 34 Tänzen.
 
 **Kursstufen:** 1 = Einsteiger (WTP 1), 2 = Bronze, 3 = Silber, 4 = Gold, 5 = Goldstar, 6 = Turnier, 7 = Freies Tanzen. Sie sind eine Orientierung am Aufbau üblicher Kurse, keine offizielle Zuordnung eines Verbands. Mit * markierte Stufen sind aus dem Schwierigkeitsgrad geschätzt.
 
@@ -727,4 +727,23 @@ Stand: 560 Figuren in 32 Tänzen.
 | Teil 1: Hacke tippen (links, links, rechts, rechts) | 1 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | L→R / L→R | Sweetheart | 3: Annemarie-Polka, Teil 1: Hacke tippen, Teil 2: Shuffles mit Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) |
 | Annemarie-Polka (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 4 5 6 7 8 1 & 2 3 & 4 5 & 6 7 & 8 (16) | L→R / L→R | Sweetheart | 3: Annemarie-Polka, Teil 1: Hacke tippen, Teil 2: Shuffles mit Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) |
 | Teil 2: Shuffles mit Damendrehung | 1 | ★★★★★ | Solo- und Unterarmdrehung | 1 & 2 3 & 4 5 & 6 7 & 8 (8) | L→R / L→R | Sweetheart | 3: Annemarie-Polka, Teil 1: Hacke tippen, Teil 2: Shuffles mit Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) |
+
+## Sixteen Step
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Teil 1: Fersen und Spitze tippen | 1 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | R→L / R→L | Sweetheart | 4: Sixteen Step, Teil 1: Fersen und Spitze tippen, Teil 2: Stampfen, Rocking Chair und Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf) |
+| Teil 3: vier Shuffles vorwärts | 1 | ★★★★ | Grundschritt | 1 & 2 3 & 4 5 & 6 7 & 8 (8) | R→L / R→L | Sweetheart | 4: Sixteen Step, Teil 1: Fersen und Spitze tippen, Teil 2: Stampfen, Rocking Chair und Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf) |
+| Sixteen Step (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 & 2 3 & 4 5 & 6 7 & 8 (24) | R→L / R→L | Sweetheart | 4: Sixteen Step, Teil 1: Fersen und Spitze tippen, Teil 2: Stampfen, Rocking Chair und Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf) |
+| Teil 2: Stampfen, Rocking Chair und Damendrehung | 1 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 4 5 6 7 8 (8) | R→L / R→L | Sweetheart | 4: Sixteen Step, Teil 1: Fersen und Spitze tippen, Teil 2: Stampfen, Rocking Chair und Damendrehung | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf) |
+
+## Barn Dance
+
+| Figur | Stufe | Schwierigkeit | Typ | Zählzeiten (Schläge) | Füße H / D | Haltung | Anschlüsse | Status |
+|---|---|---|---|---|---|---|---|---|
+| Teil 1: Seite, ran, Seite, tippen | 1 | ★★ | Grundschritt | 1 2 3 4 5 6 7 8 (8) | L→R / R→L | beide Hände | 5: Barn Dance, Teil 1: Seite, ran, Seite, tippen, Teil 2: Grapevine und Rolling Vine mit Klatschen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
+| Teil 3: Hitch-Schritte in Tanzrichtung | 1 | ★★★ | Promenade und offene Figuren | 1 2 3 4 5 6 7 8 (8) | L→R / R→L | Hand R–L | 5: Teil 3: Hitch-Schritte in Tanzrichtung, Barn Dance, Teil 1: Seite, ran, Seite, tippen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
+| Teil 4: auseinander und wieder zusammen | 1 | ★★★★ | Platz- und Positionswechsel | 1 2 3 4 5 6 7 8 (8) | L→R / R→L | ohne → beide Hände | 5: Barn Dance, Teil 1: Seite, ran, Seite, tippen, Teil 2: Grapevine und Rolling Vine mit Klatschen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
+| Barn Dance (ganzer Ablauf) | 1 | ★★★★★ | Grundschritt | 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 (32) | L→R / R→L | beide Hände | 5: Barn Dance, Teil 1: Seite, ran, Seite, tippen, Teil 2: Grapevine und Rolling Vine mit Klatschen | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
+| Teil 2: Grapevine und Rolling Vine mit Klatschen | 1 | ★★★★★ | Solo- und Unterarmdrehung | 1 2 3 4 5 6 7 8 (8) | L→R / R→L | ohne | 5: Teil 2: Grapevine und Rolling Vine mit Klatschen, Teil 4: auseinander und wieder zusammen, Barn Dance | vorhanden, schematisch, [Quelle](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) |
 

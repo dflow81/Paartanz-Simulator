@@ -55,3 +55,5 @@ Jede Figur hat für **jeden Schritt von Herr und Dame**: Belastungsfuß, freier 
 - [Mambo](technik/mambo.md) – 8 Figuren
 - [Marschfox](technik/marschfox.md) – 10 Figuren
 - [Annemarie-Polka](technik/annemarie-polka.md) – 3 Figuren
+- [Sixteen Step](technik/sixteen-step.md) – 4 Figuren
+- [Barn Dance](technik/barn-dance.md) – 5 Figuren

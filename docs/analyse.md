@@ -4,7 +4,7 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 
 ## Bestand
 
-- **32 Tänze**, **560 Figuren**, **194 Beispiel- und Kursfolgen**
+- **34 Tänze**, **569 Figuren**, **198 Beispiel- und Kursfolgen**
 - Vollständige Zuordnung jeder Figur (Tanz, Startfuß, Endfuß, Haltung, Schwierigkeit): [figurenkatalog.md](figurenkatalog.md)
 
 | Tanz | Figuren | Stufe festgelegt | Stufe geschätzt |
@@ -41,6 +41,8 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Mambo | 8 | 0 | 8 |
 | Marschfox | 10 | 0 | 10 |
 | Annemarie-Polka | 3 | 3 | 0 |
+| Sixteen Step | 4 | 4 | 0 |
+| Barn Dance | 5 | 5 | 0 |
 
 ## Dubletten
 
@@ -154,14 +156,23 @@ Dubletten wurden nicht gelöscht, weil gespeicherte eigene Folgen auf diese Figu
 - Annemarie-Polka – Annemarie-Polka (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf (Darstellung schematisch)
 - Annemarie-Polka – Teil 1: Hacke tippen (links, links, rechts, rechts): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf (Darstellung schematisch)
 - Annemarie-Polka – Teil 2: Shuffles mit Damendrehung: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf (Darstellung schematisch)
+- Sixteen Step – Sixteen Step (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf (Darstellung schematisch)
+- Sixteen Step – Teil 1: Fersen und Spitze tippen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf (Darstellung schematisch)
+- Sixteen Step – Teil 2: Stampfen, Rocking Chair und Damendrehung: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf (Darstellung schematisch)
+- Sixteen Step – Teil 3: vier Shuffles vorwärts: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Sixteen-Step.pdf (Darstellung schematisch)
+- Barn Dance – Barn Dance (ganzer Ablauf): https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
+- Barn Dance – Teil 1: Seite, ran, Seite, tippen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
+- Barn Dance – Teil 2: Grapevine und Rolling Vine mit Klatschen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
+- Barn Dance – Teil 3: Hitch-Schritte in Tanzrichtung: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
+- Barn Dance – Teil 4: auseinander und wieder zusammen: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf (Darstellung schematisch)
 
 ## Unvollständige Figuren
 
 - Figuren ohne Schritte, Startfuß oder Endfuß: **0** (wird von `node tests/test.js` geprüft)
-- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 560
+- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 569
 
 ## Inkonsistente Figuren (Figuren-Qualitätsprüfung)
 
-560 Figuren geprüft: **0 Fehler, 0 Warnungen**.
+569 Figuren geprüft: **0 Fehler, 0 Warnungen**.
 
 Keine Auffälligkeiten.
