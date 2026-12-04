@@ -6,7 +6,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Tango With The Sheriff (ganzer Ablauf)
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Tango%20With%20A%20Sheriff.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Tango%20With%20A%20Sheriff.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 

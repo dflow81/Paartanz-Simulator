@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (T-A-N-G-O)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -27,6 +29,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 5 | S | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Promenade
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -50,6 +54,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Corté (rück, vor, Tango-Abschluss)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -71,6 +77,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 5 | S | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Wiegeschritte (vor, Platz, rück)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -96,6 +104,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Linksdrehung mit Wiegeschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -119,6 +129,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | S | L | L / R | BF |  |  | ● | ● | – | – |  |  | W | – |
 
 ## Gehschritte und Abschluss
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -146,6 +158,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rückwärts (Herr rück, Dame vor)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -167,6 +181,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 5 | S | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Seitschritt (T-A-N-G-O seitlich)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

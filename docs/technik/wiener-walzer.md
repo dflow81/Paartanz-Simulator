@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rechtsdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -29,6 +31,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | R / L | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | rechts |
 
 ## Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wechselschritt mit rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -72,6 +78,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wechselschritt mit links
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -89,6 +97,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | R / L | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Pendelschritt (seit, ran)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -110,6 +120,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wechselschritt rückwärts mit rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -127,6 +139,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | L | L / R | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Wechselschritt rückwärts mit links
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -146,6 +160,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Kontra-Check (vor, halten, zurück)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -161,6 +177,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | gerade |
 
 ## Balance seitwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -186,6 +204,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Vorwärts-Wechsel (gerade)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -209,6 +229,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 3 | L | L / R | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Fleckerl-Ansatz (Drehung am Platz, rechts)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -234,7 +256,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Reverse Fleckerl (Drehung am Platz, links) †
 
-Quelle: http://dance.djurredeboer.nl/standard/viennese/reverse_fleckerl.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/viennese/reverse_fleckerl.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 

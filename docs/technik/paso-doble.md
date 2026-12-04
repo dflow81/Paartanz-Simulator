@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Sur Place (am Platz)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -33,6 +35,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt vorwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -62,6 +66,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt rückwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -89,6 +95,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 8 | R | R / L | HF | ● |  |  | ● | – | – |  |  | gegen LOD | – |
 
 ## Chassés nach rechts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -118,6 +126,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Appell und Attacke
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -137,6 +147,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Linksdrehung am Platz
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -166,6 +178,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Chassés nach links
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -193,6 +207,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Rechtsdrehung am Platz
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -222,6 +238,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -250,6 +268,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Ecart (Appell, vor, seit, kreuzen)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -269,6 +289,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | R | R / L | BF |  |  | ● | ● | – | – |  | ● | gegen LOD | – |
 
 ## Seitschritte (Chassé nach rechts)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -298,6 +320,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Huit (Dame schwingt vor dem Herrn)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -325,6 +349,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Banderillas (am Platz mit Kicks)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -354,7 +380,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Separation †
 
-Quelle: http://dance.djurredeboer.nl/latin/paso/separation.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/paso/separation.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -383,6 +409,8 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/separation.html
 | 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Sixteen (Separation mit Damendrehung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -428,6 +456,8 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/separation.html
 
 ## Grand Circle
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -455,6 +485,8 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/separation.html
 | 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## La Passe
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -484,7 +516,7 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/separation.html
 
 ## Twist Turn †
 
-Quelle: http://dance.djurredeboer.nl/latin/paso/twist_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/paso/twist_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -514,7 +546,7 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/twist_turn.html
 
 ## Spanish Lines †
 
-Quelle: http://dance.djurredeboer.nl/latin/paso/spanish_lines.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/paso/spanish_lines.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -536,7 +568,7 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/spanish_lines.html
 
 ## Coup de Pique †
 
-Quelle: http://dance.djurredeboer.nl/latin/paso/coup_de_pique.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/paso/coup_de_pique.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -560,7 +592,7 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/coup_de_pique.html
 
 ## Flamenco Taps
 
-Quelle: http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -583,6 +615,8 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html
 | 5 | 4 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Farol
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -612,6 +646,8 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html
 
 ## Fregolina
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -639,6 +675,8 @@ Quelle: http://dance.djurredeboer.nl/latin/paso/flamenco_taps.html
 | 8 | 8 | R | R / L | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Syncopated Separation
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

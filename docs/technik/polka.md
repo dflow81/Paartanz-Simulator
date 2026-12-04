@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Polkaschritt vorwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -30,6 +32,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Polka mit Rechtsdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -53,6 +57,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 
 ## Seitgalopp
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -82,6 +88,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Polkaschritt rückwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -106,6 +114,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Polka mit Linksdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -129,6 +139,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 
 ## Hacke, Spitze und Polkaschritt
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -162,6 +174,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Seitwärts-Polka
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -186,6 +200,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Polka in der Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -209,6 +225,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Polka in offener Haltung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

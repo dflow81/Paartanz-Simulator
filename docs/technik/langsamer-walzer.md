@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (Karree)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -29,6 +31,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 3 | L | L / R | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Karree mit Linksdrehung (¼)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Karree mit Rechtsdrehung (¼)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -78,7 +84,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Vorwärts-Wechsel mit links †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_change_LF.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/closed_change_LF.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -98,7 +104,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_change_LF.html
 
 ## Vorwärts-Wechsel mit rechts †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_change_RF.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/closed_change_RF.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -118,6 +124,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_change_RF.html
 
 ## Rückwärts-Wechsel mit rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -135,6 +143,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_change_RF.html
 | 3 | 3 | L | L / R | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Rückwärts-Wechsel mit links
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -154,7 +164,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_change_RF.html
 
 ## Rechtsdrehung (6 Schritte) †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/natural_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/natural_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -180,7 +190,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/natural_turn.html
 
 ## Linksdrehung (6 Schritte) †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -206,6 +216,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html
 
 ## Wischer (in die Promenade)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -223,6 +235,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html
 | 3 | 3 | R | R / L | T |  | ● |  |  | oben | am Ende |  | ● | gegen LOD | gerade |
 
 ## Chassé aus der Promenade
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -244,6 +258,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html
 
 ## Zögerschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -261,6 +277,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html
 | 3 | 3 | R | L / R | T |  | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Pendelschritt (seit, ran)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -282,7 +300,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_turn.html
 
 ## Rechtskreisel (Spin Turn) †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/spin_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -308,6 +326,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Zögerwechsel (Rechtsdrehung mit Zögern)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -332,6 +352,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Außenseitlicher Wechsel
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -349,6 +371,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 | 3 | 3 | R | R / L | T |  | ● |  |  | oben | am Ende |  |  | W | links |
 
 ## Kreuzschritt vorwärts (1, 2 und 3)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -370,6 +394,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Kreuzschritt rückwärts (1, 2 und 3)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -389,6 +415,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 | 4 | 3 | L | L / R | HT | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Wiegeschritt (vor, zurück)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -414,6 +442,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Seitliche Balance (links und rechts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -437,6 +467,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 | 6 | 3 | R | L / R | T |  | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Promenade mit Chassé
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -464,6 +496,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Flechtschritt (Weave)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -487,6 +521,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 | 6 | 3 | R | R / L | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | rechts |
 
 ## Telemark (offene Linksdrehung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -512,6 +548,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Schwebeschritt (Hover)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -529,6 +567,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 | 3 | 3 | R | L / R | T |  | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Rechtsdrehung mit Impetus (Closed Impetus)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -553,6 +593,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 | 6 | 6 | R | R / L | HT | ● | ● |  |  | oben | am Ende |  |  | DW gegen LOD | rechts |
 
 ## Rechtskreisel mit Chassé
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -586,7 +628,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/spin_turn.html
 
 ## Open Telemark †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/open_telemark.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/open_telemark.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -606,7 +648,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/open_telemark.html
 
 ## Wing †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/wing.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/wing.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -626,7 +668,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/wing.html
 
 ## Contra Check †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/contra_check.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/contra_check.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -646,7 +688,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/contra_check.html
 
 ## Hover Corté †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/hover_corte.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/hover_corte.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -666,7 +708,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/hover_corte.html
 
 ## Double Reverse Spin †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/double_reverse.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/double_reverse.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -688,7 +730,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/double_reverse.html
 
 ## Outside Spin †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/outside_spin.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/outside_spin.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -708,7 +750,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/outside_spin.html
 
 ## Turning Lock †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/turning_lock.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/turning_lock.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -730,7 +772,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/turning_lock.html
 
 ## Drag Hesitation †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/drag_hesitation.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/drag_hesitation.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -750,7 +792,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/drag_hesitation.html
 
 ## Back Whisk †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/back_whisk.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/back_whisk.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -770,7 +812,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/back_whisk.html
 
 ## Reverse Corté †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_corte.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/reverse_corte.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -790,7 +832,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_corte.html
 
 ## Weave aus der Promenade †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/weave_from_pp.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/weave_from_pp.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -816,7 +858,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/weave_from_pp.html
 
 ## Progressives Chassé nach rechts †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/chasse_right.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/chasse_right.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -838,7 +880,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/chasse_right.html
 
 ## Cross Hesitation †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -858,6 +900,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html
 
 ## Oversway
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -873,6 +917,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html
 | 2 | 2 | R | R / L | – |  |  |  |  | hebt | – |  |  | gegen LOD | gerade |
 
 ## Throwaway Oversway
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -892,6 +938,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html
 
 ## Chair
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -909,6 +957,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html
 | 3 | 3 | L | L / R | HT | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Same Foot Lunge
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -933,7 +983,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/cross_hesitation.html
 
 ## Left Whisk †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/left_whisk.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/left_whisk.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -961,7 +1011,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/left_whisk.html
 
 ## Open Impetus †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/open_impetus.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/open_impetus.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -981,7 +1031,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/open_impetus.html
 
 ## Closed Wing †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_wing.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/closed_wing.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -1001,7 +1051,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/closed_wing.html
 
 ## Turning Lock nach rechts †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/turning_lock_right.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/turning_lock_right.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -1023,7 +1073,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/turning_lock_right.html
 
 ## Fallaway Reverse and Slip Pivot †
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/fallaway_reverse.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/fallaway_reverse.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -1045,6 +1095,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/fallaway_reverse.html
 
 ## Hinge Line
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -1065,6 +1117,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/fallaway_reverse.html
 
 ## Curved Feather
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -1082,6 +1136,8 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/fallaway_reverse.html
 | 3 | 3 | L | L / R | TH | ● | ● |  |  | oben | am Ende | ● | ● | C | rechts |
 
 ## Natural Fallaway
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -1107,7 +1163,7 @@ Quelle: http://dance.djurredeboer.nl/standard/waltz/fallaway_reverse.html
 
 ## Fallaway Whisk †
 
-Quelle: https://www.dancecentral.info/ballroom/international-style/waltz/fallaway-whisk
+Quelle: [Dance Central](https://www.dancecentral.info/ballroom/international-style/waltz/fallaway-whisk) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -1127,7 +1183,7 @@ Quelle: https://www.dancecentral.info/ballroom/international-style/waltz/fallawa
 
 ## Reverse Pivot (nach halber Linksdrehung, 1 2 3 &)
 
-Quelle: http://dance.djurredeboer.nl/standard/waltz/reverse_pivot.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/waltz/reverse_pivot.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 

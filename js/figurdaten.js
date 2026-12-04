@@ -73,9 +73,27 @@ function figMeta(F,id){
   const al=typeof ALIAS!=='undefined'&&id&&ALIAS[id];
   m.vereinfacht=inf[3]==='v'||!!(al&&al[2]==='v'); m.schematisch=inf[3]==='s';
   if(al) m.alias={ziel:al[0],text:al[1]};
-  if(typeof QUELLEN!=='undefined'&&id&&QUELLEN[id]) m.quelle=QUELLEN[id];
+  if(typeof QUELLEN!=='undefined'&&id&&QUELLEN[id]){ m.quelle=QUELLEN[id]; m.quelleName=quelleName(m.quelle); }
+  m.beleg=belegStatus(id);
   if(typeof RHYTHMUS_VARIANTE!=='undefined'&&id&&RHYTHMUS_VARIANTE[id]) m.rhythmusVariante=RHYTHMUS_VARIANTE[id];
   return m;
+}
+/* Name einer Quelle aus ihrer Adresse (für Figurenkarte und Technikansicht) */
+const QUELLEN_NAMEN=[[/djurredeboer\.nl|ballroomguide/,'BallroomGuide (Djurre de Boer)'],[/couple-linedance-potsdam\.com/,'Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)'],[/dancecentral\.info/,'Dance Central']];
+function quelleName(url){ const u=String(url||''); for(const [re,n] of QUELLEN_NAMEN) if(re.test(u)) return n; const h=u.split('/')[2]; return h?h.replace(/^www\./,''):'Quelle'; }
+/* Wie gut sind die Technikangaben einer Figur belegt?
+   technik: Fußarbeit und Sway stehen in TECHNIK_DATEN (aus der Quelle übernommen), der Rest ist abgeleitet
+   quelle:  nur die Schrittfolge ist mit einer Quelle verknüpft; Fußarbeit und alle Technikangaben sind aus den Simulationsdaten abgeleitet
+   abgeleitet: keine Quelle, alles aus den Simulationsdaten abgeleitet */
+const TECHNIK_BELEGT=['Fußarbeit (Ferse, Spitze, Ballen)','Sway'], TECHNIK_ABGELEITET=['Heben und Senken','CBM','CBMP','Ausrichtung im Raum'];
+function belegStatus(id){
+  const url=typeof QUELLEN!=='undefined'&&id&&QUELLEN[id], td=url&&typeof TECHNIK_DATEN!=='undefined'&&TECHNIK_DATEN[id];
+  if(td) return {art:'technik',url,name:quelleName(url),belegt:TECHNIK_BELEGT.slice(),abgeleitet:TECHNIK_ABGELEITET.slice(),
+    text:'Belegt: Schrittfolge, '+TECHNIK_BELEGT.join(' und ')+' nach der Quelle. Abgeleitet aus den Simulationsdaten: '+TECHNIK_ABGELEITET.join(', ')+'.'};
+  if(url) return {art:'quelle',url,name:quelleName(url),belegt:[],abgeleitet:TECHNIK_BELEGT.concat(TECHNIK_ABGELEITET),
+    text:'Die Schrittfolge folgt der Quelle. Fußarbeit und alle übrigen Technikangaben sind dort nicht übernommen – sie sind aus den Simulationsdaten abgeleitet.'};
+  return {art:'abgeleitet',url:'',name:'',belegt:[],abgeleitet:TECHNIK_BELEGT.concat(TECHNIK_ABGELEITET),
+    text:'Keine Quelle hinterlegt: Schrittfolge und alle Technikangaben sind aus den Simulationsdaten abgeleitet.'};
 }
 /* Grundhaltung eines Tanzes = Haltung, in der seine erste Figur (der Grundschritt) beginnt */
 function grundHaltung(dance){
@@ -119,6 +137,38 @@ function anschluesse(id,figs=allFigs(),mf=(k,F)=>figMeta(F,k)){
   const A=mf(id,figs[id]), out=[];
   for(const [k,F] of Object.entries(figs)) if((F.dance||'Sonstige')===A.tanz&&F.steps&&F.steps.length){ const u=uebergang(A,mf(k,F)); if(u.ok) out.push([k,u.wechsel]); }
   return out.sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+}
+/* ---------- Anschluss-Trainer ----------
+   Zu einem Übergang A → B aus einer Folge: drei mögliche Anschlüsse zur Wahl – B (aus der Folge), möglichst einer ohne und einer mit
+   Haltungswechsel, bevorzugt aus der Stufe der beiden Figuren. Dazu die Erklärung über den freien Fuß und die Haltung am Ende von A,
+   je Anschluss, wie er beginnt (und wie der Haltungswechsel geführt wird), und – falls es im Tanz eine gibt – ein Beispiel für eine
+   Figur, die hier NICHT passt, mit Grund. Gibt null zurück, wenn A → B selbst nicht passt. */
+const freierFuss=e=>e==='L'?'R':e==='R'?'L':null;
+function anschlussWahl(idA,idB,figs=allFigs(),zufall=Math.random){
+  if(!figs[idA]||!figs[idB]) return null;
+  const A=figMeta(figs[idA],idA), B=figMeta(figs[idB],idB), u=uebergang(A,B); if(!u.ok) return null;
+  const stufe=Math.max(2,A.stufe,B.stufe), kurz=n=>n.replace(/\s*\(.*?\)\s*$/,''), gesehen=new Set([kurz(B.name)]);
+  const passt=[], nicht=[];
+  for(const [k,F] of Object.entries(figs)){ if(k===idB||(F.dance||'Sonstige')!==A.tanz||!F.steps||!F.steps.length) continue;
+    const m=figMeta(F,k), v=uebergang(A,m), r=(m.stufe<=stufe?0:10)+m.stufe+zufall();
+    (v.ok?passt:nicht).push({k,m,v,r}); }
+  passt.sort((x,y)=>x.r-y.r); nicht.sort((x,y)=>x.r-y.r);
+  const wahl=[], nimm=f=>{ const x=passt.find(c=>f(c)&&!gesehen.has(kurz(c.m.name))); if(x){ wahl.push(x); gesehen.add(kurz(x.m.name)); } };
+  nimm(c=>!c.v.wechsel&&c.k!==idA); nimm(c=>c.v.wechsel); while(wahl.length<2&&passt.some(c=>!gesehen.has(kurz(c.m.name)))) nimm(()=>true);
+  const fussText=(wer,e)=>e?`${wer} steht auf ${fussName(e)} (frei: ${fussName(freierFuss(e))})`:`${wer} kann mit beiden Füßen beginnen`;
+  const beschreibe=(id,m,v)=>{ const wie=(x,wer)=>x.frei?`${wer} beginnt mit einer Gewichtsverlagerung`:`${wer} beginnt ${fussName(x.start)}`;
+    const halt=v.wechsel?`Haltungswechsel „${HOLDS[A.haltEnde][0]}“ → „${HOLDS[m.haltStart][0]}“: ${(typeof HOLD_TIP!=='undefined'&&HOLD_TIP[m.haltStart])||'neu fassen'}`+(v.vereinfacht?' (vereinfacht)':'')
+      :`bleibt in der Haltung „${HOLDS[m.haltStart][0]}“ – kein Haltungswechsel`;
+    return {id,name:figs[id].name,stufe:m.stufe,direkt:!v.wechsel,ausFolge:id===idB,text:`${wie(m.herr,'Herr')}, ${wie(m.dame,'Dame')}; ${halt}.`}; };
+  const optionen=[beschreibe(idB,B,u),...wahl.map(c=>beschreibe(c.k,c.m,c.v))];
+  for(let i=optionen.length-1;i>0;i--){ const j=Math.floor(zufall()*(i+1)); [optionen[i],optionen[j]]=[optionen[j],optionen[i]]; }   // Reihenfolge mischen
+  const n=nicht.find(c=>c.m.stufe<=stufe)||nicht[0];
+  return {A:idA,B:idB,nameA:figs[idA].name,nameB:figs[idB].name,optionen,
+    lage:`Am Ende von „${figs[idA].name}“: ${fussText('der Herr',A.herr.ende)}; ${fussText('die Dame',A.dame.ende)}. Haltung: „${HOLDS[A.haltEnde][0]}“.`,
+    regel:'Möglich ist jede Figur, die mit dem freien Fuß beginnt (oder mit einer Gewichtsverlagerung) und deren Haltung sich von hier aus führen lässt.',
+    nicht:n?{id:n.k,name:figs[n.k].name,grund:n.v.gruende.join('; ')}:null,
+    alleFuss:!nicht.some(c=>c.v.gruende.some(g=>/beginnt (links|rechts)/.test(g))),
+    anzahl:passt.length+1};
 }
 /* Schleife: Passt die erste Figur wieder an die letzte? (Beim Abspielen beginnt die Folge von vorn.) */
 function schleifePruefen(items,figs=allFigs()){

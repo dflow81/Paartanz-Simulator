@@ -6,7 +6,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Cowboy Cha Cha (ganzer Ablauf)
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -68,7 +68,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 1: Rock, Cha-Cha, Back Rock, Shuffle ½ links
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -102,7 +102,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 2: Back Rock, Shuffle ½ rechts, Back Rock, Shuffle ¼ links
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -136,7 +136,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 3: zwei Step Turns
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Cowboy%20Cha%20Cha%20.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 

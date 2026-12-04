@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (vor und rück)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -29,6 +31,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt seitlich
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wischer (links und rechts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -77,6 +83,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Voltas (nach rechts und nach links)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -118,6 +126,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Damendrehung rechts im Wischer
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -141,6 +151,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Samba-Gehschritte am Platz
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -166,6 +178,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Botafogos (im Wechsel)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -189,6 +203,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -214,6 +230,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt am Platz
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -238,6 +256,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Fortschreitender Grundschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -261,6 +281,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Rollen (Samba-Drehung am Platz, links)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -298,6 +320,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Promenaden-Läufe
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -321,6 +345,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 2 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Promenaden-Botafogos
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -346,6 +372,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Samba-Walks in der Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -370,7 +398,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Corta Jaca †
 
-Quelle: http://dance.djurredeboer.nl/latin/samba/corta_jaca.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/samba/corta_jaca.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -412,6 +440,8 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/corta_jaca.html
 
 ## Criss Cross Volta
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -452,6 +482,8 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/corta_jaca.html
 
 ## Rolling off the Arm
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -488,6 +520,8 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/corta_jaca.html
 
 ## Plait (Zopf, rückwärts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -512,6 +546,8 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/corta_jaca.html
 
 ## Three Step Turn
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -532,7 +568,7 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/corta_jaca.html
 
 ## Argentine Crosses †
 
-Quelle: http://dance.djurredeboer.nl/latin/samba/argentine_crosses.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/samba/argentine_crosses.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -570,7 +606,7 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/argentine_crosses.html
 
 ## Maypole †
 
-Quelle: http://dance.djurredeboer.nl/latin/samba/maypole.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/samba/maypole.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -597,6 +633,8 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/maypole.html
 | 7 | 2 | R | R / L | BF |  |  | ● | ● | – | – |  | ● | gegen LOD | – |
 
 ## Contra Botafogos
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -634,6 +672,8 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/maypole.html
 
 ## Samba Locks (Herr rückwärts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -670,7 +710,7 @@ Quelle: http://dance.djurredeboer.nl/latin/samba/maypole.html
 
 ## Natural Roll (Rechtsrollen) †
 
-Quelle: http://dance.djurredeboer.nl/latin/samba/natural_roll.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/samba/natural_roll.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 

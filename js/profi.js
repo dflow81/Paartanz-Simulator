@@ -7,8 +7,12 @@ function zeigeTechnik(){
   const {H,D}=figSteps(tl,exItem), fid=src&&src.items[exItem]&&src.items[exItem].fig, td=typeof TECHNIK_DATEN!=='undefined'&&TECHNIK_DATEN[fid];
   const tab=(steps,t)=>{ if(!steps.length) return ''; const tx=technikVon(steps,steps[0].sty||H[0].sty,td&&td[t==='Herr'?'H':'D']); const mitArm=steps.some(x=>x.arm);
     return `<div class="tcap">${t}</div><table class="tech"><tr><th>Zähl</th><th title="Belastungsfuß / freier Fuß">Gew./frei</th><th title="H Ferse, T Spitze, B Ballen, F ganzer Fuß">Fuß</th><th title="Rise">Heben</th><th title="Fall">Senken</th><th title="H Ferse, T Spitze, B Ballen, F ganzer Fuß">H T B F</th><th>CBM</th><th>CBMP</th><th>Sway</th><th title="Ausrichtung im Raum">Ausr.</th>${mitArm?'<th title="Armführung in der Haltung">Arm</th>':''}</tr>`+
-      tx.map((x,i)=>`<tr><td>${esc(x.c)}</td><td>${x.belastet} / ${x.frei}</td><td>${x.technik}</td><td>${x.heben}</td><td>${x.senken}</td><td>${[x.heel?'H':'',x.toe?'T':'',x.ball?'B':'',x.flat?'F':''].filter(Boolean).join(' ')||'–'}</td><td>${x.cbm?'●':''}</td><td>${x.cbmp?'●':''}</td><td>${x.sway}</td><td title="${esc(ausrichtung(steps[i].to,steps[i].hA).lang)}">${esc(ausrichtung(steps[i].to,steps[i].hA).kurz)}</td>${mitArm?`<td>${steps[i].arm?esc(ARME[steps[i].arm]):''}</td>`:''}</tr>`).join('')+'</table>'; };
-  box.innerHTML=tab(H,'Herr')+tab(D,'Dame')+(td?`<div class="info">Fußarbeit und Sway laut Quelle: <a href="${esc(QUELLEN[fid])}" target="_blank" rel="noopener">${esc(QUELLEN[fid])}</a>. Übrige Spalten abgeleitet.</div>`:'')+'<div class="info">'+(td?'':'Aus den Schritten abgeleitet, als Lernhilfe. ')+' H Ferse, T Spitze, B Ballen, F ganzer Fuß. LOD Tanzrichtung, DW diagonal zur Wand, DC diagonal zur Mitte.</div>';
+      tx.map((x,i)=>`<tr><td>${esc(x.c)}</td><td>${x.belastet} / ${x.frei}</td><td${x.quelle?' class="q" title="laut Quelle"':''}>${x.technik}${x.quelle?' ✓':''}</td><td>${x.heben}</td><td>${x.senken}</td><td${x.quelle?' class="q" title="laut Quelle"':''}>${[x.heel?'H':'',x.toe?'T':'',x.ball?'B':'',x.flat?'F':''].filter(Boolean).join(' ')||'–'}</td><td>${x.cbm?'●':''}</td><td>${x.cbmp?'●':''}</td><td${x.swayQuelle?' class="q" title="laut Quelle"':''}>${x.sway}${x.swayQuelle?' ✓':''}</td><td title="${esc(ausrichtung(steps[i].to,steps[i].hA).lang)}">${esc(ausrichtung(steps[i].to,steps[i].hA).kurz)}</td>${mitArm?`<td>${steps[i].arm?esc(ARME[steps[i].arm]):''}</td>`:''}</tr>`).join('')+'</table>'; };
+  const b=belegStatus(fid), q=b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>`:'';
+  const herkunft=b.art==='technik'?`<b>✓ belegt</b> (Spalten mit ✓): Fußarbeit und Sway laut ${q}. Alle anderen Spalten sind aus den Simulationsdaten abgeleitet.`
+    :b.art==='quelle'?`Schrittfolge nach ${q}. <b>Die Fußarbeit ist dort nicht belegt</b> – alle Spalten sind aus den Simulationsdaten abgeleitet, als Lernhilfe.`
+    :'Keine Quelle hinterlegt – alle Spalten sind aus den Simulationsdaten abgeleitet, als Lernhilfe.';
+  box.innerHTML=tab(H,'Herr')+tab(D,'Dame')+`<div class="info beleg beleg-${b.art}">${herkunft}</div><div class="info">H Ferse, T Spitze, B Ballen, F ganzer Fuß. LOD Tanzrichtung, DW diagonal zur Wand, DC diagonal zur Mitte.</div>`;
 }
 $('techOn').onchange=zeigeTechnik;
 
@@ -21,7 +25,7 @@ function lehrerZeigen(){
   $('lehrerTitel').textContent='👩‍🏫 '+figTitle(a.F);
   $('lehrerInhalt').innerHTML=`<div class="info">${STUFEN[m.stufe]}${m.stufeFest?'':' (geschätzt)'} · ${ARTEN[m.art]} · Zählzeiten ${esc(m.rhythmus)}</div>
     <h4>Figurenbeschreibung</h4><p>${esc(d.beschreibung)}</p>${m.schematisch?'<p class="info">Schrittfolge schematisch dargestellt, nicht mit einem Technikbuch abgeglichen.</p>':''}
-    ${m.alias?`<p class="info">Alias: ${esc(m.alias.text)}.</p>`:''}${m.quelle?`<p class="info">Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(m.quelle)}</a></p>`:''}
+    ${m.alias?`<p class="info">Alias: ${esc(m.alias.text)}.</p>`:''}<p class="info beleg beleg-${m.beleg.art}">${m.quelle?`Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(m.quelleName)}</a>. `:''}${esc(m.beleg.text)}</p>
     <h4>Technik</h4>${ul(d.technik)}<h4>Typische Fehler</h4>${ul(d.fehler)}<h4>Hinweise für Herren</h4>${ul(d.herr)}<h4>Hinweise für Damen</h4>${ul(d.dame)}`;
   $('lehrer').hidden=false;
 }
@@ -94,4 +98,6 @@ function quizPruefen(s){
     $('quizAntwort').innerHTML=(ok?'✔ Richtig':'✖ Richtig wäre <b>'+al.kurz+'</b> – '+esc(al.lang))+` · ${quizStand.ok} von ${quizStand.n} richtig`;
     setTimeout(()=>{ box.hidden=true; setPlaying(true); },ok?900:2200); });
 }
+/* Folgenwechsel: eine offene Frage der vorherigen Folge schließen */
+function quizZurueck(){ quizSchluessel=null; $('quiz').hidden=true; }
 $('quizOn').onchange=()=>{ quizSchluessel=null; if(!$('quizOn').checked) $('quiz').hidden=true; };

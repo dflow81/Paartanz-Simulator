@@ -1,6 +1,7 @@
 /* Starttest im echten Browser: öffnet tanzsimulator.html in Chromium ohne Fenster, wartet, bis alles geladen ist,
    probiert Filter, Infokarte und Folgen-Generator aus und meldet jeden Skriptfehler.
-   Aufruf:  node tests/start.mjs        (braucht Node ab 22 und Chromium; das Testprofil wird danach gelöscht) */
+   Aufruf:  node tests/start.mjs        (braucht Node ab 22 und Chromium; das Testprofil wird danach gelöscht)
+            NUR="Folgenwechsel|Speichern" node tests/start.mjs   führt nur die Prüfungen aus, deren Name auf den Ausdruck passt */
 import {spawn} from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'), PORT=9339;
 const profil=fs.mkdtempSync(path.join(os.tmpdir(),'tanzsim-test-'));
@@ -15,14 +16,92 @@ try{
     if(m.method==='Runtime.exceptionThrown') fehler.push('Ausnahme: '+(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text).slice(0,300));
     if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error') fehler.push('Konsole: '+m.params.args.map(a=>a.value||a.description).join(' ').slice(0,300)); };
   const send=(method,params={})=>new Promise(r=>{ pend.set(++id,r); ws.send(JSON.stringify({id,method,params})); });
-  const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true,timeout:20000})).result?.value;
+  const ev=async x=>{ const r=await send('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true,timeout:20000}); if(r.exceptionDetails) console.log('  (Ausnahme im Prüfcode: '+(r.exceptionDetails.exception?.description||r.exceptionDetails.text||'').slice(0,200)+')'); return r.result?.value; };
   await send('Runtime.enable'); await send('Page.enable');
   await send('Page.navigate',{url:'file://'+path.join(ROOT,'tanzsimulator.html')});
   for(let i=0;i<60;i++){ await sleep(500); if(await ev(`document.querySelectorAll('#source option').length`)>0) break; }   // warten, bis die Seite fertig ist
-  const pruef=async(name,js)=>{ const r=await ev(js); const g=r&&r.ok; if(!g) ok=false; console.log((g?'✔ ':'✖ ')+name+(r&&r.info?' – '+r.info:'')); };
+  const pruef=async(name,js,vorher)=>{ if(process.env.NUR&&!new RegExp(process.env.NUR).test(name)) return; if(vorher) await vorher(); const r=await ev(js); const g=r&&r.ok; if(!g) ok=false; console.log((g?'✔ ':'✖ ')+name+(r&&r.info?' – '+r.info:'')); };
   await pruef('Seite geladen, Figurenliste gefüllt',`(()=>{ const n=document.querySelectorAll('#source option').length; return {ok:n>100,info:n+' Einträge'}; })()`);
+  /* ---------- Lernablauf für Einsteiger (js/lernen.js) – zuerst, solange das Profil noch neu ist ---------- */
+  const neuLaden=async()=>{ await send('Page.reload',{}); await sleep(1500); for(let i=0;i<60;i++){ await sleep(500); if(await ev(`document.querySelectorAll('#source option').length`)>0) break; } await sleep(500); };
+  await pruef('Einstieg: neuer Besucher sieht die Auswahl, ein Klick führt zum ersten übungsbereiten Schritt',`(()=>{ const box=document.getElementById('einstieg'), sichtbar=!box.hidden;
+    const b=[...box.querySelectorAll('#einstiegTaenze button')].find(x=>x.dataset.tanz==='Discofox'&&x.dataset.role==='D'); const t=performance.now(); if(b) b.click(); const ms=performance.now()-t;
+    const ok=sichtbar&&!!b&&box.hidden&&lern&&lern.stage===0&&lern.role==='D'&&lern.item===0&&$('source').value==='seq:k_disco1'&&!playing&&!document.getElementById('learnNextStep').hidden&&document.body.classList.contains('lernt');
+    return {ok,info:'Auswahl sichtbar: '+sichtbar+', nach 1 Klick in '+Math.round(ms)+' ms: '+(lern?'Stufe '+(lern.stage+1)+', Rolle '+lern.role+', '+src.name:'kein Lernmodus')}; })()`);
+  await pruef('Lernmodus: „Nächster Schritt“ tanzt genau einen Schritt, Stufe weiter wird gespeichert',`new Promise(res=>{ const b0=beat; document.getElementById('learnNextStep').click(); const ziel=stepTarget, t=performance.now();
+    const iv=setInterval(()=>{ if(stepTarget!==null&&performance.now()-t<90000) return; clearInterval(iv); const b1=beat, ende=tl.H.find(x=>x.start+x.d>b0+1e-6);   // warten, bis das Schrittziel erreicht ist
+      document.getElementById('learnNext').click(); const st=JSON.parse(localStorage.getItem('tanzsim_lernen')||'{}');
+      res({ok:ziel!==null&&stepTarget===null&&Math.abs(b1-ziel)<1e-6&&!!ende&&Math.abs(ziel-(ende.start+ende.d))<1e-6&&lern.stage===1&&st.quelle==='seq:k_disco1'&&st.stage===1&&st.role==='D'&&st.item===0,
+        info:'Schlag '+b0.toFixed(2)+' → '+b1.toFixed(2)+' (Schrittende '+(ziel===null?'–':ziel.toFixed(2))+', nach '+Math.round(performance.now()-t)+' ms), gespeichert '+JSON.stringify({q:st.quelle,s:st.stage,r:st.role,i:st.item})}); },50); })`);
+  await neuLaden();
+  await pruef('Weiterüben nach dem Neuladen: richtige Folge, Figur, Rolle und Lernstufe',`(()=>{ const w=document.getElementById('weiterBtn'), sichtbar=!w.hidden, auto=!document.getElementById('einstieg').hidden; w.click();
+    return {ok:sichtbar&&!auto&&!!lern&&lern.stage===1&&lern.role==='D'&&lern.item===0&&$('source').value==='seq:k_disco1'&&!document.getElementById('learn').hidden,info:'Knopf „'+w.title+'“, Einstieg erneut offen: '+auto+(lern?', Stufe '+(lern.stage+1)+' Rolle '+lern.role:'')}; })()`);
+  await pruef('Handy (390 px): Zählzeit, Schrittdiagramm und „Nächster Schritt“ gleichzeitig sichtbar',`new Promise(res=>{ lern.stage=0; lernApply(); setTimeout(()=>{ try{
+    const r=id=>document.getElementById(id).getBoundingClientRect(), W=innerWidth, H=innerHeight, cnt=r('count'), nb=r('learnNextStep'), lb=r('learn'), ui=document.getElementById('ui');
+    const imBild=x=>x.width>0&&x.height>0&&x.left>=0&&x.top>=0&&x.right<=W&&x.bottom<=H, frei=(a,b)=>a.bottom<=b.top||a.top>=b.bottom||a.right<=b.left||a.left>=b.right;
+    const p=new THREE.Vector3(); let marken=0, sichtbar=0; diagram.children.forEach(m=>{ if(!m.isSprite) return; marken++; m.getWorldPosition(p); p.project(camera);
+      const x=(p.x+1)/2*W, y=(1-p.y)/2*H; if(p.z<1&&x>=0&&x<=W&&y>=cnt.bottom&&y<=lb.top) sichtbar++; });
+    const ok=W<=400&&imBild(cnt)&&imBild(nb)&&!document.getElementById('learnNextStep').hidden&&frei(cnt,lb)&&getComputedStyle(ui).display==='none'&&marken>0&&sichtbar>=Math.min(2,marken);
+    res({ok,info:W+'×'+H+' px: Zählzeit '+Math.round(cnt.top)+'–'+Math.round(cnt.bottom)+', Lernleiste ab '+Math.round(lb.top)+', Knopf „Nächster Schritt“ '+Math.round(nb.top)+'–'+Math.round(nb.bottom)+', Diagrammnummern sichtbar '+sichtbar+' von '+marken}); }catch(e){ res({ok:false,info:'Fehler: '+e.message}); } },2500); })`,
+    async()=>{ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true}); await sleep(1500); });
+  await send('Emulation.clearDeviceMetricsOverride'); await sleep(1000);
+  await pruef('Tanzwechsel beendet den Lernmodus sauber und stellt die Einstellungen wieder her',`(()=>{ const d=document.getElementById('danceSel'); d.value='Langsamer Walzer'; d.dispatchEvent(new Event('change'));
+    const ok=!lern&&document.getElementById('learn').hidden&&!document.body.classList.contains('lernt')&&!document.getElementById('loopFig').checked&&document.getElementById('prints').value!=='diagramm'&&!document.getElementById('weiterBtn').hidden;
+    d.value='*'; d.dispatchEvent(new Event('change')); return {ok,info:'Lernmodus aus: '+!lern+', Figur wiederholen: '+document.getElementById('loopFig').checked+', Weiterüben-Knopf da: '+!document.getElementById('weiterBtn').hidden}; })()`);
+  await pruef('Lernmodus verlassen per ✕: Ansicht und Tempo zurück, Lernstand bleibt',`(()=>{ const sp=speedEl.value; document.getElementById('weiterBtn').click(); const im=!!lern&&speedEl.value!==sp; document.getElementById('learnEnd').click();
+    return {ok:im&&!lern&&speedEl.value===sp&&document.getElementById('show').value==='HD'&&!!localStorage.getItem('tanzsim_lernen'),info:'Tempo '+sp+' → zurück '+speedEl.value}; })()`);
+  await ev(`localStorage.setItem('tanzsim_lernen','{"quelle":"seq:gibtsnicht","item":0,"stage":9,"role":"X"}')`); await neuLaden();
+  await pruef('Ungültiger Lernstand: normaler Start ohne Fehler, Eintrag wird entfernt',`(()=>({ok:document.getElementById('weiterBtn').hidden&&localStorage.getItem('tanzsim_lernen')===null&&!lern&&document.getElementById('einstieg').hidden,info:'Weiterüben-Knopf versteckt, Eintrag entfernt'}))()`);
+  await ev(`localStorage.setItem('tanzsim_lernen','{kaputt')`); await neuLaden();
+  await pruef('Beschädigter Lernstand (kein JSON): normaler Start ohne Fehler',`(()=>({ok:document.getElementById('weiterBtn').hidden&&localStorage.getItem('tanzsim_lernen')===null&&document.querySelectorAll('#source option').length>100,info:'Seite geladen'}))()`);
+  await pruef('Anschluss-Trainer: „⇄“ im Ablauf – Figur zeigen, drei Anschlüsse antippen, Erklärung, Übergang in Schleife üben, zurück zur Folge',`new Promise(res=>{ const s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change')); setPlaying(false);
+    const sp0=speedEl.value, loop0=document.getElementById('loopFig').checked, knopf=document.querySelector('#seqlist [data-ueb="1"]'), r={knoepfe:document.querySelectorAll('#seqlist .ueb').length};
+    knopf.click(); r.zeigen=ans&&ans.phase==='zeigen'&&src.items.length===2&&stepTarget!==null&&!document.getElementById('anschluss').hidden;
+    document.getElementById('ansSkip').click(); const opt=[...document.querySelectorAll('#anschluss .ansOpt')]; r.optionen=opt.length; r.frage=ans.phase==='frage';
+    const andere=opt.find(b=>!/aus deiner Folge/.test(b.textContent)); andere.click(); const t=document.getElementById('ansText').textContent; r.erklaert=/frei: links/.test(t)&&/Haltung/.test(t)&&/Alle drei passen/.test(t);
+    document.getElementById('ansUeben').click(); const [a,b]=[schleife.a,schleife.b]; r.ueben=ans.phase==='ueben'&&playing&&speedEl.value==='60'&&a<b&&src.items[1].fig===ans.wahl.id&&src.items[0].fig==='b_d_gs';
+    r.bereich=a>=itemRange(0)[0]&&a<itemRange(0)[1]&&b>itemRange(1)[0]&&b<=itemRange(1)[1];
+    jumpTo(b-.05); const t0=performance.now();
+    const iv=setInterval(()=>{ try{ if(ans&&ans.runde<2&&performance.now()-t0<60000) return; clearInterval(iv);
+      r.runde=ans&&ans.runde; r.zurueckAmAnfang=beat>=a-1e-6&&beat<b; r.schneller=speedEl.value==='70';
+      document.getElementById('ansFertig').click(); r.ende=!ans&&schleife===null&&src===user.seqs.k_disco1&&speedEl.value===sp0&&document.getElementById('loopFig').checked===loop0&&document.getElementById('anschluss').hidden&&Math.abs(beat-itemRange(1)[0])<1e-6;
+      res({ok:r.knoepfe>0&&r.zeigen&&r.optionen===3&&r.frage&&r.erklaert&&r.ueben&&r.bereich&&r.runde>=2&&r.zurueckAmAnfang&&r.schneller&&r.ende,info:JSON.stringify(r)}); }catch(e){ clearInterval(iv); res({ok:false,info:'Fehler: '+e.message+' '+JSON.stringify(r)}); } },50); })`);
+  await pruef('Anschluss-Trainer: Tanzwechsel beendet ihn sauber',`(()=>{ const s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change')); document.querySelector('#seqlist [data-ueb="2"]').click(); const an=!!ans;
+    const d=document.getElementById('danceSel'); d.value='Langsamer Walzer'; d.dispatchEvent(new Event('change')); const ok=an&&!ans&&schleife===null&&document.getElementById('anschluss').hidden&&!document.body.classList.contains('anschluss');
+    d.value='*'; d.dispatchEvent(new Event('change')); return {ok,info:'Trainer war an: '+an+', danach aus: '+!ans}; })()`);
+  await pruef('Folgenwechsel und Neubeginn während der Einzelschritt-Wiedergabe setzen Ziel, Fußspuren, Markierung und Schrittdiagramm zurück',`new Promise(res=>{ const s=document.getElementById('source'), pr=document.getElementById('prints'), pr0=pr.value;
+    s.value='seq:k_slowfox1'; s.dispatchEvent(new Event('change')); pr.value='spur'; jumpTo(0); setPlaying(true);
+    setTimeout(()=>{ setPlaying(false); markStep({weight:true,to:[0,0],yaw:[0,0]},'H'); document.getElementById('stepbtn').click(); const zustand=()=>({ziel:stepTarget,spuren:prints.length,diagramm:diagram.children.length,item:curItem});
+      const vor=zustand(); document.getElementById('reset').click(); const neu=zustand();   // Neubeginn derselben Folge, Wiedergabe bleibt im Einzelschritt
+      document.getElementById('stepbtn').click(); setTimeout(()=>{ s.value='seq:k_disco1'; s.dispatchEvent(new Event('change')); const nach=zustand(); setPlaying(false); pr.value=pr0;
+        res({ok:vor.ziel!==null&&vor.spuren>0&&vor.item>=0&&neu.ziel===null&&neu.spuren===0&&neu.item===-1&&nach.ziel===null&&nach.spuren===0&&nach.diagramm===0&&nach.item===-1,
+          info:'vorher '+JSON.stringify(vor)+', nach Neubeginn '+JSON.stringify(neu)+', nach Folgenwechsel '+JSON.stringify(nach)}); },400); },1500); })`);
+  await pruef('Speichern: „Gespeichert“ nur nach erfolgreichem Schreiben; bei vollem Speicher Meldung, Daten bleiben exportierbar',`(()=>{ const orig=Storage.prototype.setItem, r={};
+    const exportiert=()=>JSON.parse(JSON.stringify({figures:user.figures,seqs:user.seqs}));   // dieselben Daten, die „Exportieren“ schreibt
+    try{
+      Storage.prototype.setItem=function(){ throw new DOMException('Kontingent überschritten','QuotaExceededError'); };
+      document.querySelector('.tabs button[data-tab=fig]').click(); figKey=null; figEdit={name:'Speichertest Figur',dance:'Discofox',bpm:120,steps:[S('L','rueck',20,1,'1'),S('R','platz',0,1,'2'),S('L','tap',0,1,'3')]}; renderFigSteps();
+      document.getElementById('figSave').click(); const fk=figKey; r.figKnopf=document.getElementById('figSave').textContent; r.figMeldung=!document.getElementById('speicherMeldung').hidden&&/voll/.test(document.getElementById('speicherMeldung').textContent);
+      r.figExport=!!exportiert().figures[fk]; document.getElementById('speicherMeldung').querySelector('button').click();
+      document.querySelector('.tabs button[data-tab=seq]').click(); seqKey=null; seqEdit={name:'Speichertest Folge',bpm:120,items:[{fig:'b_d_gs',rep:2}]}; renderSeqItems();
+      document.getElementById('seqSave').click(); const sk=seqKey; r.seqKnopf=document.getElementById('seqSave').textContent; r.seqMeldung=!document.getElementById('speicherMeldung').hidden; r.seqExport=!!exportiert().seqs[sk];
+      r.dauerhaft=!!(JSON.parse(localStorage.getItem(STORE))||{seqs:{}}).seqs[sk];
+      Storage.prototype.setItem=orig; document.getElementById('speicherMeldung').hidden=true;
+      document.getElementById('seqSave').click(); r.okKnopf=document.getElementById('seqSave').textContent; r.okDauerhaft=!!JSON.parse(localStorage.getItem(STORE)).seqs[sk]; r.okMeldung=!document.getElementById('speicherMeldung').hidden;
+      delete user.seqs[sk]; delete user.figures[fk]; saveStore(); fillSource(); fillSeqSel(); fillFigSel();
+    } finally { Storage.prototype.setItem=orig; document.querySelector('.tabs button[data-tab=play]').click(); }
+    return {ok:/Nicht gespeichert/.test(r.figKnopf)&&r.figMeldung&&r.figExport&&/Nicht gespeichert/.test(r.seqKnopf)&&r.seqMeldung&&r.seqExport&&!r.dauerhaft&&/Gespeichert/.test(r.okKnopf)&&!/Nicht/.test(r.okKnopf)&&r.okDauerhaft&&!r.okMeldung,info:JSON.stringify(r)}; })()`);
   await pruef('Infokarte zur Figur',`(()=>{ const s=document.getElementById('source'); s.value='fig:b_d_brezel'; s.dispatchEvent(new Event('change'));
     return new Promise(r=>setTimeout(()=>{ const t=document.querySelector('#figInfo summary').textContent; r({ok:/Brezel/.test(t)&&/Gold/.test(t),info:t}); },3000)); })()`);
+  await pruef('Herkunft der Technik in Figurenkarte und Technikansicht: belegt, nur Quellenlink, abgeleitet',`new Promise(res=>{ const s=document.getElementById('source'), tc=document.getElementById('techOn'), r={};
+    const pruefe=(fig,fertig)=>{ s.value='fig:'+fig; s.dispatchEvent(new Event('change')); setPlaying(false); jumpTo(.2); tc.checked=true;
+      setTimeout(()=>{ tc.onchange(); const karte=document.querySelector('#figInfo .beleg'), tech=document.querySelector('#techBox .beleg');
+        fertig({karte:karte?karte.textContent:'',link:karte&&karte.querySelector('a')?karte.querySelector('a').textContent:'',technik:tech?tech.textContent:'',haken:document.querySelectorAll('#techBox td.q').length}); },1500); };
+    pruefe('b_sf_bweave',a=>{ r.belegt=a; pruefe('b_am_ganz',b=>{ r.potsdam=b; pruefe('b_d_gs',c=>{ r.abgeleitet=c; tc.checked=false; tc.onchange();
+      const ok=/BallroomGuide/.test(r.belegt.link)&&r.belegt.haken>0&&/belegt/.test(r.belegt.technik)
+        &&/Couple-Linedance Potsdam/.test(r.potsdam.link)&&!/Ballroom/.test(r.potsdam.karte)&&r.potsdam.haken===0&&/nicht belegt/.test(r.potsdam.technik)
+        &&!r.abgeleitet.link&&/Keine Quelle/.test(r.abgeleitet.karte)&&r.abgeleitet.haken===0&&/Keine Quelle/.test(r.abgeleitet.technik);
+      res({ok,info:'Basic Weave: '+r.belegt.link+', '+r.belegt.haken+' Felder ✓ · Annemarie: '+r.potsdam.link+' · Discofox-Grundschritt: '+r.abgeleitet.karte.slice(0,40)}); }); }); }); })`);
   await pruef('Filter Kursstufe',`(()=>{ const s=document.getElementById('stufeSel'), n=()=>document.querySelectorAll('#source optgroup[data-f] option').length, a=n();
     s.value='1'; s.dispatchEvent(new Event('change')); const b=n(); s.value='5'; s.dispatchEvent(new Event('change')); return {ok:b>0&&b<a,info:a+' → '+b+' Figuren'}; })()`);
   await pruef('Folgen-Generator',`(()=>{ document.getElementById('randBtn').click(); const t=document.getElementById('genOut').textContent; return {ok:/✔/.test(t),info:t.slice(0,80)}; })()`);
@@ -33,9 +112,16 @@ try{
   await pruef('Figuren-Qualitätsprüfung',`(()=>{ document.getElementById('qualBtn').click(); return new Promise(r=>setTimeout(()=>{ const t=document.getElementById('qualOut').textContent; r({ok:/geprüft/.test(t),info:t.slice(0,70)}); },4000)); })()`);
   await pruef('Goldfolge per Knopf',`(()=>{ document.querySelector('.genSt[data-st="4"]').click(); const t=document.getElementById('genOut').textContent; return {ok:/✔/.test(t),info:t.slice(0,60)}; })()`);
   /* Abspielen neuer Kursfolgen: Wiedergabe läuft, Schleife (Neubeginn) ohne Fehler, Schrittansicht gefüllt */
-  const spiel=key=>`(()=>{ const s=document.getElementById('source'); s.value='seq:${key}'; s.dispatchEvent(new Event('change')); speedEl.value=150; setPlaying(true);
-    const t0=tl.total; beat=t0-.3; return new Promise(r=>setTimeout(()=>{ const ex=document.getElementById('explain').textContent; r({ok:taktBasis>=t0&&beat<t0&&!!document.querySelector('#seqlist .cur')&&ex.length>20&&!document.querySelector('#seqlist .loopbad'),
-      info:'Durchlauf '+t0+' Schläge, nach Neubeginn bei Schlag '+beat.toFixed(1)+', Takt '+taktZaehl(Math.floor(beat))}); },10000)); })()`;
+  /* Rundenwechsel: nicht nach fester Wartezeit prüfen (die Spielzeit hängt an der Bildrate, die erste Vorausberechnung kann auf schwachen
+     Rechnern Sekunden dauern), sondern warten, bis der Neubeginn beobachtbar eingetreten ist, und dann den Zustand genau prüfen:
+     genau ein Neubeginn (taktBasis = alte Länge), die neue Runde ist eine neue Zeitleiste, die Zählung läuft lückenlos weiter. */
+  const spiel=key=>`new Promise(r=>{ const s=document.getElementById('source'); s.value='seq:${key}'; s.dispatchEvent(new Event('change')); speedEl.value=150;
+    const alt=tl, t0=tl.total, m=tl.H[0].meter, letzte=taktZaehl(Math.ceil(t0)-1); jumpTo(t0-.3); setPlaying(true); const t=performance.now();
+    const iv=setInterval(()=>{ if(taktBasis<t0&&performance.now()-t<30000) return; clearInterval(iv);
+      const z={basis:taktBasis,beat:+beat.toFixed(2),neu:tl!==alt,zaehl0:taktZaehl(0),erwartet:letzte%m+1,ms:Math.round(performance.now()-t)};
+      setTimeout(()=>{ const ex=document.getElementById('explain').textContent; setPlaying(false);
+        r({ok:z.basis===t0&&z.neu&&z.beat>=0&&z.beat<tl.total&&z.zaehl0===z.erwartet&&!!document.querySelector('#seqlist .cur')&&ex.length>20&&!document.querySelector('#seqlist .loopbad'),
+          info:'Durchlauf '+t0+' Schläge, Neubeginn nach '+z.ms+' ms bei Schlag '+z.beat+', Zählung '+letzte+' → '+z.zaehl0+(z.zaehl0===z.erwartet?'':' (erwartet '+z.erwartet+')')}); },800); },50); })`;
   await pruef('Kursfolge Slowfox Bronze abspielen und neu beginnen',spiel('k_slowfox1'));
   await pruef('Kursfolge Salsa Bronze abspielen und neu beginnen',spiel('k_salsa1'));
   /* Armführung: Figuren mit Linie, Zug und kreisender Hand abspielen – die Hände müssen sich bewegen, ohne Skriptfehler */

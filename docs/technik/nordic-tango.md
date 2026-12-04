@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (lang, lang, schnell, schnell)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -25,6 +27,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt rückwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -46,6 +50,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt mit Seitschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -65,6 +71,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Wiegeschritt
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -86,6 +94,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Linksdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -105,6 +115,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | W | – |
 
 ## Promenade
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -126,6 +138,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -146,6 +160,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Drehung rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -165,6 +181,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | C | – |
 
 ## Wiegen am Platz
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

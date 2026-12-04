@@ -1,5 +1,6 @@
 /* ================= Wiedergabe ================= */
 const $=id=>document.getElementById(id);
+let schleife=null;   // Übungsschleife über einen Schlagbereich {a,b,runde} (Anschluss-Trainer, js/anschluss.js)
 let taktBasis=0;   // Schläge aus früheren Durchläufen: hält die betonte „1“ über das Wiederholen hinweg im Takt
 let src=null, blocks=[], tl=null, beat=0, playing=true, lastH=-1, lastD=-1, lastBeatIdx=-99, stepTarget=null, curItem=-1, lastSaid=-1;
 const speedEl=$('speed');
@@ -18,12 +19,16 @@ function setSource(s){
   src=s; blocks=flatten(s);
   if(!blocks.length){tl=null;$('seqlist').innerHTML='<div>Diese Folge enthält keine Schritte.</div>';return;}
   const wand=wandHier(blocks[0].F);   // an der Wand entlang: Start an der langen Seite, weitere Paare an den anderen Seiten
-  const nPaare=1+extra.filter(p=>p.on).length; tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F,nPaare):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; { const andere=[tl]; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F,nPaare):startH(...startPos(i)),andere:andere.slice()}); andere.push(p.tl); p.next=null; p.H.reset(); p.D.reset(); } }); }   // Ballsaal: jedes weitere Paar weicht den schon berechneten aus lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; clearPrints(); clearDiagram(); herr.reset(); dame.reset();
+  const nPaare=1+extra.filter(p=>p.on).length; tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F,nPaare):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; { const andere=[tl]; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F,nPaare):startH(...startPos(i)),andere:andere.slice()}); andere.push(p.tl); p.next=null; p.H.reset(); p.D.reset(); } }); }   // Ballsaal: jedes weitere Paar weicht den schon berechneten aus
+  // Zustand der vorherigen Folge zurücksetzen: Einzelschritt-Ziel, Fußspuren, Schrittmarkierungen, Tänzerhaltung
+  lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; schleife=null; clearPrints(); clearDiagram(); herr.reset(); dame.reset(); if(typeof quizZurueck==='function') quizZurueck();
   const figs=allFigs(), warn=new Set(tl.H.concat(tl.D).filter(r=>r.warn).map(r=>r.item));
-  $('seqlist').innerHTML=s.items.map((it,i)=>`<div data-i="${i}">${i+1}. ${figs[it.fig]?esc(figLabel(figs[it.fig])):'(fehlt)'}${it.rep>1?' ×'+it.rep:''}${warn.has(i)?' <span title="Ein Schritt beginnt mit dem Fuß, auf dem gerade das Gewicht steht.">⚠ falscher Fuß</span>':''}<span class="turtle" data-slow="${i}" title="Diese Figur in Zeitlupe tanzen (halbes Tempo)">🐢</span></div>`).join('')
+  $('seqlist').innerHTML=s.items.map((it,i)=>`<div data-i="${i}"><span class="turtle" data-slow="${i}" title="Diese Figur in Zeitlupe tanzen (halbes Tempo)">🐢</span>${i>0&&ueberOk(s.items[i-1],it,figs)?`<span class="ueb" data-ueb="${i}" title="Diesen Übergang üben: „${esc(figs[s.items[i-1].fig].name)}“ → „${esc(figs[it.fig].name)}“">⇄</span>`:''}${i+1}. ${figs[it.fig]?esc(figLabel(figs[it.fig])):'(fehlt)'}${it.rep>1?' ×'+it.rep:''}${warn.has(i)?' <span title="Ein Schritt beginnt mit dem Fuß, auf dem gerade das Gewicht steht.">⚠ falscher Fuß</span>':''}</div>`).join('')
     +(sp=>sp.ok?'':`<div class="loopbad" title="${esc(sp.gruende.join('; '))}">↻ ⚠ Beim Neubeginn passt der Anschluss nicht (${esc(sp.gruende[0]||'')})</div>`)(schleifePruefen(s.items));
   updBpm(); barPending=true; if(typeof dress==='function') dressed='';
 }
+/* Passt der Übergang zwischen zwei Einträgen einer Folge? (für den Knopf „Diesen Übergang üben“) */
+const ueberOk=(a,b,figs)=>!!(a&&b&&figs[a.fig]&&figs[b.fig]&&typeof anschlussWahl==='function'&&uebergang(metaOf(a.fig,figs[a.fig]),metaOf(b.fig,figs[b.fig])).ok);
 /* Tanztempo in Schlägen pro Minute: mit Musik gibt die Musik das Tempo vor, sonst die Folge */
 const baseBpm=()=>danceBpm()||(src?src.bpm:0);
 const updBpm=()=>{$('speedv').textContent=speedEl.value; $('bpmv').textContent=src?Math.round(baseBpm()*speedEl.value/100)+(danceBpm()?' Schläge/min, Musik gibt das Tempo vor':' Schläge/min'):'';};
@@ -49,6 +54,7 @@ $('backbtn').onclick=()=>{ if(!tl) return; setPlaying(false);
 /* Bereich [a,b) einer Figur der Folge in Schlägen */
 const itemRange=i=>{ const r=tl.H.filter(s=>s.item===i); return r.length?[r[0].start,r.at(-1).start+r.at(-1).d]:null; };
 $('seqlist').onclick=e=>{ const d=e.target.closest('[data-i]'); if(!d||!tl) return;
+  if(e.target.dataset.ueb!==undefined){ if(typeof anschlussStart==='function') anschlussStart(+e.target.dataset.ueb); return; }
   if(e.target.dataset.slow!==undefined){ const i=+e.target.dataset.slow; slow.has(i)?slow.delete(i):slow.add(i); e.target.classList.toggle('on',slow.has(i)); return; } const r=itemRange(+d.dataset.i); if(r){ jumpTo(r[0]); clearPrints(); } };
 $('trainer').onchange=()=>{ if($('trainer').checked){ $('loopFig').checked=true; speedEl.value=60; updBpm(); } };
 /* „Hier ist die 1“: Tanz auf die nächstgelegene Eins des Takts schieben; mit Musik liegt der Schlag ab jetzt auf diesem Moment */
@@ -199,10 +205,10 @@ function renderSeqItems(){
 $('seqSel').onchange=()=>loadSeq($('seqSel').value);
 $('seqNew').onclick=()=>{seqKey=null;loadSeq(null);$('seqSel').value='';};
 $('seqDel').onclick=()=>{ if(!seqKey||!confirm('Tanzfolge „'+user.seqs[seqKey].name+'“ löschen?')) return;
-  delete user.seqs[seqKey]; saveStore(); seqKey=null; fillSource(); loadSeq(Object.keys(user.seqs).find(k=>inDance(seqDance(user.seqs[k])))||null); fillSeqSel(); };
+  delete user.seqs[seqKey]; if(!saveStore()) speicherMeldung('Das Löschen der Tanzfolge'); seqKey=null; fillSource(); loadSeq(Object.keys(user.seqs).find(k=>inDance(seqDance(user.seqs[k])))||null); fillSeqSel(); };
 $('seqAdd').onclick=()=>{const last=seqEdit.items.at(-1); seqEdit.items.push({fig:last?last.fig:firstFig(),rep:1}); renderSeqItems();};
-$('seqSave').onclick=()=>{ readSeq(); if(!seqKey) seqKey=uid('s_'); user.seqs[seqKey]=structuredClone(seqEdit); saveStore();
-  fillSeqSel(); fillSource('seq:'+seqKey); flash($('seqSave'),'✔ Gespeichert'); };
+$('seqSave').onclick=()=>{ readSeq(); if(!seqKey) seqKey=uid('s_'); user.seqs[seqKey]=structuredClone(seqEdit); const ok=saveStore();
+  fillSeqSel(); fillSource('seq:'+seqKey); if(ok) flash($('seqSave'),'✔ Gespeichert'); else { flash($('seqSave'),'✖ Nicht gespeichert'); speicherMeldung('Die Tanzfolge'); } };
 /* ---------- Folgen-Generator (Regeln in js/figurdaten.js): nur gültige Übergänge, wahlweise mit Start-/Endfigur und Rückkehr in die Grundhaltung ---------- */
 const genDance=()=>{ if(curDance()!==ALL) return curDance(); const f=src&&src.items[0]&&allFigs()[src.items[0].fig]; return f?f.dance:'Langsamer Walzer'; };
 function fillGen(){
@@ -298,7 +304,7 @@ $('figNew').onclick=()=>{loadFig(null);};
 $('figDel').onclick=()=>{ if(!figKey) {alert('Vorgegebene Figuren können nicht gelöscht werden.');return;}
   const used=Object.values(user.seqs).filter(s=>s.items.some(i=>i.fig===figKey)).map(s=>s.name);
   if(!confirm('Figur „'+user.figures[figKey].name+'“ löschen?'+(used.length?'\nSie wird noch benutzt in: '+used.join(', '):''))) return;
-  delete user.figures[figKey]; saveStore(); figKey=null; fillDance(); fillSource(); loadFig(Object.keys(user.figures).find(k=>inDance(user.figures[k].dance))||firstFig()); fillFigSel(); renderSeqItems(); };
+  delete user.figures[figKey]; if(!saveStore()) speicherMeldung('Das Löschen der Figur'); figKey=null; fillDance(); fillSource(); loadFig(Object.keys(user.figures).find(k=>inDance(user.figures[k].dance))||firstFig()); fillFigSel(); renderSeqItems(); };
 $('figAddStep').onclick=()=>{ const list=figWho==='D'?figEdit.dame:figEdit.steps, last=list.at(-1), free=last&&/^(tap|kick|halt)/.test(last.dir);
   list.push(S(last?(free?last.f:(last.f==='L'?'R':'L')):(figWho==='D'?'R':'L'),'vor',30,1,last?String((+last.c||0)+1):'1',0,figWho==='H'&&last&&last.hold&&last.hold!=='zu'?last.hold:undefined)); renderFigSteps(); };
 $('figOwn').onchange=()=>{
@@ -307,8 +313,8 @@ $('figOwn').onchange=()=>{
   else $('figOwn').checked=true; };
 document.querySelectorAll('#whoTabs button').forEach(b=>b.onclick=()=>setWho(b.dataset.who));
 $('figSave').onclick=()=>{ readFig(); if(!figEdit.steps.length){alert('Die Figur braucht mindestens einen Schritt.');return;}
-  if(!figKey) figKey=uid('f_'); user.figures[figKey]=structuredClone(figEdit); saveStore();
-  fillDance(); fillFigSel(); fillSource('fig:'+figKey); renderSeqItems(); flash($('figSave'),'✔ Gespeichert'); };
+  if(!figKey) figKey=uid('f_'); user.figures[figKey]=structuredClone(figEdit); const ok=saveStore();
+  fillDance(); fillFigSel(); fillSource('fig:'+figKey); renderSeqItems(); if(ok) flash($('figSave'),'✔ Gespeichert'); else { flash($('figSave'),'✖ Nicht gespeichert'); speicherMeldung('Die Figur'); } };
 $('figPlay').onclick=()=>{ readFig(); if(!figEdit.steps.length) return;
   const tmp='__preview'; user.figures[tmp]=structuredClone(figEdit);
   setSource({name:figEdit.name,bpm:figEdit.bpm,items:[{fig:tmp,rep:1}]}); delete user.figures[tmp]; setPlaying(true); gotoPlay(); };
@@ -346,11 +352,12 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return;
   let d=null; try{ d=JSON.parse(await f.text()); }catch(err){}
   if(!d||!d.figures||!d.seqs){ alert('Die Datei konnte nicht gelesen werden (keine Datei aus „Exportieren“).'); e.target.value=''; return; }
   const p=importPruefen(d), nf=Object.keys(p.figures).length, ns=Object.keys(p.seqs).length, rest=p.fehler.length+p.warnungen.length;
-  Object.assign(user.figures,p.figures); Object.assign(user.seqs,p.seqs); saveStore();
+  Object.assign(user.figures,p.figures); Object.assign(user.seqs,p.seqs); if(!saveStore()) speicherMeldung('Der Import');
   fillDance(); fillSource(); fillSeqSel(); fillFigSel();
   alert(`Importiert: ${nf} Figuren, ${ns} Tanzfolgen.`+(rest?`\n\nNicht oder nur teilweise übernommen (${rest}):\n`+p.fehler.concat(p.warnungen).slice(0,12).join('\n')+(rest>12?'\n…':''):''));
   e.target.value=''; };
-function flash(btn,txt){const o=btn.textContent; btn.textContent=txt; setTimeout(()=>btn.textContent=o,1200);}
+function flash(btn,txt){ if(btn.dataset.text===undefined) btn.dataset.text=btn.textContent; btn.textContent=txt; clearTimeout(btn._flash);   // ursprünglichen Text merken, auch bei schnellen Wiederholungen
+  btn._flash=setTimeout(()=>{ btn.textContent=btn.dataset.text; delete btn.dataset.text; },1200); }
 
 /* ================= Start ================= */
 /* Tanz gewählt: Listen neu füllen, erste Folge/Figur des Tanzes spielen und in die Editoren laden */
@@ -389,7 +396,8 @@ function zeigeFigInfo(){
     <div>Zählzeiten: ${esc(m.rhythmus)} <small>(${m.schlaege} Schläge = ${String(m.takte).replace('.',',')} Takte)</small></div>
     <div>Füße (Start → Gewicht am Ende): Herr ${fn(m.herr)} · Dame ${fn(m.dame)}</div>
     <div>Haltung: ${HOLDS[m.haltStart][0]}${m.haltEnde!==m.haltStart?' → '+HOLDS[m.haltEnde][0]:''}${m.drehung?' · '+drehText(m.drehung):''}</div>
-    <div class="txt">${esc(m.text)}${m.vereinfacht?' <i>Vereinfachte Darstellung: die Armführung wird nicht gezeigt.</i>':''}${m.schematisch?' <i>Schrittfolge schematisch, nicht mit einem Technikbuch abgeglichen.</i>':''}${m.alias?` <i>Alias: ${esc(m.alias.text)}.</i>`:''}${m.rhythmusVariante?` <i>Rhythmusvariante: ${esc(m.rhythmusVariante)}.</i>`:''}${m.quelle?` <i>Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">BallroomGuide</a>.</i>`:''}</div>
+    <div class="txt">${esc(m.text)}${m.vereinfacht?' <i>Vereinfachte Darstellung: die Armführung wird nicht gezeigt.</i>':''}${m.schematisch?' <i>Schrittfolge schematisch, nicht mit einem Technikbuch abgeglichen.</i>':''}${m.alias?` <i>Alias: ${esc(m.alias.text)}.</i>`:''}${m.rhythmusVariante?` <i>Rhythmusvariante: ${esc(m.rhythmusVariante)}.</i>`:''}</div>
+    <div class="beleg beleg-${m.beleg.art}">${m.quelle?`Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(m.quelleName)}</a>. `:''}${esc(m.beleg.text)}</div>
     ${nx.length?`<div><small>Passt danach z. B.: ${nx.map(esc).join(', ')}</small></div>`:'<div><small>Keine passende Anschlussfigur in diesem Tanz.</small></div>'}`;
 }
 const readSteps=w=>{ if(!tl||exItem<0) return; const st=figSteps(tl,exItem)[w]; say((w==='H'?'Herr. ':'Dame. ')+st.map((s,i)=>`${ZAHL[String(s.c??'').trim()]||i+1}: ${stepText(s).replace(' · ',', ')}`).join('. '),1); };
@@ -615,6 +623,7 @@ function animate(){
     if($('loopFig').checked&&curItem>=0){ // nur die aktuelle Figur üben: am Ende zurück an ihren Anfang
       const r=itemRange(curItem); if(r&&beat>=r[1]-1e-6){ const b=r[0]+Math.min(beat-r[1],.5); if(stepTarget!==null) stepTarget=null; jumpTo(b); lastBeatIdx=-99; clearPrints();
         if($('trainer').checked&&+speedEl.value<100){ speedEl.value=Math.min(100,+speedEl.value+10); updBpm(); } } }
+    if(schleife&&beat>=schleife.b-1e-6){ jumpTo(schleife.a); lastBeatIdx=-99; clearPrints(); if(schleife.runde) schleife.runde(); }   // Übungsschleife (Anschluss-Trainer)
     if(beat>=tl.total){ // Folge beginnt von vorn – weitertanzen ab aktueller Position
       markStep(tl.H.at(-1),'H'); markStep(tl.D.at(-1),'D');
       taktBasis+=tl.total; beat=Math.min(beat-tl.total,tl.total*.5); if(stepTarget!==null) stepTarget=Math.max(0,stepTarget-tl.total);

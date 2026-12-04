@@ -6,7 +6,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Barn Dance (ganzer Ablauf)
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -84,7 +84,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 1: Seite, ran, Seite, tippen
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -114,7 +114,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 2: Grapevine und Rolling Vine mit Klatschen
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -144,7 +144,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 3: Hitch-Schritte in Tanzrichtung
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -174,7 +174,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 4: auseinander und wieder zusammen
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Barn%20Dance.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 

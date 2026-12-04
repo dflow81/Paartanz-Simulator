@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (Rück, Platz, Kick, Kick)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -29,6 +31,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt in offener Haltung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt mit Rechtsdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -77,6 +83,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | DC gegen LOD | – |
 
 ## Kick-Ball-Change, Kick, Kick
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -104,6 +112,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Damendrehung rechts unter dem Arm
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -128,6 +138,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt am Platz (Rück, Platz, Tap, Tap)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -151,6 +163,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Kreuzhand-Grundschritt
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

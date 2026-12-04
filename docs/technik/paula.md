@@ -6,7 +6,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Paula (ganzer Ablauf)
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -92,7 +92,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 1: Stampfen, Seite tippen, ¼ rechts
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -122,7 +122,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 2: Kick, zurück, zwei ganze Drehungen
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Paula-32_circle.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 

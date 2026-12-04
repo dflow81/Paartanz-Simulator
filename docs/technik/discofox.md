@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -29,6 +31,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt mit Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt mit Rechtsdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -77,6 +83,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | DC | – |
 
 ## Grundschritt in offener Haltung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -102,6 +110,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt mit Kick
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -125,6 +135,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Seitschritte links und rechts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -154,6 +166,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt in Kreuzhandfassung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -177,6 +191,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Körbchen (eindrehen, mitgehen, ausdrehen)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -214,6 +230,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Schattenposition (Dame vor dem Herrn)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -250,6 +268,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Damensolo rechts (Drehung unter dem Arm)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -267,6 +287,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Damensolo links (Drehung unter dem Arm)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -286,6 +308,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Doppelte Damendrehung rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -303,6 +327,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Herrensolo (Linksdrehung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -322,6 +348,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Platzwechsel (Dame dreht links unter dem Arm)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -340,6 +368,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt am Platz
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -357,6 +387,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Promenade (seitlich hin und zurück)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -382,6 +414,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wickler (Dame eindrehen und unter dem Arm wieder ausdrehen)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -406,6 +440,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Herrensolo (Rechtsdrehung)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -423,6 +459,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt rückwärts (Herr rück, Dame vor)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -448,6 +486,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt am Platz (seit, ran, tap)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -472,6 +512,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Damendrehung links (Unterarmdrehung)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -489,6 +531,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Offene Haltung rückwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -508,6 +552,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Seitschritt nach rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -525,6 +571,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Handwechsel hinter dem Rücken (Herrendrehung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -544,6 +592,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Platzwechsel (Dame dreht rechts unter dem Arm)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -561,6 +611,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | LOD | – |
 
 ## He Goes – She Goes (erst die Dame, dann der Herr wechselt den Platz)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -586,6 +638,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Tunnel (Dame und Herr drehen unter beiden Armen)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -609,6 +663,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Hammerlock (Dame links eingewickelt, Arm hinter dem Rücken)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -646,6 +702,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Schal (Herr dreht rechts, ihr Arm liegt wie ein Schal um seinen Hals)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -681,6 +739,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 12 | 12 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Brezel (Körbchen, Herr dreht rechts hinein, beide drehen wieder auf)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -718,6 +778,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Schulterfasser (Grundschritt in Schulterfassung)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -754,6 +816,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rückführung in die geschlossene Haltung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -777,6 +841,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Lasso (Dame geht um den Herrn herum)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -814,6 +880,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Seilwurf (Dame dreht hinaus und wieder herein)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -849,6 +917,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 12 | 12 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Sliding Doors (Dame wechselt hinter dem Herrn die Seite)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -886,6 +956,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Push & Pull (mit einer Hand)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -910,6 +982,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Push & Pull (mit beiden Händen)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -933,6 +1007,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Körbchen mit Drehung (eindrehen, gemeinsam drehen, ausdrehen)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -969,6 +1045,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 12 | 12 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Körbchen mit zwei Drehungen (eindrehen, zweimal gemeinsam drehen, ausdrehen)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

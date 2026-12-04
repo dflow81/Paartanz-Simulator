@@ -6,7 +6,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Annemarie-Polka (ganzer Ablauf)
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -60,7 +60,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 1: Hacke tippen (links, links, rechts, rechts)
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -90,7 +90,7 @@ Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibun
 
 ## Teil 2: Shuffles mit Damendrehung
 
-Quelle: https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf
+Quelle: [Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)](https://couple-linedance-potsdam.com/.cm4all/uproc.php/0/Tanzbeschreibungen/Annemarie%20Polka.pdf) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 

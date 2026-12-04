@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Sugar Push (Grundschritt am Platz)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -31,6 +33,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 7 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Left Side Pass (Dame geht links vorbei)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -60,6 +64,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Underarm Turn (Dame dreht rechts unter dem Arm)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -88,6 +94,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Starter Step (Anfang in geschlossener Haltung)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -111,6 +119,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Sugar Tuck (Sugar Push mit Damendrehung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -137,6 +147,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 7 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Right Side Pass (Dame geht rechts vorbei)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -165,6 +177,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 
 ## Grundschritt mit Anker (am Platz)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

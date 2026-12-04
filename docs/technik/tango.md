@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte vorwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -22,6 +24,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte rückwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -37,6 +41,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 | S | L | L / R | HF | ● |  |  | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt (vor, vor, vor–seit–ran)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -60,6 +66,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wiegeschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -80,6 +88,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -99,6 +109,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -124,6 +136,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rück-Corté
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -144,6 +158,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Progressiver Seitschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -162,6 +178,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Progressive Link (in die Promenade)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -177,6 +195,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Viererschritt (Four Step)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -198,6 +218,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Offene Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -217,6 +239,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | BF |  |  | ● | ● | – | – |  | ● | gegen LOD | – |
 
 ## Rechts-Wiegedrehung (Natural Rock Turn)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -244,6 +268,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Fallaway-Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -267,6 +293,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Wiegeschritt mit Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -292,6 +320,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Stakkato-Gehschritte (schnell, schnell, lang)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -316,6 +346,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Brush Tap (Wischer)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -338,6 +370,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rechtsdrehung aus der Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -357,6 +391,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | HF | ● |  |  | ● | – | – | ● |  | LOD | – |
 
 ## Fünferschritt (Five Step)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -380,6 +416,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Außenseitiger Wechsel (mit Gehschritt)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -400,6 +438,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Spanish Drag
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -416,7 +456,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Offene Linksdrehung (Open Reverse Turn) †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/open_reverse_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/open_reverse_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -442,7 +482,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/open_reverse_turn.html
 
 ## Rückwärts offene Promenade †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/back_open_promenade.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/back_open_promenade.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -464,7 +504,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/back_open_promenade.html
 
 ## Outside Swivel †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/outside_swivel.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/outside_swivel.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -484,7 +524,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/outside_swivel.html
 
 ## Natural Twist Turn †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/twist_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/twist_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -510,7 +550,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/twist_turn.html
 
 ## Natural Promenade Turn †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/promenade_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/promenade_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -532,7 +572,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/promenade_turn.html
 
 ## Contra Check †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/contra_check.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/contra_check.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -552,7 +592,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/contra_check.html
 
 ## Fallaway Four Step †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/fallaway_four_step.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/fallaway_four_step.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -574,6 +614,8 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/fallaway_four_step.html
 
 ## Oversway
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -590,7 +632,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/fallaway_four_step.html
 
 ## Rock zurück (linker Fuß) †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/rock_LF.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/rock_LF.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -610,7 +652,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/rock_LF.html
 
 ## Rock zurück (rechter Fuß, in CBMP) †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/rock_RF.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/rock_RF.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -630,7 +672,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/rock_RF.html
 
 ## Promenade Link †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/promenade_link.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/promenade_link.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -650,7 +692,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/promenade_link.html
 
 ## The Chase †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/chase.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/chase.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -678,7 +720,7 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/chase.html
 
 ## Reverse Outside Swivel †
 
-Quelle: http://dance.djurredeboer.nl/standard/tango/reverse_outside_swivel.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/tango/reverse_outside_swivel.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -702,6 +744,8 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/reverse_outside_swivel.html
 
 ## Same Foot Lunge
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -724,6 +768,8 @@ Quelle: http://dance.djurredeboer.nl/standard/tango/reverse_outside_swivel.html
 | 6 | Q | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Throwaway Oversway
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

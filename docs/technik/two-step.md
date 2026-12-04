@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt vorwärts (schnell, schnell, lang, lang)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -25,6 +27,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt rückwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -46,6 +50,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Wiegeschritt (vor, Platz, rück, rück)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -65,6 +71,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | HF | ● |  |  | ● | – | – |  |  | gegen LOD | – |
 
 ## Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -86,6 +94,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -105,6 +115,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | BF |  |  | ● | ● | – | – |  | ● | gegen LOD | – |
 
 ## Damendrehung rechts unter dem Arm
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -126,6 +138,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Seitschritte (schnell, schnell, lang, lang)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -146,6 +160,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Drehung rechts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -165,6 +181,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | BF |  |  | ● | ● | – | – |  |  | DC | – |
 
 ## Grundschritt in offener Haltung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Caminata (Gehschritte vorwärts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -25,6 +27,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Salida (Grundschritt, 8 Schritte)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Baldosa (Viereck)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -78,6 +84,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Cunita (Wiegeschritt mit Drehung)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -98,6 +106,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Cambio de peso (Gewichtswechsel am Platz)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -113,6 +123,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 |  | L | L / R | – |  |  |  |  | – | – |  |  | gegen LOD | – |
 
 ## Seitschritt mit Pause
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -138,6 +150,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Caminata rückwärts (der Herr geht rückwärts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -157,6 +171,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | L | L / R | HF | ● |  |  | ● | – | – |  |  | gegen LOD | – |
 
 ## Giro (Paardrehung links am Platz)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -178,6 +194,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Ocho adelante (Dame vorwärts in Achten)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -197,6 +215,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  | ● | gegen LOD | – |
 
 ## Ocho atrás (Dame rückwärts in Achten)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -218,6 +238,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Seitschritt (Salida lateral)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -237,6 +259,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Kleine Salida rückwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

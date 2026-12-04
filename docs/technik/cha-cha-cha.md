@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -37,6 +39,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt in offener Haltung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -70,6 +74,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt mit Kreuz-Chassé (vor und rück)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -101,6 +107,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## New Yorker (rechts und links)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -134,6 +142,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Hand to Hand (links und rechts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -165,6 +175,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Damendrehung rechts unter dem Arm
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -198,6 +210,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Platzdrehung (beide drehen solo)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -229,6 +243,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Fächer (Fan)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -262,6 +278,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Hockeystick (aus dem Fächer)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -293,6 +311,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Alemana (aus dem Fächer)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -326,6 +346,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Schulter an Schulter
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -358,6 +380,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Time Step (am Platz)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -389,6 +413,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Drei Cha-Cha-Chas (rück und vor)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -446,6 +472,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Kubanische Brüche (Cuban Breaks)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -469,6 +497,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Rechtskreisel (Natural Top)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -522,6 +552,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Seitliches Chassé (links und rechts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -553,6 +585,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt am Platz
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -586,6 +620,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Vorwärts-Chassé (gehend)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -617,6 +653,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Rückwärts-Lock (Dame vorwärts)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -650,6 +688,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Offene Basic (beide Hände)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -681,6 +721,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Offener Hip Twist (in den Fächer)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -714,6 +756,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Opening Out (rechts und links)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -745,6 +789,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Cross Basic
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -778,6 +824,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Aida
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -809,6 +857,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Fencing
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -842,6 +892,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Spiral
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -874,7 +926,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Closed Hip Twist (in den Fächer)
 
-Quelle: http://dance.djurredeboer.nl/latin/cha_cha/closed_hip.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/cha_cha/closed_hip.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -908,7 +960,7 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/closed_hip.html
 
 ## Reverse Top (aus dem Grundschritt)
 
-Quelle: http://dance.djurredeboer.nl/latin/cha_cha/reverse_top.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/cha_cha/reverse_top.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -962,7 +1014,7 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/reverse_top.html
 
 ## Curl (in den Fächer)
 
-Quelle: http://dance.djurredeboer.nl/latin/cha_cha/curl.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/cha_cha/curl.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -996,7 +1048,7 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/curl.html
 
 ## Rope Spinning
 
-Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -1029,6 +1081,8 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Sliding Doors
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -1082,6 +1136,8 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
 
 ## Advanced Hip Twist (in den Fächer)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -1114,6 +1170,8 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
 
 ## Hip Twist Spiral (in den Fächer)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -1145,6 +1203,8 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
 | 10 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | W | – |
 
 ## Three Threes (drei Damendrehungen)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -1198,6 +1258,8 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
 
 ## Turkish Towel
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -1249,6 +1311,8 @@ Quelle: http://dance.djurredeboer.nl/latin/cha_cha/rope_spinning.html
 | 20 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Chase (Verfolgung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

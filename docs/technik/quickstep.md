@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Vierteldrehung und Chassé (Grundschritt)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -34,6 +36,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -49,6 +53,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 | S | R | R / L | TH | ● | ● |  |  | am Ende | – |  |  | gegen LOD | gerade |
 
 ## Kreuzschritt vorwärts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -69,6 +75,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | R | R / L | TH | ● | ● |  |  | am Ende | – |  |  | gegen LOD | gerade |
 
 ## Rechtsdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -94,6 +102,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Progressives Chassé
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -114,6 +124,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Kreuzschritt rückwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -133,6 +145,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | S | L | L / R | HT | ● | ● |  |  | am Ende | – |  |  | gegen LOD | gerade |
 
 ## Rechtskreisel (Spin Turn)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -158,6 +172,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rechtsdrehung mit Zögern
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -182,6 +198,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Linksdrehung mit Chassé (erste Hälfte)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -199,6 +217,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | Q | R | R / L | TH | ● | ● |  |  | oben | am Ende |  |  | DW | links |
 
 ## Tipple-Chassé rechts
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -224,6 +244,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Hüpfer vorwärts (Hops)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -247,6 +269,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Pfeffermühle (Running Steps)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -272,6 +296,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Fortschreitendes Chassé
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -292,7 +318,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Fishtail †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/fishtail.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/fishtail.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -318,7 +344,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/fishtail.html
 
 ## V6 †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/v6.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/v6.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -346,6 +372,8 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/v6.html
 
 ## Six Quick Run
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -370,7 +398,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/v6.html
 
 ## Running Right Turn †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/running_right_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/running_right_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -406,7 +434,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/running_right_turn.html
 
 ## Running Finish †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/running_finish.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/running_finish.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -426,7 +454,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/running_finish.html
 
 ## Cross Swivel †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/cross_swivel.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/cross_swivel.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -444,7 +472,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/cross_swivel.html
 
 ## Quick Open Reverse †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/quick_open_reverse.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/quick_open_reverse.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -466,7 +494,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/quick_open_reverse.html
 
 ## Hover Corté †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/hover_corte.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/hover_corte.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -486,7 +514,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/hover_corte.html
 
 ## Natural Pivot Turn †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/pivot_turn.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/pivot_turn.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -510,7 +538,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/pivot_turn.html
 
 ## Reverse Pivot †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/reverse_pivot.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/reverse_pivot.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -528,7 +556,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/reverse_pivot.html
 
 ## Tipsy nach rechts †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/tipsy_to_R.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/tipsy_to_R.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -550,7 +578,7 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/tipsy_to_R.html
 
 ## Rumba Cross †
 
-Quelle: http://dance.djurredeboer.nl/standard/quickstep/rumba_cross.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/quickstep/rumba_cross.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -576,6 +604,8 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/rumba_cross.html
 
 ## Tipsy nach links
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -596,6 +626,8 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/rumba_cross.html
 
 ## Fallaway Natural Turn
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -615,6 +647,8 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/rumba_cross.html
 | 4 | S | R | R / L | HT | ● | ● |  |  | am Ende | – | ● |  | LOD | rechts |
 
 ## Scatter Chassés
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -641,6 +675,8 @@ Quelle: http://dance.djurredeboer.nl/standard/quickstep/rumba_cross.html
 | 7 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende |  |  | DC gegen LOD | rechts |
 
 ## Oversway
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

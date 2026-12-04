@@ -44,6 +44,29 @@ test('Kursstufe 1–7, Typ und Schwierigkeit 1–5 für jede Figur',()=>liste(R(
 test('Einträge in figuren/info.js gehören zu vorhandenen Figuren und haben gültige Werte',()=>liste(R(`Object.entries(INFO).filter(([k,v])=>!BUILTIN[k]||!(v[0]>=1&&v[0]<=7)||(v[1]&&!ARTEN[v[1]])).map(([k])=>k)`)));
 test('neue Kursfiguren haben eine festgelegte Stufe und Beschreibung',()=>liste(R(`['b_d_pwr','b_d_hegoes','b_d_tunnel','b_d_hammer','b_d_schal','b_d_brezel','b_d_zu','b_w_impetus','b_w_kchasse','b_t_rechts','b_t_fuenf','b_t_aussen',
   'b_c_hip','b_c_open','b_r_hip','b_r_open','b_j_pwrl','b_j_amspin','b_j_stopgo','b_sa_pbota','b_sa_swalk'].filter(k=>{ const F=BUILTIN[k]; if(!F) return true; const m=figMeta(F,k); return !m.stufeFest||!INFO[k][2]; })`)));
+test('Speichern meldet Erfolg und verständlichen Grund bei vollem oder gesperrtem Browserspeicher',()=>{ const r=R(`(()=>{ const o=localStorage.setItem, e=(n,c)=>{ const x=new Error('x'); x.name=n; if(c) x.code=c; return x; }, out=[];
+  out.push(saveStore()===true&&speicherFehler==='');
+  localStorage.setItem=()=>{ throw e('QuotaExceededError',22); }; out.push(saveStore()===false&&/voll/.test(speicherFehler));
+  localStorage.setItem=()=>{ throw e('SecurityError',18); }; out.push(saveStore()===false&&/erlaubt/.test(speicherFehler));
+  localStorage.setItem=o; out.push(saveStore()===true&&speicherFehler===''); return out.join(); })()`); return r==='true,true,true,true'||r; });
+test('Herkunft der Technik: Quellenname stimmt, belegt / nur Quellenlink / abgeleitet werden unterschieden',()=>{ const r=R(`(()=>{ const a=figMeta(BUILTIN.b_sf_bweave,'b_sf_bweave'), b=figMeta(BUILTIN.b_am_ganz,'b_am_ganz'), c=figMeta(BUILTIN.b_d_gs,'b_d_gs');
+  return [a.beleg.art==='technik'&&/BallroomGuide/.test(a.quelleName)&&a.beleg.belegt.length===2, b.beleg.art==='quelle'&&/Couple-Linedance Potsdam/.test(b.quelleName)&&!/Ballroom/.test(b.quelleName)&&/nicht übernommen/.test(b.beleg.text),
+    c.beleg.art==='abgeleitet'&&!c.quelle, Object.keys(QUELLEN).every(k=>!/^[a-z0-9.-]+$/.test(quelleName(QUELLEN[k]))||quelleName(QUELLEN[k]).length>3),
+    Object.keys(TECHNIK_DATEN).every(k=>belegStatus(k).art==='technik'), Object.keys(QUELLEN).filter(k=>!TECHNIK_DATEN[k]).every(k=>belegStatus(k).art==='quelle')].join(); })()`);
+  return r==='true,true,true,true,true,true'||r; });
+test('Anschluss-Trainer: für jeden Übergang der Discofox-Einsteigerfolge drei passende Anschlüsse mit Erklärung zu Fuß und Haltung',()=>liste(R(`(()=>{ const bad=[]; let seed=7; const z=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const it=DEFAULT_SEQS.k_disco1.items;
+  for(let i=1;i<it.length;i++){ const a=it[i-1].fig, b=it[i].fig, w=anschlussWahl(a,b,undefined,z), p=a+'→'+b; if(!w){ bad.push(p+': keine Wahl'); continue; }
+    const A=figMeta(BUILTIN[a],a);
+    if(w.optionen.length!==3) bad.push(p+': '+w.optionen.length+' Optionen');
+    if(w.optionen.filter(o=>o.ausFolge&&o.id===b).length!==1) bad.push(p+': Figur aus der Folge fehlt');
+    if(new Set(w.optionen.map(o=>o.name)).size!==w.optionen.length) bad.push(p+': doppelte Namen');
+    for(const o of w.optionen){ if(!uebergang(A,figMeta(BUILTIN[o.id],o.id)).ok) bad.push(p+': '+o.name+' passt nicht'); if(!/beginnt/.test(o.text)||!/Haltung/.test(o.text)) bad.push(p+': Text '+o.text); }
+    if(!/frei: (links|rechts)/.test(w.lage)||!/Haltung/.test(w.lage)) bad.push(p+': Lage '+w.lage);
+    if(!w.alleFuss) bad.push(p+': im Discofox sollte der Fuß immer passen'); }
+  const w=anschlussWahl('b_w_box','b_w_vw',undefined,z); if(!w||!w.nicht||uebergang(figMeta(BUILTIN.b_w_box,'b_w_box'),figMeta(BUILTIN[w.nicht.id],w.nicht.id)).ok||!/beginnt (links|rechts)|Promenade|Fächer|Seitenposition/.test(w.nicht.grund)) bad.push('Walzer: kein gültiges Gegenbeispiel');
+  if(anschlussWahl('b_w_box','b_w_rw')!==null) bad.push('unpassender Übergang liefert eine Wahl');
+  return bad; })()`)));
 test('Grundschritt jedes Tanzes der Schwerpunkte ist Einsteiger-Stufe',()=>liste(R(`['b_d_gs','b_w_box','b_t_gs','b_c_gs','b_r_box','b_j_gs','b_sa_gs'].filter(k=>figMeta(BUILTIN[k],k).stufe!==1)`)));
 
 /* ---------- 4–5: Übergänge ---------- */

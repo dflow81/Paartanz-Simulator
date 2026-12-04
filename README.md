@@ -11,8 +11,10 @@ Ein 3D-Simulator im Browser zum Lernen und Üben von Paartänzen. Herr und Dame 
 - **Kursstufen** (Einsteiger/WTP 1, Bronze, Silber, Gold, Goldstar, Turnier, Freies Tanzen) und **Filter** nach Stufe, Figurentyp und Haltung – orientiert an üblichen Tanzschulkursen, keine offizielle Zuordnung
 - **Karte „Zur Figur“:** Stufe, Schwierigkeit, Zählzeiten, Start- und Endfuß, Haltung, Beschreibung und passende Anschlussfiguren
 - **Folgen-Generator:** erstellt gültige Folgen nach Tanz, Kursstufe, Länge, Start- und Endfigur, auf Wunsch mit Rückkehr in die Grundhaltung – nur mit Übergängen, bei denen Fuß und Haltung passen
-- **Technikdaten je Schritt** (einblendbar, für jede Figur und beide Rollen): Belastungsfuß, freier Fuß, Fußtechnik mit Ferse/Spitze/Ballen/ganzer Fuß, Heben (Rise), Senken (Fall), CBM, CBMP, Ausrichtung (Alignment), Sway – bei 22 Figuren laut Quelle, sonst aus den Schritten abgeleitet. Vollständig zum Nachlesen im [Technikkatalog](docs/technikkatalog.md)
+- **Technikdaten je Schritt** (einblendbar, für jede Figur und beide Rollen): Belastungsfuß, freier Fuß, Fußtechnik mit Ferse/Spitze/Ballen/ganzer Fuß, Heben (Rise), Senken (Fall), CBM, CBMP, Ausrichtung (Alignment), Sway – bei 73 Figuren sind Fußarbeit und Sway aus der Quelle belegt, bei 34 weiteren folgt nur die Schrittfolge einer Quelle (BallroomGuide, Couple-Linedance Potsdam, Dance Central); alles Übrige ist aus den Schritten abgeleitet. Figurenkarte und Technikansicht zeigen den Quellennamen und was belegt und was abgeleitet ist. Vollständig zum Nachlesen im [Technikkatalog](docs/technikkatalog.md)
 - **Tanzlehrer-Ansicht:** Beschreibung, Technik, typische Fehler, Hinweise für Herren und Damen, Unterrichtsmodus
+- **Tanzen lernen für Einsteiger:** Discofox oder Langsamer Walzer wählen, Herr oder Dame – ein Klick, und der erste Schritt steht bereit. Fünf Lernstufen von „Schritt für Schritt“ bis zum vollen Tempo; der Lernstand wird gespeichert, „Weiterüben“ führt nach dem Neuladen zur richtigen Figur, Rolle und Stufe. Auch auf dem Handy bleiben Zählzeit, Schrittdiagramm und „Nächster Schritt“ gleichzeitig sichtbar
+- **Anschluss-Trainer:** „⇄ Diesen Übergang üben“ im Ablauf – erst die Figur ansehen, dann aus drei möglichen Anschlüssen wählen, mit Erklärung zu freiem Fuß und Haltung, dann den Übergang in Schleife üben, jede Runde etwas schneller (zuerst für die Discofox-Einsteigerfolge gedacht, funktioniert in jeder Folge)
 - **Profi-Lernmodus:** Stopp nach jedem Schritt, belasteter Fuß und nächster Schritt am Boden markiert, Zählzeit wird angesagt
 - **Turniermodus:** Tanzrichtung, Ausrichtung, Ecken und Raumaufteilung auf der Fläche
 - **Figuren-Qualitätsprüfung:** meldet Fehler bei Startfuß, Endfuß, Gewichtswechsel, Takt und Anschlüssen – für alle Figuren auf Knopfdruck und für die gerade bearbeitete Figur direkt im Editor
@@ -69,7 +71,7 @@ Repository herunterladen und `tanzsimulator.html` (oder `index.html`) im Browser
 | `figuren/lehrplan.js`, `figuren/quellen.js`, `figuren/arme.js` | Lehrplan-Ergänzung (73 Figuren), davon 18 mit Quelle abgeglichen, und Armführung je Schritt |
 | `figuren/belegt.js` | Figuren mit überprüfbarer Quelle (Schrittdiagramme) und ihre Fußarbeit |
 | `js/technik.js`, `js/profi.js` | Technikdaten, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung |
-| `tests/` | Tests (`node tests/test.js`, `node tests/start.mjs`) und Erzeugung der Kataloge (`node tests/doku.js`) |
+| `tests/` | Tests (`node tests/test.js`, `node tests/start.mjs`, `node tests/offline.mjs`) und Erzeugung der Kataloge (`node tests/doku.js`) |
 | `docs/` | [Figurenkatalog](docs/figurenkatalog.md), [Tanzkatalog](docs/tanzkatalog.md), [Technikkatalog](docs/technikkatalog.md), [Analyse](docs/analyse.md), [Figurenlücken](docs/figurenluecken.md), [Entwicklerdokumentation](docs/entwickler.md) |
 | `CHANGELOG.md` | Änderungsprotokoll |
 | `js/szene.js` | 3D-Szene, Tänzer, Arme und Haltungen, Schrittdiagramm |

@@ -20,7 +20,8 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/technik.js` | `technikVon`, `ausrichtung`, `lehrerDaten`, `qualitaetFigur`, `qualitaetAlle` | nein |
 | `js/szene.js` | 3D-Szene und Tänzer | ja |
 | `js/app.js` | Wiedergabe, Menüs, Editoren, Musik | ja |
-| `js/lernen.js` | Lernmodus in fünf Stufen | ja |
+| `js/lernen.js` | Lernmodus in fünf Stufen, Einstieg für Anfänger | ja |
+| `js/anschluss.js` | Anschluss-Trainer („⇄“ im Ablauf) | ja |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -80,7 +81,9 @@ Die Ergebnisse sind Näherungen. Für Figuren mit Quelle stehen Fußarbeit und S
 
 ```
 node tests/test.js     # Daten, Übergänge, Generator, Technik, Qualität
-node tests/start.mjs   # Seite in Chromium ohne Fenster bedienen, Folgen abspielen, Takt und Schleife prüfen
+node tests/start.mjs   # Seite in Chromium ohne Fenster bedienen (per file://): Lernablauf, Speichern, Folgen abspielen, Takt und Schleife
+                       # NUR="Speichern|Lernmodus" node tests/start.mjs  führt nur passende Prüfungen aus
+node tests/offline.mjs # Offline-Update mit Service Worker: unterbrochenes und erfolgreiches Update, Offline-Neustart
 node tests/doku.js     # Kataloge unter docs/ neu erzeugen
 ```
 
@@ -88,7 +91,39 @@ Vor jedem Hochladen die `?v=`-Nummer in `tanzsimulator.html` erhöhen.
 
 ## Offline-Speicher
 
-`sw.js` speichert beim Installieren und bei jedem Laden der Seite mit Internet alle Dateien, die `tanzsimulator.html` einbindet (`dateienAus`), dazu Manifest und Icons. Ältere `?v=`-Fassungen werden aufgeräumt. Die Seite selbst wird immer zuerst frisch geholt.
+`sw.js` speichert jede Fassung der Seite (Kennung: `?v=`-Nummer, `fassungVon`) als Ganzes: das HTML und alle Dateien, die es einbindet (`dateienAus`), dazu Manifest und Icons.
+
+- Mit Internet wird die Seite frisch aus dem Netz gezeigt. Im Hintergrund lädt `fassungLaden` die Fassung nacheinander in den Zwischenspeicher `tanzsim-laden-<v>`.
+- Erst wenn alles vollständig angekommen ist, wird daraus `tanzsim-v<v>` und die aktive Offline-Fassung (Eintrag `stand` im Speicher `tanzsim-meta`). Danach löscht `aufraeumen` ältere Fassungen.
+- Bricht ein Download ab oder fehlt eine Datei, wird der Zwischenspeicher verworfen und die letzte vollständige Fassung bleibt aktiv.
+- Ohne Internet liefert der Service Worker immer die aktive, vollständige Fassung aus. Der Speicher `tanzsim-1` früherer Versionen dient nur noch als Rückfall, bis das erste vollständige Update gelungen ist.
+- Registriert wird der Service Worker unter `https:` und für Tests unter `localhost`/`127.0.0.1`, nicht per `file://`.
+
+## Lernmodus und Einstieg
+
+`js/lernen.js`: `EINSTIEG` legt die Einsteiger-Folgen fest (Discofox `k_disco1`, Langsamer Walzer `k_walzer1`). Der Lernstand steht im Browser unter `tanzsim_lernen` (`{v, quelle, item, stage, role, fertig}`). `lernStandLesen()` prüft ihn beim Start; ungültige oder nicht mehr vorhandene Einträge werden still entfernt. Die Einstiegsauswahl öffnet sich von selbst nur bei neuen Besuchern (noch kein `tanzsim_look`, kein geteilter Link).
+
+## Anschluss-Trainer
+
+`anschlussWahl(idA,idB)` in `js/figurdaten.js` liefert für einen gültigen Übergang A → B drei Optionen: B selbst, möglichst eine gültige Folgefigur ohne und eine mit Haltungswechsel (bevorzugt bis Kursstufe max(2, Stufe von A und B)). Dazu kommen die Lage am Ende von A (belasteter und freier Fuß, Haltung), ein ungültiges Beispiel mit Grund (`nicht`, falls es eines gibt) und `alleFuss` (kein Kandidat scheitert am Fuß – so im Discofox). Bei einem ungültigen Übergang gibt die Funktion `null` zurück.
+
+`js/anschluss.js` führt durch die drei Phasen zeigen → wählen → üben. Er spielt eine eigene Zwei-Figuren-Folge. Zum Üben setzt er die globale `schleife={a,b,runde}` in `js/app.js`: Die Wiedergabe springt bei Schlag `b` zurück nach `a` und ruft `runde()` auf, die das Tempo um 10 % erhöht. `setSource()` setzt `schleife` zurück. `anschlussEnde(true)` stellt die gesicherten Einstellungen und die ursprüngliche Folge wieder her. Ein Wechsel von Tanz oder Folge und der Lernmodus beenden den Trainer, ohne die alte Folge zurückzuholen.
+
+## Speichern
+
+`saveStore()` in `js/speicher.js` gibt `true` oder `false` zurück. Bei einem Schreibfehler steht der Grund in `speicherFehler` (Speicher voll oder gesperrt), und `speicherMeldung()` erklärt, dass die Änderung bis zum Schließen erhalten bleibt und sich exportieren lässt. „Gespeichert“ erscheint nur nach erfolgreichem Schreiben.
+
+## Herkunft der Technikangaben
+
+`quelleName(url)` und `belegStatus(id)` in `js/figurdaten.js` unterscheiden drei Stufen:
+
+| Stufe | Bedeutung |
+|---|---|
+| `technik` | Fußarbeit und Sway stehen in `TECHNIK_DATEN` |
+| `quelle` | nur die Schrittfolge folgt der Quelle; die Technik ist abgeleitet |
+| `abgeleitet` | keine Quelle |
+
+Figurenkarte, Tanzlehrer-Ansicht, Technikansicht (belegte Felder mit ✓) und Technikkatalog nutzen sie.
 
 ## Import und geteilte Links
 

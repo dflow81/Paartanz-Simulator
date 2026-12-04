@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (Rock Step, Chassé, Chassé)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -33,6 +35,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt mit Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -62,6 +66,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt in offener Haltung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -90,6 +96,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Kicks am Platz
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -109,6 +117,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Damensolo am Platz (Rechtsdrehung)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -138,6 +148,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Platzwechsel (Dame dreht links unter dem Arm)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -166,6 +178,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt für den Anfang (Schritt–Tap)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -189,6 +203,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Fallaway Rock (Rückschritt in der Promenade)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -217,6 +233,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Link und Peitsche (Whip)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -250,6 +268,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt in offener Haltung (kleine Chassés)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -278,6 +298,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte (Jive Walks)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -305,6 +327,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Chicken Walks (Dame geht rückwärts)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -338,6 +362,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Flicks (Kicks seitlich)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -361,6 +387,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Promenaden-Chassé
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -390,6 +418,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Platzwechsel rechts nach links (Dame dreht rechts unter dem Arm)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -418,6 +448,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## American Spin (Dame dreht ganz rechts)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -445,6 +477,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 8 | 6 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Stop and Go (Dame dreht ein, Stopp, dreht aus)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -478,7 +512,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Link (aus der offenen Haltung zurück in die geschlossene) †
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/link.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/link.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -508,6 +542,8 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/link.html
 
 ## Windmill
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -536,7 +572,7 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/link.html
 
 ## Spanish Arms †
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/spanish_arms.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/spanish_arms.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -582,7 +618,7 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/spanish_arms.html
 
 ## Rolling off the Arm †
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/rolling_off_arm.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/rolling_off_arm.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -616,6 +652,8 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/rolling_off_arm.html
 
 ## Curly Whip
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -648,7 +686,7 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/rolling_off_arm.html
 
 ## Toe Heel Swivels †
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/toe_heel.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/toe_heel.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -690,7 +728,7 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/toe_heel.html
 
 ## Simple Spin (Dame dreht ganz rechts) †
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/simple_spin.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/simple_spin.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -708,7 +746,7 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/simple_spin.html
 
 ## Miami Special †
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/miami_special.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/miami_special.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -738,6 +776,8 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/miami_special.html
 
 ## Chugging
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -762,7 +802,7 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/miami_special.html
 
 ## Catapult (Dame wird hinaus- und zurückgeschleudert)
 
-Quelle: http://dance.djurredeboer.nl/latin/jive/catapult.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/latin/jive/catapult.html) – nur die Schrittfolge folgt der Quelle, die Technik ist abgeleitet
 
 **Herr**
 
@@ -807,6 +847,8 @@ Quelle: http://dance.djurredeboer.nl/latin/jive/catapult.html
 | 16 | 4 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Stalking Walks
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

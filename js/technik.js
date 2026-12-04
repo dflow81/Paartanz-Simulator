@@ -47,7 +47,7 @@ function technikVon(steps,sty,td){   // td: belegte Technikdaten dieser Rolle {f
       cbmp:/^kreuz|Aussen$/.test(dir),
       sway:sty.std&&sty.rise?(i>0&&dreht&&gewicht?(turn||(prev&&+prev.turn)||0)<0?'rechts':'links':'gerade'):'–',quelle:false,
       ...(td&&td.fuss&&td.fuss[i]?{technik:td.fuss[i],heel:/H/.test(td.fuss[i]),toe:/T/.test(td.fuss[i]),ball:/B/.test(td.fuss[i]),flat:/F/.test(td.fuss[i]),quelle:true}:{}),
-      ...(td&&td.sway&&td.sway[i]?{sway:td.sway[i]}:{})};
+      ...(td&&td.sway&&td.sway[i]?{sway:td.sway[i],swayQuelle:true}:{})};
   });
 }
 

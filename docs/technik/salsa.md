@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt (vor und rück)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -29,6 +31,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Grundschritt seitlich
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -54,6 +58,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt rückwärts (beide Seiten)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -77,6 +83,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Damendrehung rechts (auf 5-6-7)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -102,6 +110,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Herrendrehung rechts (auf 1-2-3)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -125,6 +135,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Platzwechsel (Cross Body Lead)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -150,6 +162,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Cumbia-Schritt (beide kreuzen hinten)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -173,6 +187,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Damendrehung links (auf 5-6-7)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -198,6 +214,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Platzwechsel mit Damendrehung (Enchufla)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -221,6 +239,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 
 ## Grundschritt am Platz
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -246,6 +266,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt in offener Haltung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -269,6 +291,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Rückwärts-Grundschritt (Back Basic)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -294,6 +318,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Suzie Q (Kreuzen am Platz)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -317,6 +343,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Copa (Dame dreht ein und aus)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -342,6 +370,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Dile que no
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -366,6 +396,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Vacílala (Damendrehung auf 1-2-3)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -389,6 +421,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Sombrero
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -426,6 +460,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Grundschritt in Kreuzhandfassung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -449,6 +485,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Setenta (Platzwechsel mit Drehung, dann Damendrehung rechts)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -486,6 +524,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Sácala
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -509,6 +549,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | LOD | – |
 
 ## Exhíbela
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -534,6 +576,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Kentucky
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -557,6 +601,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Adiós (Herrendrehung links)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -582,6 +628,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Tumba Francesa
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -605,6 +653,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 7 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Montaña
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

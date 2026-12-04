@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte vorwärts (ein Schritt pro Takt)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -22,6 +24,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte rückwärts
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -37,6 +41,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 | 1 | L | L / R | HF | ● |  |  | ● | – | – |  |  | gegen LOD | – |
 
 ## Gehschritt und Wechselschritt (1 – 1, 2, 3)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -58,6 +64,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Vor – ran, rück – ran
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -77,6 +85,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 1 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Linksdrehung im Karree
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -102,6 +112,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Promenade
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -121,6 +133,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | 3 | L | L / R | BF |  |  | ● | ● | – | – |  |  | gegen LOD | – |
 
 ## Corté (Rückwärts-Ausfall)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -143,6 +157,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 5 | 3 | R | L / R | T |  | ● |  |  | – | – |  |  | gegen LOD | – |
 
 ## Rechtsdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -167,6 +183,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | 3 | R | R / L | BF |  |  | ● | ● | – | – |  |  | W | – |
 
 ## Seitliches Chassé
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

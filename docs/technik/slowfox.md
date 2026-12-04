@@ -6,6 +6,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rechts, seit, ran mit Rechtsdrehung (3×)
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -36,6 +38,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Ein Schritt rück, dann Federschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -55,6 +59,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 4 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende |  | ● | gegen LOD | gerade |
 
 ## Links vorbei mit Linksdrehung, dann zurück
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -78,6 +84,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Federschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -96,6 +104,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Dreierschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -113,6 +123,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | Q | R | R / L | TH | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Linksdrehung
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -138,6 +150,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rechtsdrehung
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -162,6 +176,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Gehschritte
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -177,6 +193,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 2 | S | L | L / R | TH | ● | ● |  |  | am Ende | – |  |  | gegen LOD | gerade |
 
 ## Richtungswechsel (Change of Direction)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -196,6 +214,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rückwärts-Federschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -214,6 +234,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Rückwärts-Dreierschritt
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -231,6 +253,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 3 | Q | L | L / R | HT | ● | ● |  |  | oben | am Ende |  |  | gegen LOD | gerade |
 
 ## Wellenschritt (Wave)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -256,6 +280,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Hover-Telemark
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -279,6 +305,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 | 6 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende |  | ● | gegen LOD | gerade |
 
 ## Rechtsdrehung mit Fersendrehung (Impetus)
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -304,6 +332,8 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Feather Finish
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -322,7 +352,7 @@ Zurück zum [Technikkatalog](../technikkatalog.md).
 
 ## Open Impetus (in die Promenade) †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/open_impetus.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/open_impetus.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -342,6 +372,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/open_impetus.html
 
 ## Curved Feather
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -360,7 +392,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/open_impetus.html
 
 ## Hover Feather †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/hover_feather.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/hover_feather.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -377,6 +409,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/hover_feather.html
 | 2 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende |  | ● | gegen LOD | gerade |
 
 ## Tumble Turn
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -402,7 +436,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/hover_feather.html
 
 ## Bounce Fallaway mit Weave-Ende †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/bounce_fallaway.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/bounce_fallaway.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -432,7 +466,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/bounce_fallaway.html
 
 ## Natural Weave †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/natural_weave.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/natural_weave.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -460,7 +494,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/natural_weave.html
 
 ## Weave aus der Promenade †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/weave_from_pp.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/weave_from_pp.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -488,6 +522,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/weave_from_pp.html
 
 ## Top Spin
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -508,7 +544,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/weave_from_pp.html
 
 ## Open Telemark †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/open_telemark.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/open_telemark.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -527,6 +563,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/open_telemark.html
 | 3 | Q | R | R / L | TH | ● | ● |  |  | oben | am Ende |  |  | DC | links |
 
 ## Natural Twist Turn
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -552,7 +590,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/open_telemark.html
 
 ## Basic Weave †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/basic_weave.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/basic_weave.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -578,7 +616,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/basic_weave.html
 
 ## Natural Telemark †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/natural_telemark.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/natural_telemark.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -602,7 +640,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/natural_telemark.html
 
 ## Hover Cross †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/hover_cross.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/hover_cross.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -630,7 +668,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/hover_cross.html
 
 ## Natural Zig-Zag aus der Promenade †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/zig_zag.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/zig_zag.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -654,7 +692,7 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/zig_zag.html
 
 ## Fallaway Reverse and Slip Pivot †
 
-Quelle: http://dance.djurredeboer.nl/standard/foxtrot/fallaway_reverse.html
+Quelle: [BallroomGuide (Djurre de Boer)](http://dance.djurredeboer.nl/standard/foxtrot/fallaway_reverse.html) – Fußarbeit und Sway belegt, übrige Spalten abgeleitet
 
 **Herr**
 
@@ -675,6 +713,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/fallaway_reverse.html
 | 4 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende | ● |  | DC gegen LOD | links |
 
 ## Extended Reverse Wave
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -706,6 +746,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/fallaway_reverse.html
 
 ## Curved Three Step
 
+Keine Quelle – alle Angaben abgeleitet.
+
 **Herr**
 
 | Nr. | Zähl. | Fuß | Gewicht / frei | Fußtechnik | H | T | B | F | Heben | Senken | CBM | CBMP | Ausrichtung | Sway |
@@ -723,6 +765,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/fallaway_reverse.html
 | 3 | Q | L | L / R | TH | ● | ● |  |  | oben | am Ende | ● |  | C | rechts |
 
 ## Oversway
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 
@@ -743,6 +787,8 @@ Quelle: http://dance.djurredeboer.nl/standard/foxtrot/fallaway_reverse.html
 | 4 | S | R | R / L | – |  |  |  |  | am Ende | – |  |  | W | gerade |
 
 ## Hover Corté
+
+Keine Quelle – alle Angaben abgeleitet.
 
 **Herr**
 

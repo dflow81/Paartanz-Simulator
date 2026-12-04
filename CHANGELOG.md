@@ -1,5 +1,26 @@
 # Änderungsprotokoll
 
+## 2026-12-03: Lernablauf für Einsteiger, Anschluss-Trainer, verlässliches Speichern und Offline-Update
+
+- **Tanzen lernen:** Neuer Einstieg mit Discofox oder Langsamem Walzer und der Wahl Herr oder Dame. Ein Klick startet die Einsteiger-Kursfolge in Lernstufe 1 am ersten Schritt. Neue Besucher sehen die Auswahl beim ersten Start, sonst über „🎓 Tanzen lernen“.
+- **Lernstand:** Folge, Figur, Rolle und Stufe werden im Browser gespeichert. „▶ Weiterüben“ führt nach dem Neuladen genau dorthin. Ungültige oder nicht mehr vorhandene Einträge werden beim Start still entfernt.
+- **Lernmodus auf dem Handy:** Das Menü wird ausgeblendet, die Lernleiste steht unten. Zählzeit, Schrittdiagramm und „Nächster Schritt“ sind gleichzeitig sichtbar.
+- **Folgenwechsel:** Fehler behoben, durch den ein Teil des Zurücksetzens in `setSource()` hinter einem Zeilenkommentar stand und nie ausgeführt wurde. Das betraf Einzelschritt-Ziel, Fußspuren, Schrittdiagramm, aktuelle Figur und Tänzerhaltung. Wer während der Einzelschritt-Wiedergabe neu begann oder Raum, Wandmodus oder Paarzahl änderte, lief bis zum alten Schrittziel weiter. Eine offene Frage der Übung Ausrichtung wird jetzt ebenfalls geschlossen.
+- **Speichern:** „✔ Gespeichert“ erscheint nur, wenn der Browser die Daten wirklich geschrieben hat. Bei vollem oder gesperrtem Speicher erscheint eine Meldung mit dem Grund. Die Änderung bleibt in der Sitzung erhalten und lässt sich exportieren. Kurze Knopfmeldungen bleiben bei schnellen Wiederholungen nicht mehr hängen.
+- **Herkunft der Technik:** Figurenkarte und Tanzlehrer-Ansicht nennen den echten Quellennamen. Bisher stand dort immer „BallroomGuide“, auch bei Figuren von Couple-Linedance Potsdam.
+  - Sichtbar ist jetzt, ob Fußarbeit und Sway belegt sind (73 Figuren), ob nur die Schrittfolge einer Quelle folgt (34) oder ob alles abgeleitet ist.
+  - In der Technikansicht tragen belegte Felder ein ✓. Der Technikkatalog hat eine Übersicht zum Belegstatus.
+- **Offline-Update:** Der Service Worker lädt eine neue Fassung zuerst vollständig in einen Zwischenspeicher und aktiviert sie erst dann. Bei einem abgebrochenen Download bleibt die letzte vollständige Fassung aktiv, und ein Offline-Neustart funktioniert. Neuer Test `tests/offline.mjs`.
+- **Anschluss-Trainer (zuerst für Discofox):** Im Ablauf steht vor jeder Figur ab der zweiten ein „⇄“: „Diesen Übergang üben“. Drei Schritte:
+  1. Die vorige Figur wird gezeigt, am Ende hält der Simulator an.
+  2. Drei mögliche Anschlüsse zur Wahl: der aus der Folge, möglichst einer ohne und einer mit Haltungswechsel. Danach die Erklärung, auf welchem Fuß Herr und Dame stehen, welcher Fuß frei ist und wie die Haltung wechselt.
+  3. Die letzten drei Schritte der ersten und die ersten drei der gewählten Figur laufen in Schleife, ab 60 % Tempo, jede Runde 10 % schneller bis zum vollen Tempo.
+  - Im Discofox endet jede Figur so, dass der Fuß für jede Folgefigur passt. Falsche Antworten gibt es deshalb nicht; der Trainer erklärt, dass hier die Haltung entscheidet. In Tänzen mit ungültigen Anschlüssen nennt er zusätzlich ein Beispiel, das nicht geht, und warum.
+  - „Fertig“ kehrt zur ursprünglichen Folge an den Anfang der zweiten Figur zurück und stellt Tempo, Schleife, Einzähler und Lehrer wieder her.
+- **Tests:**
+  - Der Browsertest zum Rundenwechsel wartet nicht mehr fest 10 Sekunden, sondern auf den beobachtbaren Neubeginn. Er prüft genau einen Neubeginn und die lückenlose Zählung. Ursache der früheren Aussetzer: Der Testbrowser schafft mit Software-Grafik nur etwa 1 Bild pro Sekunde, die Spielzeit hängt an der Bildrate.
+  - Mit `NUR=…` lassen sich einzelne Browserprüfungen ausführen.
+
 ## 2026-12-03: Weitere Country-Paartänze
 
 - Vier weitere Tänze aus derselben Quelle (Couple-Linedance Potsdam):
