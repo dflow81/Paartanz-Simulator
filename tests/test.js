@@ -385,6 +385,40 @@ test('Begegnungen: zwei Wege, die sich kreuzen, ergeben genau eine Begegnung am 
   const w1=[], w2=[], w3=[]; for(let k=0;k<=20;k++){ const t=k/2; w1.push({t,p:[-2+k*.2,0]}); w2.push({t,p:[2-k*.2,.3]}); w3.push({t,p:[0,3]}); }
   const b=begegnungen([w1,w2,w3]); return [b.length,b[0].a,b[0].b,b[0].t,b[0].d.toFixed(2)].join(); })()`); return r==='1,0,1,5,0.30'||r; });
 
+/* ---------- Führungsquiz, Schwung, Schrittgröße, Liedteile ---------- */
+test('Führungsquiz: an der Haltestelle hebt der Herr bei Damendrehung und Platzwechsel die Hand (beim Grundschritt nicht), die Dame hat kaum gedreht, nur beim Platzwechsel geht der Herr zur Seite',()=>{ const r=R(`(()=>{
+  const out=[], gew=new Set(); for(let z=0;z<1;z+=.1) gew.add(fuehrungsQuizRunde(()=>z).ziel);
+  if(gew.size!==3) out.push('Zufall wählt nicht alle drei: '+[...gew]);
+  for(const o of FUEHRUNGS_QUIZ.optionen){ if(!BUILTIN[o.id]){ out.push(o.id+' fehlt'); continue; }
+    const t=simulate(flatten({items:[{fig:FUEHRUNGS_QUIZ.start,rep:1},{fig:o.id,rep:1}]}),{H:startH()}), s1=t.H.find(x=>x.item===1), d1=t.D.find(x=>x.item===1);
+    const stop=s1.start+FQ_STOP*s1.d, hebt=s1.hold!==s1.holdPrev&&s1.hold.indexOf('hoch')===0, dreh=Math.abs(evalDancer(t.D,stop).h-d1.hB)/RAD;
+    if(hebt!==(o.id!=='b_d_gs')) out.push(o.id+' Hand '+hebt);
+    if(dreh>45) out.push(o.id+' Dame schon '+Math.round(dreh)+' Grad gedreht');
+    const quer=Math.abs((s1.to[0]-s1.from[0])*Math.cos(s1.hB)-(s1.to[1]-s1.from[1])*Math.sin(s1.hB));
+    if((quer>.15)!==(o.id==='b_d_pw')) out.push(o.id+' Herr seitlich '+quer.toFixed(2)); }
+  return out.join(' | ')||'ok'; })()`); return r==='ok'||r; });
+test('Schwung: Walzer Rechtsdrehung → Rückwärts-Wechsel und Vorwärts-Wechsel → Rechtsdrehung – ohne Richtungswechsel gleitet das Paar ohne Stocken über die Figurengrenze',()=>{ const r=R(`(()=>{ const out=[];
+  for(const [a,b] of [['b_w_nat','b_w_rw'],['b_w_vw','b_w_nat'],['b_w_rw','b_w_vw']]){
+    const t=simulate(flatten({items:[{fig:a,rep:1},{fig:b,rep:1}]}),{H:startH(),noSteer:true}), gb=t.H.find(x=>x.item===1).start;
+    const pos=x=>{ const e=evalPair(t,x), p=lerp(e.H.sup,e.D.sup,.5); return e.H.flow?[p[0]+e.H.flow[0],p[1]+e.H.flow[1]]:p; };
+    const v=x=>{ const p=pos(x-.05), q=pos(x+.05); return Math.hypot(q[0]-p[0],q[1]-p[1])/.1; };
+    let um=0, n=0, mn=9; for(let x=gb-1;x<=gb+1;x+=.1){ if(Math.abs(x-gb)>.3){ um+=v(x); n++; } else mn=Math.min(mn,v(x)); }
+    if(mn<.5*um/n) out.push(a+'→'+b+' '+mn.toFixed(2)+' gegen '+(um/n).toFixed(2)); }
+  return out.join(' | ')||'ok'; })()`); return r==='ok'||r; });
+test('Schrittgröße: kurze Schritte brauchen weniger Weg und Fläche, lange mehr – der Abstand Herr–Dame bleibt fast gleich',()=>{ const r=R(`(()=>{
+  const p=f=>{ SCHRITT_GROESSE=f; try{ return platzBedarf(simulate(flatten(DEFAULT_SEQS.s_walzer2),{H:startH(),noSteer:true})); } finally{ SCHRITT_GROESSE=1; } };
+  const k=p(.7), n=p(1), l=p(1.3), out=[];
+  if(!(k.weg<.9*n.weg&&l.weg>1.1*n.weg)) out.push('Weg '+[k.weg,n.weg,l.weg].map(x=>x.toFixed(1)));
+  if(!(k.breite*k.tiefe<n.breite*n.tiefe&&l.breite*l.tiefe>n.breite*n.tiefe)) out.push('Fläche');
+  if(Math.abs(k.abstand-n.abstand)>.08||Math.abs(l.abstand-n.abstand)>.08) out.push('Abstand '+[k.abstand,n.abstand,l.abstand].map(x=>x.toFixed(2)));
+  if(SCHRITT_GROESSE!==1) out.push('nicht zurückgesetzt');
+  return out.join(' | ')||'ok'; })()`); return r==='ok'||r; });
+test('Liedteile: auf den Schlag einrasten, zwei Takte vorher einspringen (am Liedanfang kürzer), Teil beim Weiterlaufen erkennen',()=>{ const r=R(`(()=>{
+  const a=liedEinrasten(10.13,.5,120), b=liedSprung({t:30},16,4,120), c=liedSprung({t:2},16,4,120), d=liedSprung({t:30},null,3,90);
+  const T=[{t:10,name:'Strophe'},{t:20,name:'Refrain'}];
+  return [a,b.musik,b.beat,c.musik,c.beat,d.musik.toFixed(2),d.beat,(liedKreuzung(T,19.9,20.05)||{}).name,liedKreuzung(T,5,20.5),liedKreuzung(T,20.05,19.9)].join(); })()`);
+  return r==='10,26,8,0,12,26.00,,Refrain,,'||r; });
+
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);
 for(const f of fehler) console.log('  ✖ '+f);

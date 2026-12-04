@@ -6,7 +6,7 @@ let fue=null;
 const FUE_TEMPO=40;
 function fuehrungStart(){
   if(!tl||curItem<0) return false;
-  if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(typeof lupe!=='undefined'&&lupe) lupeEnde(false);
+  if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   const r=itemRange(curItem); if(!r) return false;
   const vor=tl.H.filter(x=>x.start<r[0]-1e-6).at(-1), a=vor?vor.start:r[0], b=r[1];
   fue={a,b,item:curItem,saved:{speed:speedEl.value,loop:$('loopFig').checked}};

@@ -3,6 +3,7 @@
    wird ihr Schrittziel aus dem Schritt des Herrn und der Tanzhaltung abgeleitet. */
 const RAD=Math.PI/180, W=0.2;
 const dirv=h=>({fw:[Math.sin(h),Math.cos(h)],lf:[Math.cos(h),-Math.sin(h)]});
+let SCHRITT_GROESSE=1;   // Faktor auf alle Schrittlängen (Einstellung „Schrittgröße“: kurz, normal, lang)
 const BALL=.11;   // Abstand Knöchel → Ballen (Drehpunkt des Standfußes), wie in szene.js
 const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
@@ -111,7 +112,7 @@ function flatten(src,figs=allFigs()){
 function doStep(st,s,sty,start,d,forced,shift,piv){
   const f=s.f==='R'?'R':'L', o=f==='L'?'R':'L', side=f==='L'?1:-1;
   const h=st.h, h2=forced?forced.h2:h+(+s.turn||0)*RAD;
-  const {fw,lf}=dirv(h), len=Math.max(0,+s.len||0)/100;
+  const {fw,lf}=dirv(h), len=Math.max(0,+s.len||0)/100*SCHRITT_GROESSE;
   const w=W*clamp(1.5-Math.abs(h2-h)/(60*RAD),0,1);   // bei großen Drehungen stehen die Füße auf einer Linie
   const oth=st[o], cur=st[f], neutral=add(oth,lf,w*side);
   let to=neutral, weight=true, kind='step', kickAt=null;

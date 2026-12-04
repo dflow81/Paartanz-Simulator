@@ -16,7 +16,7 @@ function anschlussStart(i){
   if(!src||!tl||i<1||!src.items[i]||!src.items[i-1]) return false;
   const w=anschlussWahl(src.items[i-1].fig,src.items[i].fig); if(!w) return false;
   if(typeof fq!=='undefined'&&fq) fquizEnde(false);
-  if(typeof lupe!=='undefined'&&lupe) lupeEnde(false);
+  if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   if(typeof lernEnd==='function') lernEnd(); if(typeof proEnd==='function'&&typeof pro!=='undefined'&&pro) proEnd();
   ans={w,phase:'zeigen',wahl:null,quelle:src,item:i,spielte:playing,
     saved:{loop:$('loopFig').checked,trainer:$('trainer').checked,countIn:$('countIn').checked,speed:speedEl.value}};

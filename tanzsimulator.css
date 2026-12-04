@@ -185,16 +185,16 @@ table.tech td.q{font-weight:600;color:#7fd67f}
 /* Anschluss-Trainer (js/anschluss.js) */
 .seqlist .ueb{float:right;padding:0 5px;margin-left:2px;color:#9fb4ff;opacity:.55;font-weight:700}
 .seqlist .ueb:hover{opacity:1;background:#4b6bfb44;border-radius:4px}
-#anschluss,#fquiz,#rhythmus,#lupe,#fuehrung{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
-#anschluss[hidden],#fquiz[hidden],#rhythmus[hidden],#lupe[hidden],#fuehrung[hidden]{display:none}
-#anschluss .lhead,#fquiz .lhead,#rhythmus .lhead,#lupe .lhead,#fuehrung .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#anschluss,#fquiz,#rhythmus,#lupe,#fuehrung,#fuq{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
+#anschluss[hidden],#fquiz[hidden],#rhythmus[hidden],#lupe[hidden],#fuehrung[hidden],#fuq[hidden]{display:none}
+#anschluss .lhead,#fquiz .lhead,#rhythmus .lhead,#lupe .lhead,#fuehrung .lhead,#fuq .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 #ansText{margin-top:6px} #ansText ul{margin:6px 0;padding-left:18px} #ansText li{margin:3px 0;color:#ccc} #ansText li.gew{color:#fff;background:#4b6bfb33;border-radius:4px;padding:2px 4px}
 #ansKnoepfe{flex-wrap:wrap} #ansKnoepfe button{flex:1 1 auto} #ansKnoepfe .ansOpt{flex:1 1 100%;text-align:left;padding:9px 10px;font-size:14px}
 .ansNicht{color:#ffb3b3;margin-top:4px} .ansHinweis{color:#ffd166;margin-top:4px} #ansText li.falsch{color:#ffb3b3} #ansKnoepfe .ansOpt.aus{opacity:.45;text-decoration:line-through;cursor:default}
-@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz,#rhythmus,#lupe,#fuehrung{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
+@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz,#rhythmus,#lupe,#fuehrung,#fuq{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
 @media (max-width:700px){
-  body.anschluss #ui,body.fquiz #ui,body.lupeAn #ui,body.fuehrungAn #ui{display:none}
-  #anschluss,#fquiz,#rhythmus,#lupe,#fuehrung{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
+  body.anschluss #ui,body.fquiz #ui,body.lupeAn #ui,body.fuehrungAn #ui,body.fuqAn #ui{display:none}
+  #anschluss,#fquiz,#rhythmus,#lupe,#fuehrung,#fuq{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
 }
 
 /* Suche (js/suche.js) */
@@ -244,3 +244,15 @@ body.fquizVerdeckt #source{color:transparent}
 .fuZeiger{position:absolute;top:0;bottom:0;width:2px;background:#fff;margin-left:-1px;pointer-events:none} #fueJetzt{margin-top:6px;font-size:14px;min-height:1.4em}
 /* Tanzfläche von oben (js/raum.js) */
 #raumBild{width:100%;height:auto;margin:8px 0;border-radius:6px;cursor:pointer} #raumText button{display:block;width:100%;text-align:left;margin:4px 0;font-size:13px}
+/* Führungsquiz (js/fuehrquiz.js) – Texte wie im Figuren-Quiz */
+#fuq{border-color:#c79a2b} #fuqText{margin-top:6px} #fuqKnoepfe{flex-wrap:wrap} #fuqKnoepfe .fqOpt{flex:1 1 100%;text-align:left;padding:10px;font-size:15px}
+#fuqText .fqJa{color:#7be08f} #fuqText .fqNein{color:#ff9a8a} #fuqText .fqInfo{color:#ccc;margin-top:6px} #fuqText .fqStand{color:#999;font-size:12px;margin-top:4px} #fuqText a{color:#9fb4ff}
+.schrittInfo{font-size:12px;margin-top:4px} .schrittInfo:empty{display:none} .schrittInfo table{width:100%;border-collapse:collapse} .schrittInfo th{text-align:left;color:#999;font-weight:normal}
+.schrittInfo td{padding:2px 3px;border-top:1px solid #333} .schrittInfo tr.on td{color:#fff;background:#4b6bfb22} .schrittInfo small{color:#999}
+/* Liedteile (js/lied.js) */
+.lied{margin-top:8px} .lied label small{color:#999;font-weight:normal}
+.liedZeile{display:flex;gap:4px;align-items:center;margin:3px 0} .liedZeile .liedName{width:72px;flex:0 0 72px;min-width:0;font-size:12px;padding:3px 4px}
+.liedZeile .liedT{font-size:12px;color:#aaa;width:34px;text-align:right} .liedZeile .liedFig{flex:1;min-width:0;font-size:12px}
+/* Übungsclip (js/clip.js) */
+#clipBtn.rec{background:#a8323e;color:#fff} #clipInfo:empty{display:none} #clipInfo a{color:#9fb4ff}
+body.fuqVerdeckt #stepname,body.fuqVerdeckt #damename{visibility:hidden}

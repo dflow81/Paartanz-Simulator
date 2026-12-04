@@ -86,7 +86,7 @@ const lernStandText=s=>{ const F=allFigs()[s.q.items[s.item].fig];
 function quelleStarten(key){
   const q=sourceFromKey(key); if(!q) return false;
   if(typeof fq!=='undefined'&&fq) fquizEnde(false);
-  if(typeof lupe!=='undefined'&&lupe) lupeEnde(false);
+  if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   const F=allFigs()[q.items[0].fig];
   if(F&&!inDance(F.dance)){ $('danceSel').value=F.dance; if($('danceSel').value!==F.dance) $('danceSel').value=ALL; user.dance=curDance(); saveStore(); applyDance(false); }
   fillSource(key); setSource(q); remember(key); return true;

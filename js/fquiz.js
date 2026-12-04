@@ -10,7 +10,7 @@ function fquizTanz(){
 }
 function fquizStart(tanz=fquizTanz()){
   if(!quizRunde(tanz)) return false;
-  if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(fq) fquizEnde(false); if(typeof lupe!=='undefined'&&lupe) lupeEnde(false);
+  if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(fq) fquizEnde(false); if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   fq={tanz,n:0,ok:0,runde:null,quelle:src,saved:{loop:$('loopFig').checked,countIn:$('countIn').checked}};
   $('loopFig').checked=true; $('countIn').checked=false;
   document.body.classList.add('fquiz'); $('fquiz').hidden=false;

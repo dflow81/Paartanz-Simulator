@@ -37,3 +37,18 @@ $('raumBtn').onclick=raumZeigen;
 $('raumZu').onclick=()=>$('raum').hidden=true;
 $('raum').addEventListener('click',e=>{ if(e.target===$('raum')) $('raum').hidden=true; });
 $('raum').addEventListener('keydown',e=>{ if(e.key==='Escape') $('raum').hidden=true; });
+
+/* ---------- Schrittgröße (SCHRITT_GROESSE in js/engine.js, platzBedarf in js/figurdaten.js) ---------- */
+$('schrittGr').innerHTML=SCHRITT_STUFEN.map(x=>`<option value="${x.f}"${x.f===1?' selected':''}>${esc(x.name)}${x.f!==1?' · '+Math.round(x.f*100)+' %':''}</option>`).join('');
+$('schrittGr').onchange=()=>{ SCHRITT_GROESSE=+$('schrittGr').value||1; $('schrittInfo').innerHTML=''; if(src){ const b=beat; setSource(src); jumpTo(Math.min(b,tl?tl.total-1e-3:0)); } };
+const mZahl=x=>x.toFixed(1).replace('.',',');
+function schrittVergleich(){
+  if(!src||!tl) return; const alt=SCHRITT_GROESSE, figs=src.figs?{...allFigs(),...src.figs}:undefined, z=[];
+  try{ for(const x of SCHRITT_STUFEN){ SCHRITT_GROESSE=x.f; const b=flatten(src,figs); z.push({x,p:platzBedarf(simulate(b,{H:startH(),noSteer:true}))}); } }
+  finally{ SCHRITT_GROESSE=alt; }
+  const n=z.find(e=>e.x.f===1).p;
+  $('schrittInfo').innerHTML=`<table><tr><th>Schritte</th><th>Weg</th><th>Fläche</th><th>Abstand Herr–Dame</th></tr>`
+    +z.map(e=>`<tr class="${e.x.f===alt?'on':''}"><td>${esc(e.x.name.replace(/\s*\(.*\)/,''))}</td><td>${mZahl(e.p.weg)} m${e.x.f!==1?` <small>(${e.p.weg>=n.weg?'+':''}${Math.round(100*(e.p.weg/n.weg-1))} %)</small>`:''}</td><td>${mZahl(e.p.breite)} × ${mZahl(e.p.tiefe)} m</td><td>${Math.round(e.p.abstand*100)} cm <small>(max. ${Math.round(e.p.abstandMax*100)})</small></td></tr>`).join('')
+    +`</table><small>Ohne Lenkung an der Wand gerechnet: so viel Platz bräuchte die Folge auf einer freien Fläche.</small>`;
+}
+$('schrittVgl').onclick=schrittVergleich;

@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## 2026-12-04 (5): Führung lesen, Schrittgröße, Liedteile, Übungsclip als Video
+
+- **🧩 Führung lesen (Quiz):** Aus Sicht der Dame (Kamera hinter der Dame) tanzt das Paar den Discofox-Grundschritt. Kurz nachdem der Herr die nächste Figur einleitet, hält das Bild an. Figurname und Schrittansagen sind verdeckt. Zur Wahl stehen „Nächster Grundschritt“, „Damendrehung“ und „Platzwechsel“. Danach steht da, woran man es erkennt (Hand oben oder unten, Herr am Platz oder seitlich), und die Auflösung läuft mit 40 % in Schleife.
+- **Schrittgröße:** Unter „🏛 Raum und Kleidung“ lassen sich alle Schritte kürzer (70 %) oder länger (130 %) tanzen. „📏 Vergleichen“ zeigt für die Folge Weg, Fläche und Abstand Herr–Dame bei kurzen, normalen und langen Schritten. Beispiel Walzer mit Rechtsdrehung: 6,8 m statt 8,1 m Weg und 1,7 × 1,3 m statt 2,2 × 1,7 m Fläche, der Abstand bleibt bei 38 cm.
+- **Liedteile:** Mit eigener Musik beim Hören „📍 Teil hier“ drücken (Intro, Strophe, Refrain …). Der Teil wird auf den Schlag gelegt und je Musikdatei gespeichert. Zu jedem Teil lässt sich die Figur wählen, die dort beginnt; erreicht die Musik den Teil, springt der Tanz an den Anfang dieser Figur. „▶“ springt zum Teil, zwei Takte vorher, und zählt laut ein.
+- **🎬 Als Video speichern:** Unter „🔁 Üben“ nimmt der Knopf den markierten Abschnitt (sonst die aktuelle Figur) einmal auf und speichert ihn als Video, mit Zählzeit, Schritten von Herr und Dame in ihren Farben, Figurname und der gewählten Kamera. Am Anfang und Ende steht das Bild je eine halbe Sekunde still. Das Format ist MP4, wenn der Browser es kann, sonst WebM. Die Aufnahme ist höchstens 960 Pixel breit.
+- **Schwung über Figurengrenzen:** Gemessen: In den schwingenden Standardtänzen gleitet das Paar über die Figurengrenzen weiter, auch bei Walzer Rechtsdrehung → Rückwärts-Wechsel. Kurz still steht es nur dort, wo die Schritte es verlangen (Schließschritt, Schritte am Platz, Richtungswechsel). Ein Test sichert das ab.
+- **Tests:** Führungsquiz (Hand, Drehung der Dame und Weg des Herrn an der Haltestelle), Schwung, Schrittgröße, Liedteile; im Browser alle vier neuen Funktionen, auch eine echte Videoaufnahme.
+
 ## 2026-12-04 (4): Fehler-Lupe, Führung in Zeitlupe, Wege von oben, Zählleiste im Editor, Standfuß dreht auf dem Ballen
 
 - **🔍 Fehler-Lupe:** Die aktuelle Figur läuft im Wechsel mit einem typischen Fehler und richtig. Die Box sagt, welche Fassung gerade läuft und worauf man achten soll. Fehler je nach Tanz: auf der „3“ zu früh abgesenkt, kein Heben und Senken, vorwärts über die Spitze (Standard), mit der Ferse zuerst (Latein), Schritte zu groß, gehetzt statt im Takt, zu früh zu weit gedreht. Aufruf unter „🔁 Üben“ und in der Tanzlehrer-Ansicht.

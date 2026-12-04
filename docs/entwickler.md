@@ -31,7 +31,10 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/ueben.js` | Abschnitt üben (Schleife über frei gewählte Schritte), Rhythmus mittippen | ja |
 | `js/lupe.js` | Fehler-Lupe (Figur mit Fehler und richtig im Wechsel) | ja |
 | `js/fuehrung.js` | Führung in Zeitlupe (Spuren Hand, Gewicht, Drehung) | ja |
-| `js/raum.js` | Wege von oben, enge Begegnungen | ja |
+| `js/fuehrquiz.js` | Führungsquiz „🧩 Führung lesen“ (Discofox, aus Sicht der Dame) | ja |
+| `js/raum.js` | Wege von oben, enge Begegnungen, Schrittgröße mit Vergleich | ja |
+| `js/lied.js` | Liedteile in der eigenen Musik (Figur je Teil, Sprung mit Einzählen) | ja |
+| `js/clip.js` | Übungsclip als Video (MediaRecorder) | ja |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -143,6 +146,14 @@ Fortschritt: `wdhFortschritt(plan, figs, seqs)` fasst je Tanz die Figuren der Ku
 - Wege von oben: `begegnungen(wege, abstand)` fasst zusammenhängende enge Momente zusammen und meldet den engsten. `js/raum.js` tastet die Runde alle ½ Schlag ab (weitere Paare mit ihrem `off`).
 - Zählleiste: `spurDaten(tl)` (Schritte beider Rollen mit Körperdrehung, Konflikte), angezeigt von `zaehlSpur()` in `js/app.js` unter der Schritttabelle.
 - Standfuß: `doStep` setzt `r.oball` (Ballen, um den der Standfuß dreht) und führt den sichtbaren Knöchelversatz in `st.vL/st.vR`; `r.ov`/`r.fv` tragen ihn in die Zeitleiste, `evalRaw` baut ihn beim nächsten Schritt in der Luft ab (`fvBleibt` bei Platz und Pause).
+
+## Führungsquiz, Schrittgröße, Liedteile, Übungsclip
+
+- Führungsquiz: `FUEHRUNGS_QUIZ` (Startfigur, drei Optionen mit `zeichen` und `aufloesung`), `FQ_STOP` (Anteil des ersten Schritts der nächsten Figur, an dem angehalten wird) und `fuehrungsQuizRunde(zufall)` in `js/figurdaten.js`. `js/fuehrquiz.js` hält mit `stepTarget` an, verdeckt Namen (`fquizVerdeckt`) und Schrittansagen (`fuqVerdeckt`) und spielt die Auflösung als `schleife` mit 40 %.
+- Schrittgröße: `SCHRITT_GROESSE` in `js/engine.js` (Faktor in `doStep`), `SCHRITT_STUFEN` und `platzBedarf(tl)` in `js/figurdaten.js`. Der Vergleich rechnet ohne Raumlenkung (`noSteer`) und setzt den Faktor danach zurück.
+- Liedteile: `user.lieder[name|größe]` = `[{name, t, item, fig}]`. `liedEinrasten`, `liedSprung`, `liedKreuzung` in `js/figurdaten.js`. Eine Figur wird nur angesprungen, wenn `src.items[item].fig` noch zu `fig` passt, und nicht in Übungsmodi oder Schleifen.
+- Übungsclip: `js/clip.js` zeichnet je Bild das WebGL-Bild und die Texte in eine 2D-Fläche (direkt nach `renderer.render` im selben Bild) und nimmt sie mit `captureStream` und `MediaRecorder` auf.
+- Schwung: Ein Test prüft, dass die Paarmitte an Walzer-Figurengrenzen ohne Richtungswechsel nicht unter die Hälfte der Geschwindigkeit davor und danach fällt.
 
 ## Abschnitt üben und Rhythmus mittippen
 

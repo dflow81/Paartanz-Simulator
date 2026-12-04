@@ -6,7 +6,7 @@ let lupe=null;
 function lupeStart(id,F,fid){
   const liste=lupeFehler(F); if(!liste.length) return false;
   const f=liste.find(x=>x.id===fid)||liste[0];
-  if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(typeof fq!=='undefined'&&fq) fquizEnde(false); if(typeof rh!=='undefined'&&rh) rhEnde();
+  if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(typeof fq!=='undefined'&&fq) fquizEnde(false); if(typeof rh!=='undefined'&&rh) rhEnde(); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   if(!lupe) lupe={quelle:src,id,F,saved:{loop:$('loopFig').checked,countIn:$('countIn').checked}};
   lupe.f=f; $('loopFig').checked=false; $('countIn').checked=false;
   setSource({name:`🔍 ${F.name.replace(/\s*\(.*?\)/g,'')}: ${f.titel}`,bpm:F.bpm||100,items:[{fig:'_lupe',rep:1},{fig:id,rep:1}],figs:{_lupe:fehlerFigur(F,id,f.id)},einmal:true});
