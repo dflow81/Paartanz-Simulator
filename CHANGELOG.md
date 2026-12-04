@@ -1,5 +1,19 @@
 # Änderungsprotokoll
 
+## 2026-12-04: Anschluss-Trainer im Walzer, Wiederholungsplan, Suche, Übungsaufgaben per Link
+
+- **Anschluss-Trainer mit echter Frage:** In Tänzen, in denen ein Anschluss am Fuß scheitern kann (zum Beispiel Langsamer Walzer), stehen zwei passende und ein falscher Anschluss zur Wahl. Wer den falschen antippt, erfährt den Grund („Herr beginnt rechts, steht aber schon auf diesem Fuß“), der Knopf wird gesperrt, und man wählt noch einmal. Im Discofox passen wie bisher alle drei.
+- **Wiederholungsplan:** Was im Lernmodus bis zur letzten Stufe geübt wurde (je Figur und Rolle) und jeder im Anschluss-Trainer geübte Übergang kommt nach 1, 3, 7, 14, 30 und 60 Tagen wieder.
+  - „🔁 Wiederholen (Anzahl)“ neben „Tanzen lernen“ zeigt, was heute fällig ist. Die Liste steht im Dialog „Tanzen lernen“.
+  - Eine Figur wird ab Stufe 3 („Zu zweit, langsam“) wiederholt. Wer eine Stufe zurück muss oder im Trainer falsch wählt, bekommt sie schon am nächsten Tag wieder. Früheres Üben verlängert den Abstand nicht.
+- **Suche:** Neues Suchfeld unter „Was soll getanzt werden?“. Es findet Figuren und Folgen auch unter anderen Namen, vor allem den internationalen Turniernamen („Natural Turn“, „Closed Change“, „Fan“, „Cuddle“, „Change of Places“).
+  - Groß- und Kleinschreibung, Umlaute („Koerbchen“) und ein Tippfehler je Wort („ploka“, „hokey stik“) stören nicht. Mehrere Wörter grenzen ein („walzer rechtsdrehung“).
+  - Pfeiltasten wählen, Enter spielt, Esc schließt.
+- **Übungsaufgaben per Link:** 🔗 in der Lernleiste und im Anschluss-Trainer kopiert einen Link zur gerade geübten Figur (mit Stufe und Rolle) oder zum Übergang, auf Wunsch mit einem Hinweis in eigenen Worten.
+  - Wer den Link öffnet, sieht die Aufgabe mit dem Hinweis und startet sie mit einem Klick.
+  - Eigene Figuren und Folgen reisen im Link mit und werden wie ein Import geprüft. Beschädigte oder unpassende Links werden verständlich abgelehnt.
+- **Tests:** Datentests für Anschlusswahl im Walzer, Wiederholungsplan und Suche; Browserprüfungen für alle vier Funktionen. Die Browsertests warten nach dem Neuladen, bis alle Skripte geladen sind.
+
 ## 2026-12-03: Lernablauf für Einsteiger, Anschluss-Trainer, verlässliches Speichern und Offline-Update
 
 - **Tanzen lernen:** Neuer Einstieg mit Discofox oder Langsamem Walzer und der Wahl Herr oder Dame. Ein Klick startet die Einsteiger-Kursfolge in Lernstufe 1 am ersten Schritt. Neue Besucher sehen die Auswahl beim ersten Start, sonst über „🎓 Tanzen lernen“.

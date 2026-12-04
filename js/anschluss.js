@@ -2,8 +2,10 @@
    Hilft an der Stelle, an der man beim freien Tanzen hängen bleibt: Die Figur klappt, aber welche passt danach, und wie fühlt
    sich der Übergang an? Aufruf über „⇄“ im Ablauf (Übergang von der vorigen zur angeklickten Figur).
    1. Zeigen:  die erste Figur wird getanzt, am Ende hält der Simulator an.
-   2. Wählen:  drei mögliche Anschlüsse (der aus der Folge, möglichst einer ohne und einer mit Haltungswechsel) zum Antippen.
-               Danach die Erklärung über freien Fuß und Haltung (anschlussWahl in js/figurdaten.js).
+   2. Wählen:  drei Anschlüsse zum Antippen (anschlussWahl in js/figurdaten.js). Im Discofox passen alle drei (der aus der Folge,
+               möglichst einer ohne und einer mit Haltungswechsel); in Tänzen, in denen ein Anschluss am Fuß scheitern kann (Walzer),
+               passen zwei und einer nicht – eine falsche Wahl wird erklärt und gesperrt, dann noch einmal wählen.
+               Danach die Erklärung über freien Fuß und Haltung.
    3. Üben:    die letzten Schritte der ersten und die ersten Schritte der gewählten Figur in Schleife, ab 60 % Tempo,
                jede Runde etwas schneller bis zum vollen Tempo.
    Beim Beenden kehrt die Wiedergabe zur ursprünglichen Folge zurück, an den Anfang der zweiten Figur. */
@@ -20,10 +22,17 @@ function anschlussStart(i){
   document.body.classList.add('anschluss'); $('anschluss').hidden=false;
   ansZeigen(); return true;
 }
+/* Einen Übergang A → B direkt im Trainer öffnen (Wiederholungsplan, Übungsaufgabe per Link); stellt bei Bedarf den Tanzfilter um */
+function anschlussFuer(a,b,titel){
+  const f=allFigs(); if(!f[a]||!f[b]) return false;
+  if(!inDance(f[a].dance)){ $('danceSel').value=f[a].dance; if($('danceSel').value!==f[a].dance) $('danceSel').value=ALL; user.dance=curDance(); saveStore(); applyDance(false); }
+  setSource({name:`${titel}: ${f[a].name} → ${f[b].name}`,bpm:f[a].bpm||120,items:[{fig:a,rep:1},{fig:b,rep:1}]});
+  return anschlussStart(1);
+}
 /* Folge aus den zwei Figuren des Übergangs spielen */
 function ansQuelle(idB){ setSource({name:`Übergang: ${ans.w.nameA} → ${ansFig(idB).name}`,bpm:ans.quelle.bpm,items:[{fig:ans.w.A,rep:1},{fig:idB,rep:1}]}); }
 function ansZeigen(){
-  ans.phase='zeigen'; ansQuelle(ans.w.B); speedEl.value=80; updBpm();
+  ans.phase='zeigen'; ans.versucht=new Set(); ans.fehler=0; ansQuelle(ans.w.B); speedEl.value=80; updBpm();
   const r=itemRange(0); jumpTo(r[0]); setPlaying(false); stepTarget=r[1];   // bis zum Ende der ersten Figur, dann anhalten
   ansBox(`<b>1. Schau dir „${esc(ans.w.nameA)}“ an.</b><br>Am Ende hält der Simulator an – dann wählst du, wie es weitergeht.`,
     `<button id="ansSkip" class="sec">Gleich wählen ⏭</button>`);
@@ -31,16 +40,25 @@ function ansZeigen(){
 }
 function ansFrage(){
   ans.phase='frage'; stepTarget=null; setPlaying(false);
-  ansBox(`<b>2. Wie geht es nach „${esc(ans.w.nameA)}“ weiter?</b><br>Tippe einen Anschluss an. Achte auf den freien Fuß und die Haltung.`,
-    ans.w.optionen.map((o,k)=>`<button class="ansOpt" data-k="${k}">${esc(o.name)}${o.ausFolge?' <small>(aus deiner Folge)</small>':''}</button>`).join(''));
+  const frage=ans.w.frage?'Zwei davon passen, einer nicht. Welcher Anschluss passt? Achte auf den freien Fuß.':'Tippe einen Anschluss an. Achte auf den freien Fuß und die Haltung.';
+  ansBox(`<b>2. Wie geht es nach „${esc(ans.w.nameA)}“ weiter?</b><br>${frage}`,
+    ans.w.optionen.map((o,k)=>`<button class="ansOpt${ans.versucht&&ans.versucht.has(k)?' aus':''}" data-k="${k}"${ans.versucht&&ans.versucht.has(k)?' disabled':''}>${esc(o.name)}${o.ausFolge?' <small>(aus deiner Folge)</small>':''}</button>`).join(''));
   document.querySelectorAll('#anschluss .ansOpt').forEach(b=>b.onclick=()=>ansErklaeren(+b.dataset.k));
 }
 function ansErklaeren(k){
-  ans.phase='erklaert'; ans.wahl=ans.w.optionen[k]; const w=ans.w;
-  const li=w.optionen.map(o=>`<li class="${o===ans.wahl?'gew':''}"><b>${esc(o.name)}</b>${o.ausFolge?' (aus deiner Folge)':''}: ${esc(o.text)}</li>`).join('');
-  const nicht=w.nicht?`<div class="ansNicht">✖ Nicht möglich wäre zum Beispiel „${esc(w.nicht.name)}“: ${esc(w.nicht.grund)}.</div>`:'';
+  const w=ans.w, o=w.optionen[k];
+  if(o.falsch){   // falsche Wahl: Grund nennen, noch einmal wählen lassen
+    (ans.versucht||(ans.versucht=new Set())).add(k); ans.fehler=(ans.fehler||0)+1;
+    ansBox(`<div class="ansNicht"><b>✖ „${esc(o.name)}“ passt hier nicht.</b> ${esc(o.text.replace(/^passt nicht: /,''))}</div>${esc(w.lage)}<br><small>${esc(w.regel)}</small>`,
+      `<button id="ansNochmal">◀ Noch einmal wählen</button>`);
+    $('ansNochmal').onclick=ansFrage; return;
+  }
+  ans.phase='erklaert'; ans.wahl=o;
+  const li=w.optionen.map(x=>`<li class="${x===o?'gew':''}${x.falsch?' falsch':''}">${x.falsch?'✖ ':''}<b>${esc(x.name)}</b>${x.ausFolge?' (aus deiner Folge)':''}: ${esc(x.text)}</li>`).join('');
+  const nicht=w.nicht&&!w.frage?`<div class="ansNicht">✖ Nicht möglich wäre zum Beispiel „${esc(w.nicht.name)}“: ${esc(w.nicht.grund)}.</div>`:'';
   const tanz=w.alleFuss?`<div class="ansHinweis">In diesem Tanz endet jede Figur so, dass der Fuß passt – entscheidend ist die Haltung.</div>`:'';
-  ansBox(`<b>✔ Alle drei passen.</b> ${esc(w.lage)}<br><small>${esc(w.regel)} Hier gibt es ${w.anzahl} mögliche Anschlüsse.</small><ul>${li}</ul>${nicht}${tanz}`,
+  const kopf=w.frage?(ans.fehler?'✔ Jetzt passt es.':'✔ Richtig!'):'✔ Alle drei passen.';
+  ansBox(`<b>${kopf}</b> ${esc(w.lage)}<br><small>${esc(w.regel)} Hier gibt es ${w.anzahl} mögliche Anschlüsse.</small><ul>${li}</ul>${nicht}${tanz}`,
     `<button id="ansUeben">▶ Übergang zu „${esc(ans.wahl.name)}“ üben</button><button id="ansAndere" class="sec">◀ Andere Wahl</button>`);
   $('ansUeben').onclick=ansUeben; $('ansAndere').onclick=ansFrage;
 }
@@ -64,7 +82,7 @@ function ansUebenText(){
   $('ansLangsam').onclick=()=>{ speedEl.value=Math.max(20,+speedEl.value-10); updBpm(); ansUebenText(); };
   $('ansPause').onclick=()=>{ setPlaying(!playing); ansUebenText(); };
   $('ansAndere2').onclick=()=>{ schleife=null; ansFrage(); };
-  $('ansFertig').onclick=()=>anschlussEnde(true);
+  $('ansFertig').onclick=()=>{ if(typeof wdhUebergangFertig==='function') wdhUebergangFertig(ans.w.A,ans.wahl.id,!ans.fehler); anschlussEnde(true); };   // geübt: in den Wiederholungsplan
 }
 function ansBox(text,knoepfe){
   $('ansTitel').textContent=`⇄ Anschluss: ${ans.w.nameA} → ${ans.wahl?ans.wahl.name:'?'}`;

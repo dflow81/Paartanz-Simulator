@@ -67,6 +67,39 @@ test('Anschluss-Trainer: für jeden Übergang der Discofox-Einsteigerfolge drei 
   const w=anschlussWahl('b_w_box','b_w_vw',undefined,z); if(!w||!w.nicht||uebergang(figMeta(BUILTIN.b_w_box,'b_w_box'),figMeta(BUILTIN[w.nicht.id],w.nicht.id)).ok||!/beginnt (links|rechts)|Promenade|Fächer|Seitenposition/.test(w.nicht.grund)) bad.push('Walzer: kein gültiges Gegenbeispiel');
   if(anschlussWahl('b_w_box','b_w_rw')!==null) bad.push('unpassender Übergang liefert eine Wahl');
   return bad; })()`)));
+test('Suche: Zweitnamen, Umlaute, Tippfehler, mehrere Wörter, Folgen; alle Zweitnamen gehören zu vorhandenen Figuren',()=>{ const r=R(`(()=>{ const erst=(q,f)=>{ const t=figurSuche(q,{seqs:DEFAULT_SEQS}); return t.length&&f(t[0])?'':q+' → '+(t[0]?t[0].name+' ('+t[0].tanz+')':'nichts'); };
+  const bad=[erst('natural turn',t=>/Rechtsdrehung/.test(t.name)&&t.auch==='Natural Turn'), erst('Hockey Stick',t=>t.id==='b_c_hockey'||t.id==='b_r_hockey'),
+    erst('change of places',t=>/Platzwechsel/.test(t.name)), erst('Koerbchen',t=>t.id==='b_d_korb'), erst('korbchen',t=>/Körbchen/.test(t.name)), erst('ploka',t=>/Polka/.test(t.name+t.tanz)),
+    erst('cuddle',t=>t.id==='b_d_korb'), erst('walzer closed change',t=>/Wechsel/.test(t.name)&&t.tanz==='Langsamer Walzer'), erst('Tango Argentino Ocho',t=>/Ocho/.test(t.name)),
+    erst('Annemarie',t=>/Annemarie/.test(t.name)), erst('Kursfolge Discofox Einsteiger',t=>t.art==='seq'&&t.key==='seq:k_disco1'), erst('Vacilala',t=>t.id==='b_s_vacilala')].filter(Boolean);
+  if(figurSuche('').length||figurSuche('   ').length) bad.push('leere Suche liefert Treffer');
+  if(figurSuche('xyzqwv',{seqs:DEFAULT_SEQS}).length) bad.push('Unsinn liefert Treffer');
+  bad.push(...Object.keys(ALIASE).filter(k=>!BUILTIN[k]).map(k=>'Zweitname für fehlende Figur '+k));
+  bad.push(...Object.keys(TANZ_ALIASE).filter(d=>!Object.values(BUILTIN).some(F=>F.dance===d)).map(d=>'Tanz fehlt '+d));
+  return bad.join(' | '); })()`); return !r||r; });
+test('Wiederholungsplan: neu morgen, bei Erfolg 3, 7, 14 … Tage, Fehler zurück auf einen Tag, früheres Üben verlängert nicht, Ungültiges fliegt raus',()=>{ const r=R(`(()=>{ const T=864e5, t0=new Date(2026,11,4,15,0).getTime(), p={}, f={art:'fig',fig:'b_w_box',role:'D'}, k=wdhSchluessel(f), out=[];
+  const tage=e=>Math.round((e.faellig-wdhTag(t0))/T);
+  out.push(tage(wdhEintragen(p,f,true,t0))===1);                                   // neu: morgen
+  out.push(wdhFaellig(p,t0).length===0&&wdhFaellig(p,t0+T).length===1);
+  out.push(wdhEintragen(p,f,true,t0+2*3600e3).faellig===p[k].faellig&&p[k].box===0);   // am selben Tag noch einmal: bleibt morgen
+  let t=wdhTag(t0,1)+9*3600e3; const e1=wdhEintragen(p,f,true,t); out.push(e1.box===1&&Math.round((e1.faellig-wdhTag(t))/T)===3);
+  t=e1.faellig+3600e3; const e2=wdhEintragen(p,f,true,t); out.push(e2.box===2&&Math.round((e2.faellig-wdhTag(t))/T)===7);
+  t=e2.faellig+3600e3; const e3=wdhEintragen(p,f,false,t); out.push(e3.box===0&&Math.round((e3.faellig-wdhTag(t))/T)===1&&e3.n===5);
+  const u={art:'ueb',a:'b_w_box',b:'b_w_vw'}; wdhEintragen(p,u,true,t0); out.push(Object.keys(p).length===2&&wdhSchluessel(u)==='u|b_w_box|b_w_vw');
+  const roh=JSON.parse(JSON.stringify(p)); roh.x={art:'fig',fig:'gibtsnicht',role:'H',box:0,faellig:1}; roh.y={art:'fig',fig:'b_w_box',role:'X',box:0,faellig:1}; roh.z={art:'ueb',a:'b_w_box',b:'b_w_vw',box:99,faellig:1};
+  out.push(Object.keys(wdhPruefen(roh)).length===2&&Object.keys(wdhPruefen(null)).length===0&&Object.keys(wdhPruefen('kaputt')).length===0);
+  out.push(wdhNaechster(p,t0)===Math.min(...Object.values(p).map(e=>e.faellig)));
+  return out.join(); })()`); return !/false/.test(r)||r; });
+test('Anschluss-Trainer im Langsamen Walzer: je Übergang der Einsteigerfolge zwei passende und ein am Fuß scheiternder Anschluss',()=>liste(R(`(()=>{ const bad=[]; let seed=11; const z=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const it=DEFAULT_SEQS.k_walzer1.items;
+  for(let i=1;i<it.length;i++){ const a=it[i-1].fig, b=it[i].fig, w=anschlussWahl(a,b,undefined,z), p=a+'→'+b; if(!w){ bad.push(p+': keine Wahl'); continue; }
+    const A=figMeta(BUILTIN[a],a), f=w.optionen.filter(o=>o.falsch);
+    if(!w.frage||w.optionen.length!==3||f.length!==1) bad.push(p+': keine echte Frage ('+w.optionen.length+' Optionen, '+f.length+' falsch)');
+    if(w.optionen.filter(o=>o.ausFolge&&o.id===b).length!==1) bad.push(p+': Figur aus der Folge fehlt');
+    if(new Set(w.optionen.map(o=>o.name)).size!==3) bad.push(p+': doppelte Namen');
+    for(const o of w.optionen){ const u=uebergang(A,figMeta(BUILTIN[o.id],o.id)); if(u.ok===!!o.falsch) bad.push(p+': '+o.name+(o.falsch?' passt doch':' passt nicht'));
+      if(o.falsch&&!/beginnt (links|rechts)/.test(o.text)) bad.push(p+': Grund fehlt '+o.text); if(figMeta(BUILTIN[o.id],o.id).tanz!=='Langsamer Walzer') bad.push(p+': anderer Tanz '+o.name); } }
+  return bad; })()`)));
 test('Grundschritt jedes Tanzes der Schwerpunkte ist Einsteiger-Stufe',()=>liste(R(`['b_d_gs','b_w_box','b_t_gs','b_c_gs','b_r_box','b_j_gs','b_sa_gs'].filter(k=>figMeta(BUILTIN[k],k).stufe!==1)`)));
 
 /* ---------- 4–5: Übergänge ---------- */

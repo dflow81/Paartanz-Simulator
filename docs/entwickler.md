@@ -14,6 +14,7 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `figuren/quellen.js` | Mit Quelle abgeglichene Figuren (BallroomGuide): ersetzen die schematischen Fassungen, mit Fußarbeit in `TECHNIK_DATEN` (`QUELLE_GEPRUEFT`) | nein |
 | `figuren/arme.js` | Armaktionen je Schritt (Feld `arm`), per Regel und gezielt | nein |
 | `figuren/syllabus.js` | Abgleichliste je Tanz und Stufe (`SYLLABUS`) | nein |
+| `figuren/aliase.js` | Zweitnamen für die Suche (`ALIASE`, `SYNONYME`, `TANZ_ALIASE`) | nein |
 | `js/speicher.js` | eigene Figuren und Folgen im Browser | nein (`localStorage`) |
 | `js/engine.js` | Schrittsimulation von Herr und Dame, Raumlenkung | nein |
 | `js/figurdaten.js` | `figMeta`, `uebergang`, `schleifePruefen`, `folgePruefen`, `folgeErzeugen`, `folgeFuerStufe` | nein |
@@ -22,6 +23,9 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/app.js` | Wiedergabe, Menüs, Editoren, Musik | ja |
 | `js/lernen.js` | Lernmodus in fünf Stufen, Einstieg für Anfänger | ja |
 | `js/anschluss.js` | Anschluss-Trainer („⇄“ im Ablauf) | ja |
+| `js/wiederholen.js` | Wiederholungsplan („🔁 Wiederholen“) | ja |
+| `js/suche.js` | Suchfeld für Figuren und Folgen | ja |
+| `js/aufgabe.js` | Übungsaufgaben per Link (`#aufgabe=`) | ja |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -109,6 +113,22 @@ Vor jedem Hochladen die `?v=`-Nummer in `tanzsimulator.html` erhöhen.
 
 `js/anschluss.js` führt durch die drei Phasen zeigen → wählen → üben. Er spielt eine eigene Zwei-Figuren-Folge. Zum Üben setzt er die globale `schleife={a,b,runde}` in `js/app.js`: Die Wiedergabe springt bei Schlag `b` zurück nach `a` und ruft `runde()` auf, die das Tempo um 10 % erhöht. `setSource()` setzt `schleife` zurück. `anschlussEnde(true)` stellt die gesicherten Einstellungen und die ursprüngliche Folge wieder her. Ein Wechsel von Tanz oder Folge und der Lernmodus beenden den Trainer, ohne die alte Folge zurückzuholen.
 
+Scheitern im Tanz Anschlüsse am Fuß (Walzer, Latein), stellt `anschlussWahl` eine echte Frage (`frage:true`): B, ein weiterer passender und ein falscher Anschluss (`falsch:true`, Text mit Grund). Eine falsche Wahl wird erklärt und gesperrt; `ans.fehler` zählt die Fehlversuche (für den Wiederholungsplan).
+
+## Wiederholungsplan
+
+Logik in `js/figurdaten.js` (ohne Fenster testbar): `wdhEintragen(plan, daten, ok, jetzt)`, `wdhPruefen`, `wdhFaellig`, `wdhNaechster`, Abstände `WDH_TAGE` = 1, 3, 7, 14, 30, 60 Tage. Neu: morgen; Erfolg: eine Stufe weiter; Fehler: zurück auf einen Tag; vor dem Termin geübt: Abstand bleibt. Einträge `{art:'fig', fig, role}` und `{art:'ueb', a, b}` mit `box`, `faellig`, `zuletzt`, `n` stehen in `localStorage` unter `tanzsim_wdh` (`{v:1, e:{…}}`); ungültige Einträge werden beim Lesen verworfen.
+
+`js/wiederholen.js` trägt ein: im Lernmodus beim Abschluss der letzten Stufe einer Figur (`ok`, wenn währenddessen keine Stufe zurück), im Anschluss-Trainer bei „Fertig“ (`ok` ohne Fehlversuch). Wiederholt wird eine Figur ab Stufe 3, ein Übergang über `anschlussFuer(a, b, titel)`.
+
+## Suche
+
+`figurSuche(q, {figs, seqs, max})` in `js/figurdaten.js` durchsucht Figurenname (Gewicht 4), Zweitnamen aus `ALIASE` (3), Wortgruppen aus `SYNONYME` und den Tanz mit `TANZ_ALIASE` (2) sowie die Beschreibung (1). Treffer je Wort: gleich 4, Wortanfang 3, Wortteil ab 4 Buchstaben 2, ein Tippfehler (Damerau-Abstand 1) 1 – Tippfehler nur, wenn das Suchwort sonst nichts findet. Ganze Suche gleich einem Namen oder Zweitnamen gibt Vorrang. `suchNorm` gleicht Groß-/Kleinschreibung, Umlaute (ä = ae) und Akzente an. Der Index wird nur neu gebaut, wenn sich Figuren oder Folgen ändern. Neue Zweitnamen: in `figuren/aliase.js` eintragen; der Test prüft, dass es die Figur gibt.
+
+## Übungsaufgaben per Link
+
+`js/aufgabe.js`: Link `…#aufgabe=<Base64 von JSON>`. Lernmodus: `{v:1, t:'lern', k:'seq:…'|'fig:…' oder e:{n,b,i,f}, i, s, r, h}`; Übergang: `{v:1, t:'ueb', a, b, f, h}`. Eingebaute, unveränderte Folgen und Figuren werden als Schlüssel übergeben, eigene eingebettet und über `folgeAusLink()` (`js/app.js`, auch für `#folge=`) wie ein Import geprüft. `aufgabeLesen(code)` prüft alles und liefert die Aufgabe oder `{fehler}`; der Hinweis ist auf 300 Zeichen begrenzt und wird nur als Text angezeigt.
+
 ## Speichern
 
 `saveStore()` in `js/speicher.js` gibt `true` oder `false` zurück. Bei einem Schreibfehler steht der Grund in `speicherFehler` (Speicher voll oder gesperrt), und `speicherMeldung()` erklärt, dass die Änderung bis zum Schließen erhalten bleibt und sich exportieren lässt. „Gespeichert“ erscheint nur nach erfolgreichem Schreiben.
@@ -160,7 +180,7 @@ Lenkt die Engine das Paar vom Rand weg (Zusatzdrehung `extra` je Schritt des Her
 
 ## Offene Folgeaufgaben
 
-- Figurgenaue Technikdaten: Belegt sind 72 Figuren (`TECHNIK_DATEN`), alle übrigen Technikangaben sind abgeleitet.
+- Figurgenaue Technikdaten: Belegt sind 73 Figuren (`TECHNIK_DATEN`), alle übrigen Technikangaben sind abgeleitet.
 - 54 Figuren sind in `figuren/quellen.js` mit der Quelle abgeglichen (18 Latein, 36 Standard). Noch schematisch: 85 Figuren, darunter Windmill, Curly Whip, Chugging, Stalking Walks, Catapult (Jive), Plait, Rolling off the Arm, Three Step Turn, Contra Bota Fogos, Samba Locks, Criss Cross Voltas (Samba), Sixteen, Grand Circle, La Passe, Spanish Lines, Fregolina, Syncopated Separation (Paso), Sliding Doors, Three Alemanas, Continuous Hip Twist, Opening Out from Reverse Top (Rumba), Turkish Towel, Chase, Hip Twist Spiral (Cha-Cha). Gründe: Die Quelltabellen sind dort in sich widersprüchlich (Drehungen von Herr und Dame passen nicht zusammen, derselbe Fuß zweimal), oder die Figur beginnt in Promenade, Tandem oder Kontra-Stellung, die die Engine bei eigenen Damenschritten nicht als Anfangsstellung kennt.
 - La Passe (Paso Doble) bleibt schematisch: die Dame umrundet den Herrn mit 16 Schritten zu dicht.
 - Weitere Figuren der Abgleichliste: siehe `docs/figurenluecken.md` (mit Gründen bei bewusst offen gelassenen Figuren).

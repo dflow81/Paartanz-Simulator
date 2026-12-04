@@ -19,11 +19,11 @@ try{
   const ev=async x=>{ const r=await send('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true,timeout:20000}); if(r.exceptionDetails) console.log('  (Ausnahme im Prüfcode: '+(r.exceptionDetails.exception?.description||r.exceptionDetails.text||'').slice(0,200)+')'); return r.result?.value; };
   await send('Runtime.enable'); await send('Page.enable');
   await send('Page.navigate',{url:'file://'+path.join(ROOT,'tanzsimulator.html')});
-  for(let i=0;i<60;i++){ await sleep(500); if(await ev(`document.querySelectorAll('#source option').length`)>0) break; }   // warten, bis die Seite fertig ist
+  for(let i=0;i<60;i++){ await sleep(500); if(await ev(`document.readyState==='complete'&&document.querySelectorAll('#source option').length>0`)) break; }   // warten, bis die Seite fertig ist
   const pruef=async(name,js,vorher)=>{ if(process.env.NUR&&!new RegExp(process.env.NUR).test(name)) return; if(vorher) await vorher(); const r=await ev(js); const g=r&&r.ok; if(!g) ok=false; console.log((g?'✔ ':'✖ ')+name+(r&&r.info?' – '+r.info:'')); };
   await pruef('Seite geladen, Figurenliste gefüllt',`(()=>{ const n=document.querySelectorAll('#source option').length; return {ok:n>100,info:n+' Einträge'}; })()`);
   /* ---------- Lernablauf für Einsteiger (js/lernen.js) – zuerst, solange das Profil noch neu ist ---------- */
-  const neuLaden=async()=>{ await send('Page.reload',{}); await sleep(1500); for(let i=0;i<60;i++){ await sleep(500); if(await ev(`document.querySelectorAll('#source option').length`)>0) break; } await sleep(500); };
+  const neuLaden=async()=>{ await send('Page.reload',{}); await sleep(1500); for(let i=0;i<60;i++){ await sleep(500); if(await ev(`document.readyState==='complete'&&document.querySelectorAll('#source option').length>0`)) break; } await sleep(500); };
   await pruef('Einstieg: neuer Besucher sieht die Auswahl, ein Klick führt zum ersten übungsbereiten Schritt',`(()=>{ const box=document.getElementById('einstieg'), sichtbar=!box.hidden;
     const b=[...box.querySelectorAll('#einstiegTaenze button')].find(x=>x.dataset.tanz==='Discofox'&&x.dataset.role==='D'); const t=performance.now(); if(b) b.click(); const ms=performance.now()-t;
     const ok=sichtbar&&!!b&&box.hidden&&lern&&lern.stage===0&&lern.role==='D'&&lern.item===0&&$('source').value==='seq:k_disco1'&&!playing&&!document.getElementById('learnNextStep').hidden&&document.body.classList.contains('lernt');
@@ -66,9 +66,61 @@ try{
       r.runde=ans&&ans.runde; r.zurueckAmAnfang=beat>=a-1e-6&&beat<b; r.schneller=speedEl.value==='70';
       document.getElementById('ansFertig').click(); r.ende=!ans&&schleife===null&&src===user.seqs.k_disco1&&speedEl.value===sp0&&document.getElementById('loopFig').checked===loop0&&document.getElementById('anschluss').hidden&&Math.abs(beat-itemRange(1)[0])<1e-6;
       res({ok:r.knoepfe>0&&r.zeigen&&r.optionen===3&&r.frage&&r.erklaert&&r.ueben&&r.bereich&&r.runde>=2&&r.zurueckAmAnfang&&r.schneller&&r.ende,info:JSON.stringify(r)}); }catch(e){ clearInterval(iv); res({ok:false,info:'Fehler: '+e.message+' '+JSON.stringify(r)}); } },50); })`);
+  await pruef('Anschluss-Trainer im Walzer: falscher Anschluss wird erklärt und gesperrt, danach passender gewählt',`(()=>{ const s=document.getElementById('source'); s.value='seq:k_walzer1'; s.dispatchEvent(new Event('change')); setPlaying(false);
+    const r={}; document.querySelector('#seqlist [data-ueb="1"]').click(); document.getElementById('ansSkip').click();
+    r.frage=/einer nicht/.test(document.getElementById('ansText').textContent);
+    const k=ans.w.optionen.findIndex(o=>o.falsch); document.querySelector('#anschluss .ansOpt[data-k="'+k+'"]').click();
+    r.falschErklaert=/passt hier nicht/.test(document.getElementById('ansText').textContent)&&/steht aber/.test(document.getElementById('ansText').textContent)&&ans.phase==='frage';
+    document.getElementById('ansNochmal').click(); const b=document.querySelector('#anschluss .ansOpt[data-k="'+k+'"]'); r.gesperrt=b.disabled&&b.classList.contains('aus');
+    const g=ans.w.optionen.findIndex(o=>o.ausFolge); document.querySelector('#anschluss .ansOpt[data-k="'+g+'"]').click();
+    const t=document.getElementById('ansText').textContent; r.richtig=/Jetzt passt es/.test(t)&&ans.phase==='erklaert'&&document.querySelectorAll('#ansText li.falsch').length===1;
+    document.getElementById('ansZu').click(); r.zu=!ans&&src===user.seqs.k_walzer1;
+    return {ok:Object.values(r).every(Boolean),info:JSON.stringify(r)}; })()`);
   await pruef('Anschluss-Trainer: Tanzwechsel beendet ihn sauber',`(()=>{ const s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change')); document.querySelector('#seqlist [data-ueb="2"]').click(); const an=!!ans;
     const d=document.getElementById('danceSel'); d.value='Langsamer Walzer'; d.dispatchEvent(new Event('change')); const ok=an&&!ans&&schleife===null&&document.getElementById('anschluss').hidden&&!document.body.classList.contains('anschluss');
     d.value='*'; d.dispatchEvent(new Event('change')); return {ok,info:'Trainer war an: '+an+', danach aus: '+!ans}; })()`);
+  await ev(`localStorage.setItem('tanzsim_wdh',JSON.stringify({v:1,e:{'f|b_w_box|D':{art:'fig',fig:'b_w_box',role:'D',box:1,faellig:Date.now()-864e5,zuletzt:0,n:2},'u|b_d_gs|b_d_solo':{art:'ueb',a:'b_d_gs',b:'b_d_solo',box:0,faellig:Date.now()-1000,zuletzt:0,n:1},'f|gibtsnicht|H':{art:'fig',fig:'gibtsnicht',role:'H',box:0,faellig:1}}}))`); await neuLaden();
+  await pruef('Wiederholungsplan: fällige Figur und fälliger Übergang erscheinen, Figur ab Stufe 3 wiederholen, danach in 7 Tagen wieder',`(()=>{ const r={}, b=document.getElementById('wdhBtn');
+    r.knopf=!b.hidden&&/\(2\)/.test(b.textContent); b.click(); const liste=[...document.querySelectorAll('#einstiegWdh button')]; r.liste=liste.length===2&&!document.getElementById('einstieg').hidden;
+    const w=liste.find(x=>/Walzer/.test(x.textContent)); if(!w) return {ok:false,info:JSON.stringify(r)+' Liste: '+liste.map(x=>x.textContent).join(' | ')+' Speicher: '+localStorage.getItem('tanzsim_wdh')}; w.click(); r.lernt=!!lern&&lern.stage===2&&lern.role==='D'&&src.items[0].fig==='b_w_box'&&document.getElementById('einstieg').hidden&&b.hidden;
+    lern.stage=4; lernApply(); document.getElementById('learnNext').click(); const e=JSON.parse(localStorage.getItem('tanzsim_wdh')).e['f|b_w_box|D'];
+    r.weiter=!lern&&e.box===2&&Math.round((e.faellig-wdhTag(Date.now()))/864e5)===7&&/\(1\)/.test(b.textContent)&&!b.hidden;
+    b.click(); document.querySelector('#einstiegWdh button').click(); r.uebergang=!!ans&&ans.w.A==='b_d_gs'&&ans.w.B==='b_d_solo';
+    document.getElementById('ansSkip').click(); const k=ans.w.optionen.findIndex(o=>o.ausFolge); document.querySelector('#anschluss .ansOpt[data-k="'+k+'"]').click();
+    document.getElementById('ansUeben').click(); document.getElementById('ansFertig').click(); const u=JSON.parse(localStorage.getItem('tanzsim_wdh')).e['u|b_d_gs|b_d_solo'];
+    r.uebergangWeiter=!ans&&u&&u.box===1&&b.hidden; setPlaying(false);
+    localStorage.removeItem('tanzsim_wdh'); return {ok:Object.values(r).every(Boolean),info:JSON.stringify(r)}; })()`);
+  await pruef('Suche: „natural turn“ findet die Rechtsdrehung, Enter spielt sie, Tippfehler und leere Treffer werden verständlich angezeigt',`new Promise(res=>{ const i=document.getElementById('suche'), l=document.getElementById('sucheListe'), r={};
+    const tipp=(t,dann)=>{ i.focus(); i.value=t; i.dispatchEvent(new Event('input')); setTimeout(dann,600); };
+    tipp('natural turn',()=>{ const b=l.querySelectorAll('button'); r.liste=!l.hidden&&b.length>0&&/Rechtsdrehung/.test(b[0].textContent)&&/auch „Natural Turn“/.test(b[0].textContent);
+      i.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true})); r.pfeil=l.querySelectorAll('button.on').length===1&&l.querySelectorAll('button')[1].classList.contains('on');
+      i.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowUp',bubbles:true}));
+      i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); r.gewaehlt=src.items.length===1&&/Rechtsdrehung/.test(allFigs()[src.items[0].fig].name)&&inDance(allFigs()[src.items[0].fig].dance)&&l.hidden&&i.value===''&&playing;
+      tipp('hokey stik',()=>{ r.tipp=/Hockeystick/.test(l.textContent);
+        tipp('xyzqwv',()=>{ r.leer=/Nichts gefunden/.test(l.textContent); i.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); r.esc=l.hidden;
+          setPlaying(false); const d=document.getElementById('danceSel'); d.value='*'; d.dispatchEvent(new Event('change'));
+          res({ok:Object.values(r).every(Boolean),info:JSON.stringify(r)}); }); }); }); })`);
+  await pruef('Übungsaufgabe per Link: Lernmodus mit Hinweis und Rollenwahl, Übergang, eigene Folge, beschädigter Link; Teilen erzeugt den passenden Link',`new Promise(async res=>{ const r={}, dlg=document.getElementById('aufgabe'), txt=()=>document.getElementById('aufgabeText').textContent;
+    const oeffne=async d=>{ location.hash=typeof d==='string'?d:'#aufgabe='+b64e(JSON.stringify({v:1,...d})); await new Promise(z=>setTimeout(z,400)); };
+    try{
+      await oeffne({t:'lern',k:'seq:k_walzer1',i:1,s:2,h:'Achte auf <b>den Rückschritt</b>'});
+      r.lernDialog=!dlg.hidden&&txt().includes('Achte auf <b>den Rückschritt</b>')&&/Figur 2 von/.test(txt())&&/Stufe 3/.test(txt())&&!location.hash&&document.querySelectorAll('#aufgabeKnoepfe button[data-r]').length===2;
+      document.querySelector('#aufgabeKnoepfe button[data-r="D"]').click();
+      r.lernStart=dlg.hidden&&!!lern&&lern.stage===2&&lern.item===1&&lern.role==='D'&&document.getElementById('source').value==='seq:k_walzer1';
+      let url=null; const p0=window.prompt; window.prompt=(m,d)=>{ if(/^Hinweis/.test(m)) return 'Bitte langsam'; url=d; return null; };
+      aufgabeTeilen.zuletzt=null; await new Promise(z=>{ document.getElementById('learnTeilen').click(); setTimeout(z,500); }); window.prompt=p0; url=url||aufgabeTeilen.zuletzt;
+      const geteilt=url&&aufgabeLesen(url.split('#aufgabe=')[1]); r.teilen=!!geteilt&&geteilt.t==='lern'&&geteilt.quelle==='seq:k_walzer1'&&geteilt.item===1&&geteilt.stage===2&&geteilt.role==='D'&&geteilt.hinweis==='Bitte langsam';
+      await oeffne({t:'ueb',a:'b_w_box',b:'b_w_vw'}); r.uebDialog=!dlg.hidden&&/Übergang üben/.test(txt());
+      document.getElementById('aufgabeLos').click(); r.uebStart=!lern&&!!ans&&ans.w.A==='b_w_box'&&ans.w.B==='b_w_vw'&&dlg.hidden; anschlussEnde(false);
+      await oeffne({t:'lern',e:{n:'Aufgabenfolge',b:96,i:[['b_d_gs',1],['b_d_solo',1]],f:{}},r:'H',i:0,s:0});
+      r.eigen=!dlg.hidden&&/Aufgabenfolge/.test(txt())&&!!document.getElementById('aufgabeLos'); document.getElementById('aufgabeLos').click();
+      r.eigenStart=!!lern&&lern.role==='H'&&src.name==='Aufgabenfolge'&&src.items.length===2; lernEnd();
+      await oeffne('#aufgabe=kaputt!!'); r.kaputt=!dlg.hidden&&/✖/.test(txt()); await oeffne({t:'ueb',a:'b_w_box',b:'b_w_rw'}); r.passtNicht=!dlg.hidden&&/passt nicht/.test(txt());
+      document.getElementById('aufgabeZu').click(); r.zu=dlg.hidden;
+      for(const k of Object.keys(user.seqs)) if(/^s_link/.test(k)&&user.seqs[k].name==='Aufgabenfolge') delete user.seqs[k]; saveStore();
+      setPlaying(false); const d=document.getElementById('danceSel'); d.value='*'; d.dispatchEvent(new Event('change'));
+      res({ok:Object.values(r).every(Boolean),info:JSON.stringify(r)});
+    }catch(e){ res({ok:false,info:'Fehler: '+e.message+' '+JSON.stringify(r)}); } })`);
   await pruef('Folgenwechsel und Neubeginn während der Einzelschritt-Wiedergabe setzen Ziel, Fußspuren, Markierung und Schrittdiagramm zurück',`new Promise(res=>{ const s=document.getElementById('source'), pr=document.getElementById('prints'), pr0=pr.value;
     s.value='seq:k_slowfox1'; s.dispatchEvent(new Event('change')); pr.value='spur'; jumpTo(0); setPlaying(true);
     setTimeout(()=>{ setPlaying(false); markStep({weight:true,to:[0,0],yaw:[0,0]},'H'); document.getElementById('stepbtn').click(); const zustand=()=>({ziel:stepTarget,spuren:prints.length,diagramm:diagram.children.length,item:curItem});
@@ -164,7 +216,7 @@ try{
   await pruef('Figuren-Editor prüft die bearbeitete Figur',`(()=>{ document.querySelector('.tabs button[data-tab=fig]').click(); figEdit={name:'Test',dance:'Langsamer Walzer',bpm:90,steps:[S('L','vor',30,1,'1'),S('L','vor',30,1,'2')]}; renderFigSteps();
     const t=document.getElementById('figQual').textContent; document.querySelector('.tabs button[data-tab=play]').click(); return {ok:/zweimal hintereinander/.test(t)&&/Phrase/.test(t),info:t.slice(0,90)}; })()`);
 }catch(e){ ok=false; console.log('✖ Starttest abgebrochen: '+e.message); }
-finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true}); }
+finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 for(const f of fehler) console.log('✖ '+f);
 console.log(ok&&!fehler.length?'Starttest bestanden':'Starttest fehlgeschlagen');
 process.exit(ok&&!fehler.length?0:1);

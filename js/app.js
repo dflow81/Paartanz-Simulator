@@ -328,16 +328,22 @@ $('shareBtn').onclick=async()=>{ readSeq(); const f={}; for(const it of seqEdit.
   const url=SHARE_BASE+'#folge='+b64e(JSON.stringify({n:seqEdit.name,b:seqEdit.bpm,i:seqEdit.items.map(it=>[it.fig,it.rep]),f}));
   try{ await navigator.clipboard.writeText(url); flash($('shareBtn'),'✔ Link kopiert'); }catch(e){ prompt('Link zum Kopieren:',url); } };
 /* Beim Öffnen eines geteilten Links: Folge übernehmen und gleich abspielen */
+/* Folge aus einem Link ({n,b,i:[[fig,rep]],f:{eigene Figuren}}) wie einen Import prüfen und übernehmen; code: Linktext für einen festen Schlüssel.
+   Gibt den Schlüssel der Folge zurück oder null (dann steht der Grund in folgeAusLink.fehler). */
+function folgeAusLink(d,code){
+  folgeAusLink.fehler=''; if(!d||!Array.isArray(d.i)){ folgeAusLink.fehler='keine Tanzfolge im Link'; return null; }
+  let h=0; for(const ch of code) h=(h*31+ch.charCodeAt(0))>>>0; const key='s_link'+h.toString(36);
+  const p=importPruefen({figures:Object.fromEntries(Object.entries(d.f||{}).filter(([k])=>!user.figures[k])),seqs:{[key]:{name:String(d.n||'Geteilte Folge'),bpm:+d.b||100,items:d.i.map(x=>({fig:Array.isArray(x)?x[0]:'',rep:Array.isArray(x)?x[1]:1}))}}});
+  folgeAusLink.hinweise=p.fehler.concat(p.warnungen);
+  if(!p.seqs[key]){ folgeAusLink.fehler=folgeAusLink.hinweise.slice(0,6).join('\n')||'keine gültige Tanzfolge'; return null; }
+  Object.assign(user.figures,p.figures); user.seqs[key]=p.seqs[key]; saveStore(); return key;
+}
 function importShared(){
   const m=location.hash.match(/^#folge=([\w-]+)/); if(!m) return null;
   history.replaceState(null,'',location.pathname+location.search);
-  try{ const d=JSON.parse(b64d(m[1])); if(!Array.isArray(d.i)) throw 0;
-    let h=0; for(const ch of m[1]) h=(h*31+ch.charCodeAt(0))>>>0; const key='s_link'+h.toString(36);
-    // geteilte Folge wie einen Import prüfen: nur gültige Figuren und Einträge übernehmen
-    const p=importPruefen({figures:Object.fromEntries(Object.entries(d.f||{}).filter(([k])=>!user.figures[k])),seqs:{[key]:{name:String(d.n||'Geteilte Folge'),bpm:+d.b||100,items:d.i.map(x=>({fig:Array.isArray(x)?x[0]:'',rep:Array.isArray(x)?x[1]:1}))}}});
-    if(!p.seqs[key]){ setTimeout(()=>alert('Der geteilte Link enthält keine gültige Tanzfolge.\n'+p.fehler.concat(p.warnungen).slice(0,6).join('\n')),300); return null; }
-    Object.assign(user.figures,p.figures); user.seqs[key]=p.seqs[key];
-    if(p.fehler.length||p.warnungen.length) setTimeout(()=>alert('Geteilte Folge übernommen, mit Hinweisen:\n'+p.fehler.concat(p.warnungen).slice(0,6).join('\n')),300);
+  try{ const key=folgeAusLink(JSON.parse(b64d(m[1])),m[1]);
+    if(!key){ setTimeout(()=>alert('Der geteilte Link enthält keine gültige Tanzfolge.\n'+folgeAusLink.fehler),300); return null; }
+    if(folgeAusLink.hinweise.length) setTimeout(()=>alert('Geteilte Folge übernommen, mit Hinweisen:\n'+folgeAusLink.hinweise.slice(0,6).join('\n')),300);
     user.dance='*'; saveStore(); return key;
   }catch(e){ setTimeout(()=>alert('Der geteilte Link ist beschädigt und konnte nicht gelesen werden.'),300); return null; }
 }

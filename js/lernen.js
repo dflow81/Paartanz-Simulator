@@ -34,7 +34,7 @@ function lernStart(o={}){
   lern={role:o.role||look.role||'H',stage:Math.min(LERN.length-1,Math.max(0,o.stage|0)),item:o.item!==undefined?o.item:Math.max(0,curItem),
     quelle:q&&JSON.stringify(q.items)===JSON.stringify(src.items)?k:null,
     saved:{loop:$('loopFig').checked,trainer:$('trainer').checked,countIn:$('countIn').checked,show:$('show').value,speed:speedEl.value,prints:$('prints').value,who:$('printWho').value}};
-  $('learn').hidden=false; document.body.classList.add('lernt'); $('learnBtn').textContent='🎓 Lernmodus beenden'; lernApply();
+  $('learn').hidden=false; document.body.classList.add('lernt'); $('learnBtn').textContent='🎓 Lernmodus beenden'; lernApply(); weiterZeigen();
 }
 function lernEnd(){
   if(!lern) return; const s=lern.saved; lern=null; $('learn').hidden=true; document.body.classList.remove('lernt'); $('learnBtn').textContent='🎓 Diese Figur lernen'; weiterZeigen();
@@ -43,8 +43,9 @@ function lernEnd(){
 }
 $('learnBtn').onclick=()=>lern?lernEnd():lernStart();
 $('learnEnd').onclick=lernEnd;
-$('learnBack').onclick=()=>{ if(lern&&lern.stage>0){ lern.stage--; lernApply(); } };
+$('learnBack').onclick=()=>{ if(lern&&lern.stage>0){ lern.stage--; lern.zurueck=true; lernApply(); } };   // zurück: im Wiederholungsplan „noch nicht sicher“
 $('learnNext').onclick=()=>{ if(!lern) return;
+  if(lern.stage===LERN.length-1){ if(typeof wdhFigurFertig==='function') wdhFigurFertig(src.items[lern.item].fig,lern.role,!lern.zurueck); lern.zurueck=false; }   // Figur fertig: in den Wiederholungsplan
   if(lern.stage<LERN.length-1){ lern.stage++; lernApply(); }
   else if(src.items.length>1){ lern.item=(lern.item+1)%src.items.length; lern.stage=0; lernApply(); }
   else { lernStandSpeichern(true); lernEnd(); } };
@@ -97,6 +98,7 @@ function einstiegLernen(tanz,role){
 function weiterZeigen(){
   const s=lernStandLesen(), b=$('weiterBtn');
   b.hidden=!s||!!lern; if(s) { b.textContent='▶ Weiterüben'; b.title=lernStandText(s); }
+  if(typeof wdhZeigen==='function') wdhZeigen();
   $('einstiegWeiter').innerHTML=s?`<button id="einstiegWeiterBtn">▶ Weiterüben: ${esc(lernStandText(s))}</button>`:'';
   if(s) $('einstiegWeiterBtn').onclick=weiterUeben;
 }

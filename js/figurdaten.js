@@ -142,7 +142,9 @@ function anschluesse(id,figs=allFigs(),mf=(k,F)=>figMeta(F,k)){
    Zu einem Übergang A → B aus einer Folge: drei mögliche Anschlüsse zur Wahl – B (aus der Folge), möglichst einer ohne und einer mit
    Haltungswechsel, bevorzugt aus der Stufe der beiden Figuren. Dazu die Erklärung über den freien Fuß und die Haltung am Ende von A,
    je Anschluss, wie er beginnt (und wie der Haltungswechsel geführt wird), und – falls es im Tanz eine gibt – ein Beispiel für eine
-   Figur, die hier NICHT passt, mit Grund. Gibt null zurück, wenn A → B selbst nicht passt. */
+   Figur, die hier NICHT passt, mit Grund. Gibt null zurück, wenn A → B selbst nicht passt.
+   Scheitern im Tanz Anschlüsse am Fuß (Walzer, Latein), ist die Wahl eine echte Frage: B, ein weiterer passender Anschluss und ein
+   falscher (Option mit falsch:true, frage:true). Im Discofox passt der Fuß immer, dort sind alle drei Optionen richtig. */
 const freierFuss=e=>e==='L'?'R':e==='R'?'L':null;
 function anschlussWahl(idA,idB,figs=allFigs(),zufall=Math.random){
   if(!figs[idA]||!figs[idB]) return null;
@@ -154,22 +156,124 @@ function anschlussWahl(idA,idB,figs=allFigs(),zufall=Math.random){
     (v.ok?passt:nicht).push({k,m,v,r}); }
   passt.sort((x,y)=>x.r-y.r); nicht.sort((x,y)=>x.r-y.r);
   const wahl=[], nimm=f=>{ const x=passt.find(c=>f(c)&&!gesehen.has(kurz(c.m.name))); if(x){ wahl.push(x); gesehen.add(kurz(x.m.name)); } };
-  nimm(c=>!c.v.wechsel&&c.k!==idA); nimm(c=>c.v.wechsel); while(wahl.length<2&&passt.some(c=>!gesehen.has(kurz(c.m.name)))) nimm(()=>true);
+  // Scheitert im Tanz ein Anschluss am Fuß (z. B. Walzer), wird einer davon zur Falschantwort: zwei passende und ein falscher Anschluss
+  const amFuss=c=>c.v.gruende.some(g=>/beginnt (links|rechts)/.test(g)), stufeOk=c=>c.m.stufe<=stufe&&!gesehen.has(kurz(c.m.name));
+  const falsch=nicht.find(c=>amFuss(c)&&stufeOk(c));
+  if(falsch) gesehen.add(kurz(falsch.m.name));
+  nimm(c=>!c.v.wechsel&&c.k!==idA); if(!falsch) nimm(c=>c.v.wechsel);
+  while(wahl.length<(falsch?1:2)&&passt.some(c=>!gesehen.has(kurz(c.m.name)))) nimm(()=>true);
   const fussText=(wer,e)=>e?`${wer} steht auf ${fussName(e)} (frei: ${fussName(freierFuss(e))})`:`${wer} kann mit beiden Füßen beginnen`;
   const beschreibe=(id,m,v)=>{ const wie=(x,wer)=>x.frei?`${wer} beginnt mit einer Gewichtsverlagerung`:`${wer} beginnt ${fussName(x.start)}`;
     const halt=v.wechsel?`Haltungswechsel „${HOLDS[A.haltEnde][0]}“ → „${HOLDS[m.haltStart][0]}“: ${(typeof HOLD_TIP!=='undefined'&&HOLD_TIP[m.haltStart])||'neu fassen'}`+(v.vereinfacht?' (vereinfacht)':'')
       :`bleibt in der Haltung „${HOLDS[m.haltStart][0]}“ – kein Haltungswechsel`;
     return {id,name:figs[id].name,stufe:m.stufe,direkt:!v.wechsel,ausFolge:id===idB,text:`${wie(m.herr,'Herr')}, ${wie(m.dame,'Dame')}; ${halt}.`}; };
   const optionen=[beschreibe(idB,B,u),...wahl.map(c=>beschreibe(c.k,c.m,c.v))];
+  if(falsch) optionen.push({id:falsch.k,name:figs[falsch.k].name,stufe:falsch.m.stufe,falsch:true,ausFolge:false,
+    text:`passt nicht: ${falsch.v.gruende.join('; ')}.`});
   for(let i=optionen.length-1;i>0;i--){ const j=Math.floor(zufall()*(i+1)); [optionen[i],optionen[j]]=[optionen[j],optionen[i]]; }   // Reihenfolge mischen
-  const n=nicht.find(c=>c.m.stufe<=stufe)||nicht[0];
+  const n=falsch||nicht.find(c=>c.m.stufe<=stufe)||nicht[0];
   return {A:idA,B:idB,nameA:figs[idA].name,nameB:figs[idB].name,optionen,
     lage:`Am Ende von „${figs[idA].name}“: ${fussText('der Herr',A.herr.ende)}; ${fussText('die Dame',A.dame.ende)}. Haltung: „${HOLDS[A.haltEnde][0]}“.`,
     regel:'Möglich ist jede Figur, die mit dem freien Fuß beginnt (oder mit einer Gewichtsverlagerung) und deren Haltung sich von hier aus führen lässt.',
     nicht:n?{id:n.k,name:figs[n.k].name,grund:n.v.gruende.join('; ')}:null,
     alleFuss:!nicht.some(c=>c.v.gruende.some(g=>/beginnt (links|rechts)/.test(g))),
-    anzahl:passt.length+1};
+    frage:!!falsch, anzahl:passt.length+1};
 }
+/* ---------- Wiederholungsplan ----------
+   Gelernte Figuren (je Rolle) und geübte Übergänge kommen nach festen Abständen wieder zum Üben: 1, 3, 7, 14, 30, 60 Tage.
+   Neu eingetragen: morgen. Klappt die Wiederholung, rückt der Eintrag eine Stufe weiter (längerer Abstand); klappt sie nicht
+   (Lernstufe zurück, falscher Anschluss gewählt), beginnt er wieder bei einem Tag. Die Daten stehen in localStorage („tanzsim_wdh“).
+   Eintrag: {art:'fig'|'ueb', fig | a,b, role, box, faellig, zuletzt, n}. Schlüssel: wdhSchluessel(). */
+const WDH_TAGE=[1,3,7,14,30,60];
+const wdhTag=(t,tage=0)=>{ const d=new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate()+tage); return d.getTime(); };
+const wdhSchluessel=e=>e.art==='fig'?`f|${e.fig}|${e.role}`:`u|${e.a}|${e.b}`;
+/* Ergebnis eintragen; ok=false setzt den Abstand zurück. Gibt den neuen Eintrag zurück.
+   Vor dem Termin noch einmal geübt: Abstand bleibt (ein Fehler setzt ihn trotzdem zurück). */
+function wdhEintragen(plan,daten,ok=true,jetzt=Date.now()){
+  const key=wdhSchluessel(daten), alt=plan[key];
+  if(alt&&ok&&alt.faellig>jetzt) return plan[key]={...alt,zuletzt:jetzt,n:alt.n+1};
+  const box=!alt?0:ok?Math.min(WDH_TAGE.length-1,alt.box+1):0;
+  return plan[key]={...daten,box,faellig:wdhTag(jetzt,WDH_TAGE[box]),zuletzt:jetzt,n:(alt?alt.n:0)+1};
+}
+/* Nur gültige Einträge behalten, deren Figuren es noch gibt */
+function wdhPruefen(plan,figs=allFigs()){
+  const out={}; if(!plan||typeof plan!=='object') return out;
+  for(const e of Object.values(plan)){
+    if(!e||typeof e!=='object'||!Number.isInteger(e.box)||e.box<0||e.box>=WDH_TAGE.length||!Number.isFinite(e.faellig)) continue;
+    if(e.art==='fig'?!(figs[e.fig]&&(e.role==='H'||e.role==='D')):!(e.art==='ueb'&&figs[e.a]&&figs[e.b])) continue;
+    out[wdhSchluessel(e)]=e; }
+  return out;
+}
+/* Fällige Einträge, die ältesten zuerst */
+const wdhFaellig=(plan,jetzt=Date.now())=>Object.values(plan).filter(e=>e.faellig<=jetzt).sort((x,y)=>x.faellig-y.faellig);
+/* Nächster Termin nach heute (oder null) */
+const wdhNaechster=(plan,jetzt=Date.now())=>{ const t=Object.values(plan).map(e=>e.faellig).filter(f=>f>jetzt); return t.length?Math.min(...t):null; };
+
+/* ---------- Suche nach Figuren und Folgen ----------
+   Findet Figuren auch unter anderen Namen (ALIASE, SYNONYME, TANZ_ALIASE in figuren/aliase.js), ohne Rücksicht auf Groß-/Kleinschreibung,
+   Umlaute („ae“ = „ä“) und Akzente, Wortanfänge und Wortteile („drehung“ findet „Rechtsdrehung“) und mit einem Tippfehler je Wort ab
+   4 Buchstaben („ploka“ findet „Polka“). Jedes Suchwort muss passen. Gewichtung: Figurenname vor Zweitname vor Tanz vor Beschreibung.
+   Gibt [{art:'fig'|'seq', key, id, name, tanz, stufe, auch}] zurück; auch = der Zweitname, über den die Figur gefunden wurde. */
+const suchNorm=s=>String(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+  .normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`´]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+/* Abstand nach Damerau (Vertauschen zweier Nachbarn zählt als ein Fehler), nur bis 2 genau */
+function tippAbstand(a,b){
+  if(Math.abs(a.length-b.length)>1) return 2;
+  const d=[]; for(let i=0;i<=a.length;i++){ d[i]=[i]; } for(let j=0;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+  return d[a.length][b.length];
+}
+/* Wie gut passt ein Suchwort zu einem Wort? 4 gleich, 3 Wortanfang, 2 Wortteil, 1 ein Tippfehler, 0 nicht */
+function wortTreffer(t,w,tipp=true){
+  if(w===t) return 4; if(w.startsWith(t)) return 3;
+  if(t.length>=4&&w.includes(t)) return 2;
+  if(tipp&&t.length>=4&&(tippAbstand(t,w)<=1||(w.length>t.length&&tippAbstand(t,w.slice(0,t.length))<=1))) return 1;
+  return 0;
+}
+let suchIndex=null, suchIndexStand='';
+function suchIndexBauen(figs,seqs){
+  let n=0; for(const k in figs) n+=k.length+((figs[k]&&figs[k].name)||'').length; for(const k in seqs) n+=k.length+((seqs[k]&&seqs[k].name)||'').length;
+  const stand=Object.keys(figs).length+'|'+Object.keys(seqs).length+'|'+n;   // neu bauen, wenn eigene Figuren oder Folgen dazukommen oder umbenannt werden
+  if(suchIndex&&suchIndexStand===stand) return suchIndex;
+  const syn=(typeof SYNONYME!=='undefined'?SYNONYME:[]).map(g=>g.map(suchNorm));
+  const tanzAl=d=>(typeof TANZ_ALIASE!=='undefined'&&TANZ_ALIASE[d])||[];
+  const woerter=s=>suchNorm(s).split(' ').filter(Boolean);
+  const mitSyn=text=>{ const n=' '+suchNorm(text)+' ', dazu=[]; for(const g of syn) if(g.some(x=>n.includes(' '+x+' '))) dazu.push(...g); return dazu.join(' '); };
+  const eintraege=[];
+  for(const [k,F] of Object.entries(figs)){ if(!F||!F.name) continue;
+    const al=(typeof ALIASE!=='undefined'&&ALIASE[k])||[], m=F.steps&&F.steps.length?figMeta(F,k):null;
+    eintraege.push({art:'fig',key:'fig:'+k,id:k,name:F.name,tanz:F.dance||'Sonstige',stufe:m?m.stufe:0,aliase:al,
+      felder:[[woerter(F.name),4],[woerter(al.join(' ')),3],[woerter(mitSyn(F.name+' '+al.join(' '))),2],[woerter((F.dance||'')+' '+tanzAl(F.dance).join(' ')),2],[woerter(m?m.text:''),1]]}); }
+  for(const [k,q] of Object.entries(seqs)){ if(!q||!q.name||!q.items||!q.items.length) continue;
+    const F=figs[q.items[0].fig], d=F?F.dance:'';
+    eintraege.push({art:'seq',key:'seq:'+k,id:k,name:q.name,tanz:d,stufe:0,aliase:[],
+      felder:[[woerter(q.name),4],[woerter(mitSyn(q.name)),2],[woerter(d+' '+tanzAl(d).join(' ')+' folge kursfolge'),2]]}); }
+  const wortschatz=new Set(); for(const e of eintraege) for(const [ws] of e.felder) for(const w of ws) wortschatz.add(w);
+  suchIndex={eintraege,wortschatz:[...wortschatz]}; suchIndexStand=stand; return suchIndex;
+}
+function figurSuche(q,{figs=allFigs(),seqs=(typeof user!=='undefined'&&user.seqs)||{},max=12}={}){
+  const t=suchNorm(q).split(' ').filter(Boolean); if(!t.length) return [];
+  const out=[], ix=suchIndexBauen(figs,seqs);
+  // je Suchwort einmal über den Wortschatz: Treffer merken; Tippfehler nur zulassen, wenn das Wort sonst nichts findet (schnell auch auf schwachen Rechnern)
+  const treffer=t.map(x=>{ const m=new Map(); for(const w of ix.wortschatz){ const g=wortTreffer(x,w,false); if(g) m.set(w,g); }
+    if(!m.size) for(const w of ix.wortschatz){ const g=wortTreffer(x,w,true); if(g) m.set(w,g); } return m; });
+  for(const e of ix.eintraege){
+    let summe=0, auchAl=false;
+    for(const tm of treffer){ let best=0;
+      for(const [ws,g] of e.felder){ for(const w of ws){ const m=tm.get(w); if(m&&m*g>best){ best=m*g; if(g===3) auchAl=true; } } }
+      if(!best){ summe=-1; break; } summe+=best; }
+    if(summe<0) continue;
+    const nameN=suchNorm(e.name), ganz=suchNorm(q);
+    const phrase=x=>x===ganz?50:x.startsWith(ganz)?20:(' '+x+' ').includes(' '+ganz+' ')?12:0;   // ganze Suche als Name oder Zweitname
+    summe+=Math.max(phrase(nameN),...e.aliase.map(a=>phrase(suchNorm(a))));
+    const al=auchAl?e.aliase.find(a=>t.every(x=>suchNorm(a).split(' ').some(w=>wortTreffer(x,w))))||e.aliase.find(a=>t.some(x=>suchNorm(a).split(' ').some(w=>wortTreffer(x,w)))):null;
+    out.push({art:e.art,key:e.key,id:e.id,name:e.name,tanz:e.tanz,stufe:e.stufe,auch:al&&!t.every(x=>nameN.split(' ').some(w=>wortTreffer(x,w)))?al:null,wert:summe});
+  }
+  return out.sort((a,b)=>b.wert-a.wert||(a.art==='seq')-(b.art==='seq')||(a.stufe||9)-(b.stufe||9)||a.name.length-b.name.length).slice(0,max);
+}
+
 /* Schleife: Passt die erste Figur wieder an die letzte? (Beim Abspielen beginnt die Folge von vorn.) */
 function schleifePruefen(items,figs=allFigs()){
   if(!items.length) return {ok:false,gruende:['Die Folge ist leer']};
