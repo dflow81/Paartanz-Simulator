@@ -23,8 +23,38 @@ async function aufgabeTeilen(daten,knopf){
   const h=prompt('Hinweis zur Aufgabe (optional), z. B. „Achte auf den Rückschritt“:','');
   if(h===null) return;   // abgebrochen
   const url=aufgabeLink({...daten,...(h.trim()?{h:h.trim().slice(0,AUFGABE_HINWEIS_MAX)}:{})});
-  try{ await navigator.clipboard.writeText(url); flash(knopf,'✔'); aufgabeTeilen.zuletzt=url; }catch(e){ prompt('Link zum Kopieren:',url); }
+  aufgabeTeilen.zuletzt=url; linkZeigen(url,'Übungsaufgabe teilen',knopf);
 }
+/* ---------- Teilen-Fenster: Link kopieren, als QR-Code zeigen und speichern, auf dem Handy direkt teilen ----------
+   Für Übungsaufgaben und Tanzfolgen. Der QR-Code entsteht im Browser (js/qr.js), ohne fremden Dienst. */
+async function linkZeigen(url,titel,knopf){
+  let kopiert=false; try{ await navigator.clipboard.writeText(url); kopiert=true; if(knopf) flash(knopf,'✔'); }catch(e){}
+  const svg=typeof qrSvg==='function'?qrSvg(url,3):null;
+  $('linkTitel').textContent='🔗 '+titel;
+  $('linkText').innerHTML=(kopiert?'<div class="einfo">✔ Der Link ist kopiert – füge ihn in eine Nachricht oder E-Mail ein.</div>':'<div class="einfo">Kopiere den Link und schicke ihn weiter.</div>')
+    +(svg?`<div class="qrbild">${svg}</div><div class="einfo">Oder den QR-Code mit dem Handy scannen – zum Beispiel vom Bildschirm oder ausgedruckt im Kurs.</div>`
+      :'<div class="einfo">Für einen QR-Code ist dieser Link zu lang (zu viele eigene Figuren darin).</div>')
+    +`<input id="linkFeld" readonly value="${esc(url)}">`;
+  $('linkKnoepfe').innerHTML=`<button id="linkKopieren">📋 Kopieren</button>`+(navigator.share?'<button id="linkTeilenApp">📤 Teilen …</button>':'')
+    +(svg?'<button id="linkQr" class="sec">⬇ QR-Code als Bild</button>':'')+'<button id="linkOk" class="sec">Schließen</button>';
+  $('linkFeld').onfocus=()=>$('linkFeld').select();
+  $('linkKopieren').onclick=async()=>{ try{ await navigator.clipboard.writeText(url); flash($('linkKopieren'),'✔ Kopiert'); }catch(e){ $('linkFeld').focus(); document.execCommand&&document.execCommand('copy'); } };
+  if(navigator.share) $('linkTeilenApp').onclick=()=>navigator.share({title:'Paartanz-Simulator: '+titel,url}).catch(()=>{});
+  if(svg) $('linkQr').onclick=()=>qrBildSpeichern(url);
+  $('linkOk').onclick=linkZu;
+  $('linkBox').hidden=false; $('linkKopieren').focus();
+}
+const linkZu=()=>{ $('linkBox').hidden=true; };
+/* QR-Code als PNG herunterladen (10 Pixel je Modul, weißer Rand) */
+function qrBildSpeichern(url){
+  const m=qrMatrix(url); if(!m) return; const px=10, g=(m.length+8)*px, c=document.createElement('canvas'); c.width=c.height=g;
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,g,g); x.fillStyle='#000';
+  m.forEach((z,r)=>z.forEach((d,s)=>{ if(d) x.fillRect((s+4)*px,(r+4)*px,px,px); }));
+  const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='tanzsimulator-qr.png'; a.click();
+}
+$('linkZu').onclick=linkZu;
+$('linkBox').addEventListener('keydown',e=>{ if(e.key==='Escape') linkZu(); });
+$('linkBox').addEventListener('click',e=>{ if(e.target===$('linkBox')) linkZu(); });
 $('learnTeilen').onclick=()=>{ if(!lern) return; aufgabeTeilen({t:'lern',...aufgabeQuelle(),i:lern.item,s:lern.stage,r:lern.role},$('learnTeilen')); };
 $('ansTeilen').onclick=()=>{ if(!ans) return; const b=ans.wahl?ans.wahl.id:ans.w.B; aufgabeTeilen({t:'ueb',a:ans.w.A,b,f:eigeneFiguren([ans.w.A,b])},$('ansTeilen')); };
 

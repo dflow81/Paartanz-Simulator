@@ -18,6 +18,9 @@ Ein 3D-Simulator im Browser zum Lernen und Üben von Paartänzen. Herr und Dame 
 - **Wiederholungsplan:** Gelernte Figuren und geübte Übergänge kommen nach 1, 3, 7, 14, 30 und 60 Tagen wieder – „🔁 Wiederholen“ zeigt, was heute dran ist
 - **Suche mit anderen Namen:** findet Figuren auch unter den internationalen Namen („Natural Turn“, „Fan“, „Cuddle“), ohne Rücksicht auf Umlaute und mit einem Tippfehler je Wort
 - **Übungsaufgaben per Link:** Tanzlehrer oder Partner schicken einen Link zu einer Figur, Stufe und Rolle oder zu einem Übergang, mit eigenem Hinweis – ein Klick, und die Übung beginnt
+- **Dein Fortschritt:** je Tanz, welche Kursfiguren gelernt und sicher sind – antippen und weiterlernen
+- **❓ Figur erraten:** Das Paar tanzt eine Figur ohne Namen, du wählst aus drei Namen – so lernst du, Figuren beim Zuschauen zu erkennen
+- **Teilen mit QR-Code:** Tanzfolgen und Übungsaufgaben als Link oder QR-Code (auch als Bild zum Ausdrucken), ohne fremden Dienst
 - **Profi-Lernmodus:** Stopp nach jedem Schritt, belasteter Fuß und nächster Schritt am Boden markiert, Zählzeit wird angesagt
 - **Turniermodus:** Tanzrichtung, Ausrichtung, Ecken und Raumaufteilung auf der Fläche
 - **Figuren-Qualitätsprüfung:** meldet Fehler bei Startfuß, Endfuß, Gewichtswechsel, Takt und Anschlüssen – für alle Figuren auf Knopfdruck und für die gerade bearbeitete Figur direkt im Editor

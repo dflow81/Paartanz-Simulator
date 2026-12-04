@@ -1,5 +1,17 @@
 # Änderungsprotokoll
 
+## 2026-12-04 (2): Fortschritt, Figuren-Quiz, QR-Code, mehr Tänze zum Einstieg
+
+- **Fortschritt:** Im Dialog „Tanzen lernen“ zeigt „📊 Dein Fortschritt“ je Tanz, wie viele Figuren der Kursfolgen schon gelernt (◐) und sicher (✔, kommt erst in zwei Wochen oder später wieder) sind, dazu die geübten Übergänge. Eine Figur antippen startet den Lernmodus.
+- **Quiz „❓ Figur erraten“:** Das Paar tanzt eine Figur des gewählten Tanzes ohne Namen. Ablauf, Figurenname, Erklärung und Figurenkarte sind verdeckt. Drei Namen stehen zur Wahl; danach folgen die Auflösung mit Stufe, Haltung und Drehung, der Spielstand und „🎓 Lernen“.
+- **Anschluss-Trainer in Cha-Cha-Cha und Rumba:** Auch hier gibt es jetzt eine echte Frage. Der falsche Anschluss scheitert an der Haltung (zum Beispiel aus dem Fächer nur mit einer Fächer-Figur weiter). Die Frage nennt, worauf zu achten ist: freier Fuß oder Haltung.
+- **Tanzen lernen für mehr Tänze:** Unter „Weitere Tänze“ stehen Cha-Cha-Cha, Rumba, Jive, Wiener Walzer, Tango, Samba, Salsa und Paso Doble mit ihrer ersten Kursfolge.
+- **Teilen mit QR-Code:** „Link zum Teilen“ (Tanzfolge) und 🔗 (Übungsaufgabe) öffnen ein Fenster mit dem kopierten Link und einem QR-Code. Der Code lässt sich als Bild speichern (zum Ausdrucken im Kurs). Auf dem Handy gibt es „📤 Teilen …“. Der QR-Code entsteht im Browser (`js/qr.js`), ohne fremden Dienst.
+- **Sicherung mit Wiederholungsplan:** „Exportieren“ nimmt den Wiederholungsplan mit, „Importieren“ führt ihn mit dem vorhandenen zusammen (je Übung gilt der zuletzt geübte Stand).
+- **Suche:** Tänze sind jetzt auch Treffer („viennese“, „chacha“) und stellen den Tanzfilter um. Im leeren Suchfeld stehen die zuletzt gewählten Treffer.
+- **Behoben:** Die Zwei-Figuren-Folge des Anschluss-Trainers zeigte „Beim Neubeginn passt der Anschluss nicht“, obwohl dort nur der Übergang zählt.
+- **Tests:** Datentests für Haltungsfragen, Zusammenführen und Fortschritt des Plans, Quiz, Tänze in der Suche, Einstiegsfolgen und QR-Code (Suchmuster, Taktlinien, Formatinformation); der Kodierer wurde zusätzlich mit einem QR-Leser in allen Größen bis Version 40 geprüft. Browserprüfungen für Fortschritt, Quiz, Teilen-Fenster und Suche.
+
 ## 2026-12-04: Anschluss-Trainer im Walzer, Wiederholungsplan, Suche, Übungsaufgaben per Link
 
 - **Anschluss-Trainer mit echter Frage:** In Tänzen, in denen ein Anschluss am Fuß scheitern kann (zum Beispiel Langsamer Walzer), stehen zwei passende und ein falscher Anschluss zur Wahl. Wer den falschen antippt, erfährt den Grund („Herr beginnt rechts, steht aber schon auf diesem Fuß“), der Knopf wird gesperrt, und man wählt noch einmal. Im Discofox passen wie bisher alle drei.

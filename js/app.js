@@ -24,7 +24,7 @@ function setSource(s){
   lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; schleife=null; clearPrints(); clearDiagram(); herr.reset(); dame.reset(); if(typeof quizZurueck==='function') quizZurueck();
   const figs=allFigs(), warn=new Set(tl.H.concat(tl.D).filter(r=>r.warn).map(r=>r.item));
   $('seqlist').innerHTML=s.items.map((it,i)=>`<div data-i="${i}"><span class="turtle" data-slow="${i}" title="Diese Figur in Zeitlupe tanzen (halbes Tempo)">🐢</span>${i>0&&ueberOk(s.items[i-1],it,figs)?`<span class="ueb" data-ueb="${i}" title="Diesen Übergang üben: „${esc(figs[s.items[i-1].fig].name)}“ → „${esc(figs[it.fig].name)}“">⇄</span>`:''}${i+1}. ${figs[it.fig]?esc(figLabel(figs[it.fig])):'(fehlt)'}${it.rep>1?' ×'+it.rep:''}${warn.has(i)?' <span title="Ein Schritt beginnt mit dem Fuß, auf dem gerade das Gewicht steht.">⚠ falscher Fuß</span>':''}</div>`).join('')
-    +(sp=>sp.ok?'':`<div class="loopbad" title="${esc(sp.gruende.join('; '))}">↻ ⚠ Beim Neubeginn passt der Anschluss nicht (${esc(sp.gruende[0]||'')})</div>`)(schleifePruefen(s.items));
+    +(sp=>sp.ok||s.einmal?'':`<div class="loopbad" title="${esc(sp.gruende.join('; '))}">↻ ⚠ Beim Neubeginn passt der Anschluss nicht (${esc(sp.gruende[0]||'')})</div>`)(schleifePruefen(s.items));
   updBpm(); barPending=true; if(typeof dress==='function') dressed='';
 }
 /* Passt der Übergang zwischen zwei Einträgen einer Folge? (für den Knopf „Diesen Übergang üben“) */
@@ -326,7 +326,8 @@ const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 $('shareBtn').onclick=async()=>{ readSeq(); const f={}; for(const it of seqEdit.items) if(user.figures[it.fig]) f[it.fig]=user.figures[it.fig];
   const url=SHARE_BASE+'#folge='+b64e(JSON.stringify({n:seqEdit.name,b:seqEdit.bpm,i:seqEdit.items.map(it=>[it.fig,it.rep]),f}));
-  try{ await navigator.clipboard.writeText(url); flash($('shareBtn'),'✔ Link kopiert'); }catch(e){ prompt('Link zum Kopieren:',url); } };
+  if(typeof linkZeigen==='function') linkZeigen(url,'Tanzfolge „'+seqEdit.name+'“ teilen',$('shareBtn'));
+  else try{ await navigator.clipboard.writeText(url); flash($('shareBtn'),'✔ Link kopiert'); }catch(e){ prompt('Link zum Kopieren:',url); } };
 /* Beim Öffnen eines geteilten Links: Folge übernehmen und gleich abspielen */
 /* Folge aus einem Link ({n,b,i:[[fig,rep]],f:{eigene Figuren}}) wie einen Import prüfen und übernehmen; code: Linktext für einen festen Schlüssel.
    Gibt den Schlüssel der Folge zurück oder null (dann steht der Grund in folgeAusLink.fehler). */
@@ -350,7 +351,7 @@ function importShared(){
 
 /* ================= Export / Import ================= */
 $('exportBtn').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'tanzsimulator',version:2,figures:user.figures,seqs:user.seqs},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'tanzsimulator',version:2,figures:user.figures,seqs:user.seqs,...(typeof wdhLesen==='function'?{wdh:wdhLesen()}:{})},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='meine-tanzfolgen.json'; a.click(); URL.revokeObjectURL(a.href);
 };
 $('importBtn').onclick=()=>$('importFile').click();
@@ -359,8 +360,9 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return;
   if(!d||!d.figures||!d.seqs){ alert('Die Datei konnte nicht gelesen werden (keine Datei aus „Exportieren“).'); e.target.value=''; return; }
   const p=importPruefen(d), nf=Object.keys(p.figures).length, ns=Object.keys(p.seqs).length, rest=p.fehler.length+p.warnungen.length;
   Object.assign(user.figures,p.figures); Object.assign(user.seqs,p.seqs); if(!saveStore()) speicherMeldung('Der Import');
+  let nw=0; if(d.wdh&&typeof d.wdh==='object'&&typeof wdhLesen==='function'){ const neu=wdhPruefen(d.wdh); nw=Object.keys(neu).length; if(nw) wdhSchreiben(wdhZusammen(wdhLesen(),neu)); }   // Wiederholungsplan aus der Sicherung
   fillDance(); fillSource(); fillSeqSel(); fillFigSel();
-  alert(`Importiert: ${nf} Figuren, ${ns} Tanzfolgen.`+(rest?`\n\nNicht oder nur teilweise übernommen (${rest}):\n`+p.fehler.concat(p.warnungen).slice(0,12).join('\n')+(rest>12?'\n…':''):''));
+  alert(`Importiert: ${nf} Figuren, ${ns} Tanzfolgen${nw?`, ${nw} Einträge im Wiederholungsplan`:''}.`+(rest?`\n\nNicht oder nur teilweise übernommen (${rest}):\n`+p.fehler.concat(p.warnungen).slice(0,12).join('\n')+(rest>12?'\n…':''):''));
   e.target.value=''; };
 function flash(btn,txt){ if(btn.dataset.text===undefined) btn.dataset.text=btn.textContent; btn.textContent=txt; clearTimeout(btn._flash);   // ursprünglichen Text merken, auch bei schnellen Wiederholungen
   btn._flash=setTimeout(()=>{ btn.textContent=btn.dataset.text; delete btn.dataset.text; },1200); }

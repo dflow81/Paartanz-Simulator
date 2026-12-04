@@ -155,18 +155,25 @@ table.tech{font-size:10.5px;margin-top:2px} table.tech th,table.tech td{padding:
 .beleg-technik{border-color:#4caf50}.beleg-quelle{border-color:#e0a030}.beleg-abgeleitet{border-color:#888}
 table.tech td.q{font-weight:600;color:#7fd67f}
 /* Einstieg in den Lernmodus (js/lernen.js) */
-.lernstart button{background:#2f6b4f;font-size:15px} .lernstart #weiterBtn{background:#4b6bfb} .lernstart #wdhBtn{background:#8a5a12}
+.lernstart button{background:#2f6b4f;font-size:15px} .lernstart #weiterBtn{background:#4b6bfb} .lernstart #wdhBtn{background:#8a5a12} .lernstart #fquizBtn{background:#3a3f55}
 #einstieg .ewdh{border-top:1px solid #333;padding:10px 0 4px;margin-top:8px} #einstieg .ewdh b{font-size:16px} #einstieg .ewdh small{display:block;color:#aaa;margin:2px 0 6px}
 #einstieg .ewdh button{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 10px;font-size:14px;background:#3a3f55}
-#einstieg,#aufgabe{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
-#einstieg[hidden],#aufgabe[hidden]{display:none}
-#einstieg .ebox,#aufgabe .ebox{width:440px;max-width:100%;max-height:100%;overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.98);border:1px solid #2f6b4f;border-radius:12px;padding:12px 14px;box-shadow:0 6px 28px #000a}
-#einstieg .lhead,#aufgabe .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
-#einstieg .einfo,#aufgabe .einfo{color:#bbb;font-size:13px;margin:8px 0}
+#einstieg,#aufgabe,#linkBox{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#einstieg[hidden],#aufgabe[hidden],#linkBox[hidden]{display:none}
+#einstieg .ebox,#aufgabe .ebox,#linkBox .ebox{width:440px;max-width:100%;max-height:100%;overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.98);border:1px solid #2f6b4f;border-radius:12px;padding:12px 14px;box-shadow:0 6px 28px #000a}
+#einstieg .lhead,#aufgabe .lhead,#linkBox .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
+#einstieg .einfo,#aufgabe .einfo,#linkBox .einfo{color:#bbb;font-size:13px;margin:8px 0}
 #einstieg .etanz{border-top:1px solid #333;padding:10px 0 4px}
 #einstieg .etanz b{font-size:16px} #einstieg .etanz small{display:block;color:#aaa;margin:2px 0 6px}
 #einstieg .etanz button,#einstiegWeiter button{padding:11px 8px;font-size:15px}
 #einstiegWeiter button{width:100%;background:#4b6bfb;margin-top:6px}
+#einstieg .emehr,#einstieg .efort{border-top:1px solid #333;padding:8px 0 4px} #einstieg .emehr>summary,#einstieg .efort>summary{cursor:pointer;font-size:15px;padding:4px 0}
+#einstieg .emz{display:flex;align-items:center;gap:6px;margin:5px 0} #einstieg .emz b{flex:1;font-size:14px;font-weight:normal} #einstieg .emz button{padding:7px 10px;font-size:13px}
+#einstieg .efort small{display:block;color:#aaa;margin:2px 0 6px} #einstieg .eft{margin:6px 0} #einstieg .eft>summary{cursor:pointer;font-size:14px}
+#einstieg .ebar{display:inline-block;position:relative;width:90px;height:8px;background:#333;border-radius:4px;vertical-align:middle;overflow:hidden;margin:0 4px}
+#einstieg .ebar i{position:absolute;left:0;top:0;bottom:0;background:#4b6bfb} #einstieg .ebar i.s{background:#3fae6a}
+#einstieg .efig{display:flex;flex-wrap:wrap;gap:4px} #einstieg .efig button{padding:5px 8px;font-size:12px;background:#2a2e3e;color:#999}
+#einstieg .efig button.gelernt{background:#33406e;color:#ddd} #einstieg .efig button.sicher{background:#2b5a40;color:#fff}
 #learnHinweis{color:#ffb347;font-size:12px;margin-top:4px} #learnHinweis[hidden]{display:none}
 /* Handy im Lernmodus: Menü ausblenden, Lernleiste unten, Zählzeit oben rechts, dazwischen das Paar mit dem Schrittdiagramm */
 @media (max-width:700px){
@@ -178,16 +185,16 @@ table.tech td.q{font-weight:600;color:#7fd67f}
 /* Anschluss-Trainer (js/anschluss.js) */
 .seqlist .ueb{float:right;padding:0 5px;margin-left:2px;color:#9fb4ff;opacity:.55;font-weight:700}
 .seqlist .ueb:hover{opacity:1;background:#4b6bfb44;border-radius:4px}
-#anschluss{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
-#anschluss[hidden]{display:none}
-#anschluss .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#anschluss,#fquiz{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
+#anschluss[hidden],#fquiz[hidden]{display:none}
+#anschluss .lhead,#fquiz .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 #ansText{margin-top:6px} #ansText ul{margin:6px 0;padding-left:18px} #ansText li{margin:3px 0;color:#ccc} #ansText li.gew{color:#fff;background:#4b6bfb33;border-radius:4px;padding:2px 4px}
 #ansKnoepfe{flex-wrap:wrap} #ansKnoepfe button{flex:1 1 auto} #ansKnoepfe .ansOpt{flex:1 1 100%;text-align:left;padding:9px 10px;font-size:14px}
 .ansNicht{color:#ffb3b3;margin-top:4px} .ansHinweis{color:#ffd166;margin-top:4px} #ansText li.falsch{color:#ffb3b3} #ansKnoepfe .ansOpt.aus{opacity:.45;text-decoration:line-through;cursor:default}
-@media (min-width:701px) and (max-width:1250px){ #anschluss{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
+@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
 @media (max-width:700px){
-  body.anschluss #ui{display:none}
-  #anschluss{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
+  body.anschluss #ui,body.fquiz #ui{display:none}
+  #anschluss,#fquiz{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
 }
 
 /* Suche (js/suche.js) */
@@ -201,3 +208,12 @@ table.tech td.q{font-weight:600;color:#7fd67f}
 #aufgabeKnoepfe button{flex:1 1 auto;padding:11px 8px;font-size:15px} .ahinweis{margin:0 0 8px;padding:8px 10px;border-left:3px solid #ffd166;background:#ffd16614;color:#ffe9a8;font-style:italic;white-space:pre-wrap}
 #learn .lhead span{white-space:nowrap}
 @media (max-width:700px){ #sucheListe{max-height:34vh} }
+
+/* Quiz „Welche Figur ist das?“ (js/fquiz.js): Namen verdeckt bis zur Antwort */
+#fquiz{border-color:#c79a2b}
+#fqText{margin-top:6px} #fqKnoepfe{flex-wrap:wrap} #fqKnoepfe .fqOpt{flex:1 1 100%;text-align:left;padding:10px;font-size:15px}
+#fqText .fqJa{color:#7be08f} #fqText .fqNein{color:#ff9a8a} #fqText .fqInfo{color:#bbb;margin-top:4px} #fqText .fqStand{color:#999;font-size:12px;margin-top:4px}
+body.fquizVerdeckt #figname,body.fquizVerdeckt #explain,body.fquizVerdeckt #figInfo,body.fquizVerdeckt #seqlist,body.fquizVerdeckt #tip{visibility:hidden}
+body.fquizVerdeckt #source{color:transparent}
+#linkBox .qrbild{text-align:center;margin:8px 0} #linkBox .qrbild svg{width:min(260px,70vw);height:auto;border-radius:6px}
+#linkFeld{width:100%;box-sizing:border-box;margin:4px 0 8px;font-size:12px} #linkKnoepfe{flex-wrap:wrap} #linkKnoepfe button{flex:1 1 auto}

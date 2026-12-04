@@ -281,6 +281,50 @@ test('Heben und Senken: Walzer-Grundschritt (am Ende von 1, hebt auf 2, senkt am
 test('Heben und Senken: Slowfox-Federschritt (S hebt am Ende, Q oben, letztes Q senkt)',()=>{ const t=R(`technikVon(BUILTIN.b_sf_feder.steps,styleOf('Slowfox')).map(x=>x.heben+'/'+x.senken)`); return t.join()==='am Ende/–,oben/–,oben/am Ende'||t.join(); });
 test('Ausrichtung im Katalog: Walzer-Grundschritt beginnt in Tanzrichtung',()=>R(`technikFigur(BUILTIN.b_w_box,'b_w_box').H[0].ausrichtung`)==='LOD'||'falsch');
 
+/* ---------- Anschluss-Trainer in Latein, Sicherung, Fortschritt, Quiz, Suche nach Tänzen, QR-Code ---------- */
+test('Anschluss-Trainer im Cha-Cha und in der Rumba: echte Frage, die falsche Antwort scheitert an der Haltung',()=>{ const bad=[];
+  for(const [a,b] of [['b_c_gs','b_c_ny'],['b_r_fan','b_r_hockey'],['b_c_fan','b_c_hockey']]){ const w=R(`anschlussWahl('${a}','${b}')`); if(!w){ bad.push(a+' → '+b+': keine Wahl'); continue; }
+    const f=w.optionen.filter(o=>o.falsch);
+    if(!w.frage||w.frageArt!=='haltung'||w.optionen.length!==3||f.length!==1) bad.push(a+' → '+b+': keine Haltungsfrage ('+w.optionen.length+' Optionen, '+f.length+' falsch, '+w.frageArt+')');
+    else if(R(`uebergang(figMeta(BUILTIN['${a}'],'${a}'),figMeta(BUILTIN['${f[0].id}'],'${f[0].id}')).ok`)) bad.push(a+': '+f[0].name+' passt doch'); }
+  return liste(bad); });
+test('Anschluss-Trainer im Walzer fragt weiter nach dem Fuß',()=>R(`anschlussWahl('b_w_box','b_w_vw').frageArt`)==='fuss'||'falsche Art');
+test('Wiederholungsplan zusammenführen: je Übung gilt der zuletzt geübte Stand',()=>{ const r=R(`(()=>{ const a={x:{box:1,zuletzt:5},y:{box:2,zuletzt:9}}, b={x:{box:4,zuletzt:7},y:{box:0,zuletzt:3},z:{box:0,zuletzt:1}};
+  const m=wdhZusammen(a,b); return [m.x.box,m.y.box,!!m.z,a.x.box].join(','); })()`); return r==='4,2,true,1'||r; });
+test('Fortschritt: gelernte und sichere Kursfiguren je Tanz, beide Rollen zählen einmal',()=>{ const r=R(`(()=>{ const p={}, t=Date.UTC(2026,0,10);
+  wdhEintragen(p,{art:'fig',fig:'b_d_gs',role:'H'},true,t); wdhEintragen(p,{art:'fig',fig:'b_d_gs',role:'D'},true,t); p['f|b_d_gs|D'].box=3;
+  wdhEintragen(p,{art:'fig',fig:'b_d_solo',role:'H'},true,t); wdhEintragen(p,{art:'ueb',a:'b_d_gs',b:'b_d_solo'},true,t); wdhEintragen(p,{art:'fig',fig:'b_w_box',role:'H'},true,t);
+  const f=wdhFortschritt(p,BUILTIN,DEFAULT_SEQS,t), d=f.find(x=>x.tanz==='Discofox'), w=f.find(x=>x.tanz==='Langsamer Walzer');
+  return [f.length,f[0].tanz,d.gelernt,d.sicher,d.uebergaenge,d.gesamt>10,d.figuren.find(x=>x.id==='b_d_gs').box,d.figuren.find(x=>x.id==='b_d_korb').box,w.gelernt].join(','); })()`);
+  return r==='2,Discofox,2,1,1,true,3,-1,1'||r; });
+test('Quiz: drei verschiedene Namen aus demselben Tanz, die gesuchte Figur ist dabei',()=>{ const bad=[];
+  for(const d of ['Discofox','Langsamer Walzer','Cha-Cha-Cha','Rumba','Jive','Wiener Walzer','Tango','Samba','Salsa','Paso Doble','Slowfox','Quickstep'])
+    for(let i=0;i<20;i++){ const r=R(`(()=>{ const r=quizRunde(${JSON.stringify(d)}); if(!r) return 'keine Runde';
+      const k=r.optionen.map(id=>BUILTIN[id].name.replace(/ *[(].*?[)]/g,'').trim());
+      return r.optionen.length===3&&r.optionen.includes(r.fig)&&new Set(k).size===3&&r.optionen.every(id=>BUILTIN[id].dance===${JSON.stringify(d)})||k.join('|'); })()`);
+      if(r!==true){ bad.push(d+': '+r); break; } }
+  return liste(bad); });
+test('Quiz: dieselbe Figur kommt nicht zweimal hintereinander',()=>R(`(()=>{ for(let i=0;i<30;i++){ const r=quizRunde('Discofox',{ausser:'b_d_gs'}); if(r.fig==='b_d_gs') return false; } return true; })()`)||'doppelt');
+test('Suche findet Tänze: „viennese“ → Wiener Walzer, „chacha“ → Cha-Cha-Cha',()=>{ const a=R(`figurSuche('viennese')[0]`), b=R(`figurSuche('chacha')[0]`);
+  return a.art==='tanz'&&a.name==='Wiener Walzer'&&b.art==='tanz'&&b.name==='Cha-Cha-Cha'||JSON.stringify([a,b]); });
+test('Einstieg: jede Einstiegsfolge gibt es und sie ist vom gleichen Tanz',()=>{ const src=fs.readFileSync(path.join(ROOT,'js/lernen.js'),'utf8');
+  const e=[...src.slice(src.indexOf('const EINSTIEG='),src.indexOf('];',src.indexOf('const EINSTIEG='))).matchAll(/tanz:'([^']+)',quelle:'seq:([\w]+)'/g)];
+  const bad=e.filter(([,t,k])=>R(`!DEFAULT_SEQS['${k}']||DEFAULT_SEQS['${k}'].items.some(i=>BUILTIN[i.fig].dance!=='${t}')`)).map(([,t,k])=>t+' '+k);
+  return e.length>=10&&!bad.length||(e.length+' Einträge; '+bad.join(', ')); });
+{ const q={TextEncoder,Math,String,Array,Infinity}; vm.createContext(q); vm.runInContext(fs.readFileSync(path.join(ROOT,'js/qr.js'),'utf8'),q,{filename:'js/qr.js'});
+  const Q=code=>vm.runInContext(code,q);
+  test('QR-Code: Größe passt zur Textlänge, zu lange Texte werden abgelehnt',()=>{ const n=Q(`[qrMatrix('Hallo').length,qrMatrix('x'.repeat(2900)).length,qrMatrix('x'.repeat(3000))]`);
+    return n[0]===21&&n[1]===177&&n[2]===null||JSON.stringify(n); });
+  test('QR-Code: Suchmuster, Taktlinien und beide Kopien der Formatinformation stimmen',()=>{ const bad=[];
+    for(const L of [5,60,300,1200]){ const r=Q(`(()=>{ const m=qrMatrix('a'.repeat(${L})), n=m.length, f=[];
+      const finder=(x,y)=>{ for(let d=0;d<7;d++) for(let e=0;e<7;e++){ const r=Math.max(Math.abs(d-3),Math.abs(e-3)); if(m[y+e][x+d]!==(r!==2)) return false; } return true; };
+      if(!finder(0,0)||!finder(n-7,0)||!finder(0,n-7)) f.push('Suchmuster');
+      for(let i=8;i<n-8;i++) if(m[6][i]!==(i%2===0)||m[i][6]!==(i%2===0)) { f.push('Takt'); break; }
+      const a=[], b=[]; for(let i=0;i<=5;i++) a.push(m[i][8]); a.push(m[7][8],m[8][8],m[8][7]); for(let i=9;i<15;i++) a.push(m[8][14-i]);
+      for(let i=0;i<8;i++) b.push(m[8][n-1-i]); for(let i=8;i<15;i++) b.push(m[n-15+i][8]);
+      if(a.join()!==b.join()) f.push('Format'); if(!m[n-8][8]) f.push('dunkles Modul'); return f.join(','); })()`); if(r) bad.push(L+': '+r); }
+    return liste(bad); }); }
+
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);
 for(const f of fehler) console.log('  ✖ '+f);

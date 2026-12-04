@@ -25,7 +25,9 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/anschluss.js` | Anschluss-Trainer („⇄“ im Ablauf) | ja |
 | `js/wiederholen.js` | Wiederholungsplan („🔁 Wiederholen“) | ja |
 | `js/suche.js` | Suchfeld für Figuren und Folgen | ja |
-| `js/aufgabe.js` | Übungsaufgaben per Link (`#aufgabe=`) | ja |
+| `js/qr.js` | QR-Code-Kodierer (Byte-Modus, Fehlerkorrektur M/L, Version 1–40) | ja |
+| `js/aufgabe.js` | Übungsaufgaben per Link (`#aufgabe=`), Teilen-Fenster mit QR-Code | ja |
+| `js/fquiz.js` | Quiz „❓ Figur erraten“ | ja |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -113,13 +115,19 @@ Vor jedem Hochladen die `?v=`-Nummer in `tanzsimulator.html` erhöhen.
 
 `js/anschluss.js` führt durch die drei Phasen zeigen → wählen → üben. Er spielt eine eigene Zwei-Figuren-Folge. Zum Üben setzt er die globale `schleife={a,b,runde}` in `js/app.js`: Die Wiedergabe springt bei Schlag `b` zurück nach `a` und ruft `runde()` auf, die das Tempo um 10 % erhöht. `setSource()` setzt `schleife` zurück. `anschlussEnde(true)` stellt die gesicherten Einstellungen und die ursprüngliche Folge wieder her. Ein Wechsel von Tanz oder Folge und der Lernmodus beenden den Trainer, ohne die alte Folge zurückzuholen.
 
-Scheitern im Tanz Anschlüsse am Fuß (Walzer, Latein), stellt `anschlussWahl` eine echte Frage (`frage:true`): B, ein weiterer passender und ein falscher Anschluss (`falsch:true`, Text mit Grund). Eine falsche Wahl wird erklärt und gesperrt; `ans.fehler` zählt die Fehlversuche (für den Wiederholungsplan).
+Scheitern im Tanz Anschlüsse am Fuß (Walzer, Samba) oder an der Haltung (Fächer, Seitenposition, Promenade im Standard – Cha-Cha, Rumba), stellt `anschlussWahl` eine echte Frage (`frageArt:'fuss'|'haltung'`; der Fuß hat Vorrang) (`frage:true`): B, ein weiterer passender und ein falscher Anschluss (`falsch:true`, Text mit Grund). Eine falsche Wahl wird erklärt und gesperrt; `ans.fehler` zählt die Fehlversuche (für den Wiederholungsplan).
 
 ## Wiederholungsplan
 
 Logik in `js/figurdaten.js` (ohne Fenster testbar): `wdhEintragen(plan, daten, ok, jetzt)`, `wdhPruefen`, `wdhFaellig`, `wdhNaechster`, Abstände `WDH_TAGE` = 1, 3, 7, 14, 30, 60 Tage. Neu: morgen; Erfolg: eine Stufe weiter; Fehler: zurück auf einen Tag; vor dem Termin geübt: Abstand bleibt. Einträge `{art:'fig', fig, role}` und `{art:'ueb', a, b}` mit `box`, `faellig`, `zuletzt`, `n` stehen in `localStorage` unter `tanzsim_wdh` (`{v:1, e:{…}}`); ungültige Einträge werden beim Lesen verworfen.
 
 `js/wiederholen.js` trägt ein: im Lernmodus beim Abschluss der letzten Stufe einer Figur (`ok`, wenn währenddessen keine Stufe zurück), im Anschluss-Trainer bei „Fertig“ (`ok` ohne Fehlversuch). Wiederholt wird eine Figur ab Stufe 3, ein Übergang über `anschlussFuer(a, b, titel)`.
+
+Fortschritt: `wdhFortschritt(plan, figs, seqs)` fasst je Tanz die Figuren der Kursfolgen (`k_…`) zusammen (gelernt = im Plan, sicher = Stufe ≥ `WDH_SICHER` = 3, also ≥ 14 Tage). Angezeigt in „📊 Dein Fortschritt“ im Einstieg (`fortschrittZeigen` in `js/lernen.js`). Export und Import nehmen den Plan mit (`wdh`), `wdhZusammen(alt, neu)` behält je Übung den zuletzt geübten Stand.
+
+## Quiz „Figur erraten“
+
+`quizRunde(tanz, {figs, seqs, zufall, ausser})` in `js/figurdaten.js`: eine Figur aus den eingebauten Folgen des Tanzes (zu wenige: alle bis Silber) und zwei Falschantworten mit anderem Kurznamen und anderem Schrittbild. `js/fquiz.js` spielt sie als Ein-Figur-Folge (`einmal:true`, kein Hinweis zum Neubeginn) in Schleife; `body.fquizVerdeckt` blendet bis zur Antwort Ablauf, Figurenname, Erklärung und Figurenkarte aus. `quelleStarten` und `anschlussStart` beenden das Quiz.
 
 ## Suche
 
@@ -129,6 +137,8 @@ Logik in `js/figurdaten.js` (ohne Fenster testbar): `wdhEintragen(plan, daten, o
 
 `js/aufgabe.js`: Link `…#aufgabe=<Base64 von JSON>`. Lernmodus: `{v:1, t:'lern', k:'seq:…'|'fig:…' oder e:{n,b,i,f}, i, s, r, h}`; Übergang: `{v:1, t:'ueb', a, b, f, h}`. Eingebaute, unveränderte Folgen und Figuren werden als Schlüssel übergeben, eigene eingebettet und über `folgeAusLink()` (`js/app.js`, auch für `#folge=`) wie ein Import geprüft. `aufgabeLesen(code)` prüft alles und liefert die Aufgabe oder `{fehler}`; der Hinweis ist auf 300 Zeichen begrenzt und wird nur als Text angezeigt.
 
+
+Teilen-Fenster: `linkZeigen(url, titel, knopf)` kopiert den Link, zeigt ihn mit QR-Code (`qrSvg` aus `js/qr.js`), bietet „QR-Code als Bild“ (PNG über Canvas) und auf dem Handy `navigator.share`. Genutzt von 🔗 (Aufgabe) und „Link zum Teilen“ (Tanzfolge). Ab etwa 2900 Zeichen gibt es keinen QR-Code, nur den Link.
 ## Speichern
 
 `saveStore()` in `js/speicher.js` gibt `true` oder `false` zurück. Bei einem Schreibfehler steht der Grund in `speicherFehler` (Speicher voll oder gesperrt), und `speicherMeldung()` erklärt, dass die Änderung bis zum Schließen erhalten bleibt und sich exportieren lässt. „Gespeichert“ erscheint nur nach erfolgreichem Schreiben.

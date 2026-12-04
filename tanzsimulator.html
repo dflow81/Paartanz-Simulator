@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1b1d24">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="tanzsimulator.css?v=2612041000">
+<link rel="stylesheet" href="tanzsimulator.css?v=2612041400">
 </head>
 <body>
 <div id="ui">
@@ -23,7 +23,7 @@
 
   <!-- ABSPIELEN -->
   <div class="panel on" id="p-play">
-    <div class="row lernstart"><button id="einstiegBtn" title="Discofox oder Langsamer Walzer von Anfang an lernen, Schritt für Schritt">🎓 Tanzen lernen</button><button id="weiterBtn" hidden></button><button id="wdhBtn" hidden></button></div>
+    <div class="row lernstart"><button id="einstiegBtn" title="Einen Tanz von Anfang an lernen, Schritt für Schritt – Discofox, Langsamer Walzer und weitere">🎓 Tanzen lernen</button><button id="weiterBtn" hidden></button><button id="wdhBtn" hidden></button><button id="fquizBtn" class="sec" title="Quiz: Das Paar tanzt eine Figur ohne Namen – du wählst, welche es ist. Für den gewählten Tanz.">❓ Figur erraten</button></div>
     <label>Was soll getanzt werden?</label>
     <div class="row" style="margin-top:0"><select id="source" style="flex:1;min-width:0"></select><button id="favBtn" class="mini sec" title="Als Favorit merken – Favoriten stehen in der Liste ganz oben">☆</button><button id="randBtn" class="mini sec" title="Zufallsfolge: stellt aus den Figuren dieses Tanzes (bis zur gewählten Stufe) eine gültige Folge zusammen – Einstellungen unter „Tanzfolgen“">🎲</button></div>
     <div class="suche"><input id="suche" type="search" placeholder="🔍 Figur suchen – auch „Natural Turn“, „Fan“ …" autocomplete="off" aria-label="Figur oder Folge suchen" aria-controls="sucheListe"><div id="sucheListe" role="listbox" hidden></div></div>
@@ -127,7 +127,7 @@
 
   <!-- TANZFOLGEN -->
   <div class="panel" id="p-seq">
-    <details class="help"><summary>ℹ So geht’s</summary><div class="info">Eine Tanzfolge ist eine Kette von Figuren, z.&nbsp;B. so, wie du sie in der Tanzschule gelernt hast. Jede Figur muss mit dem Fuß beginnen, der gerade frei ist: ⚠ zeigt, wo das nicht passt – auch in der Auswahlliste. Zum Umsortieren die Zeile am Griff ⠿ ziehen. „Link zum Teilen“ kopiert eine Adresse, die genau diese Tanzfolge enthält (mit deinen eigenen Figuren darin) – der Tanzpartner öffnet sie einfach im Browser. „Exportieren“ speichert alle eigenen Figuren und Tanzfolgen als Datei.</div></details>
+    <details class="help"><summary>ℹ So geht’s</summary><div class="info">Eine Tanzfolge ist eine Kette von Figuren, z.&nbsp;B. so, wie du sie in der Tanzschule gelernt hast. Jede Figur muss mit dem Fuß beginnen, der gerade frei ist: ⚠ zeigt, wo das nicht passt – auch in der Auswahlliste. Zum Umsortieren die Zeile am Griff ⠿ ziehen. „Link zum Teilen“ kopiert eine Adresse, die genau diese Tanzfolge enthält (mit deinen eigenen Figuren darin) – der Tanzpartner öffnet sie einfach im Browser. „Exportieren“ speichert alle eigenen Figuren und Tanzfolgen und deinen Wiederholungsplan als Datei – so nimmst du alles auf ein anderes Gerät mit.</div></details>
     <details class="gen" name="gen">
       <summary>🎲 Folge automatisch erstellen</summary>
       <div class="row" style="margin-top:6px">
@@ -224,6 +224,7 @@
     <div class="lhead"><b id="einstiegTitel">🎓 Tanzen lernen</b><button id="einstiegZu" class="mini sec" title="Schließen">✕</button></div>
     <div id="einstiegWeiter"></div>
     <div id="einstiegWdh"></div>
+    <div id="einstiegFortschritt"></div>
     <div class="einfo">Wähle Tanz und Rolle – der erste Schritt erscheint sofort. Du übst in fünf Stufen: erst Schritt für Schritt allein, dann langsam zu zweit, dann im Tempo.</div>
     <div id="einstiegTaenze"></div>
     <div class="row"><button id="einstiegNur" class="sec">Nur zuschauen</button></div>
@@ -253,6 +254,21 @@
   <div class="lhead"><b id="ansTitel"></b><span style="white-space:nowrap"><button id="ansTeilen" class="mini sec" title="Diesen Übergang als Übungsaufgabe teilen: Link kopieren">🔗</button> <button id="ansZu" class="mini sec" title="Anschluss-Trainer beenden">✕</button></span></div>
   <div id="ansText"></div>
   <div class="row" id="ansKnoepfe"></div>
+</div>
+
+<!-- Link teilen mit QR-Code (js/aufgabe.js, js/qr.js) -->
+<div id="linkBox" hidden role="dialog" aria-modal="true" aria-labelledby="linkTitel">
+  <div class="ebox">
+    <div class="lhead"><b id="linkTitel"></b><button id="linkZu" class="mini sec" title="Schließen">✕</button></div>
+    <div id="linkText"></div>
+    <div class="row" id="linkKnoepfe"></div>
+  </div>
+</div>
+<!-- Quiz „Welche Figur ist das?“ (js/fquiz.js) -->
+<div id="fquiz" hidden>
+  <div class="lhead"><b id="fqTitel"></b><button id="fqZu" class="mini sec" title="Quiz beenden">✕</button></div>
+  <div id="fqText"></div>
+  <div class="row" id="fqKnoepfe"></div>
 </div>
 
 <!-- Tanzlehrer-Ansicht -->
@@ -300,43 +316,45 @@
   <span class="dot" style="background:#ff4d6d"></span>Dame &nbsp;|&nbsp; Maus: drehen / zoomen</div>
 
 <!-- Figuren-Bibliothek und Schritt-Engine (normale Skripte, damit die Seite auch direkt von der Festplatte läuft) -->
-<script src="js/basis.js?v=2612041000"></script>
-<script src="figuren/standard.js?v=2612041000"></script>
-<script src="figuren/latein.js?v=2612041000"></script>
-<script src="figuren/gesellschaft.js?v=2612041000"></script>
-<script src="figuren/karibik.js?v=2612041000"></script>
-<script src="figuren/weitere.js?v=2612041000"></script>
-<script src="figuren/mehr.js?v=2612041000"></script>
-<script src="figuren/wtp.js?v=2612041000"></script>
-<script src="figuren/neu.js?v=2612041000"></script>
-<script src="figuren/kurs.js?v=2612041000"></script>
-<script src="figuren/profi.js?v=2612041000"></script>
-<script src="figuren/belegt.js?v=2612041000"></script>
-<script src="figuren/folgen.js?v=2612041000"></script>
-<script src="figuren/info.js?v=2612041000"></script>
-<script src="figuren/lehrplan.js?v=2612041000"></script>
-<script src="figuren/quellen.js?v=2612041000"></script>
-<script src="figuren/annemarie.js?v=2612041000"></script>
-<script src="figuren/kreistanz.js?v=2612041000"></script>
-<script src="figuren/arme.js?v=2612041000"></script>
-<script src="figuren/syllabus.js?v=2612041000"></script>
-<script src="figuren/aliase.js?v=2612041000"></script>
-<script src="js/speicher.js?v=2612041000"></script>
-<script src="js/engine.js?v=2612041000"></script>
-<script src="js/figurdaten.js?v=2612041000"></script>
-<script src="js/technik.js?v=2612041000"></script>
-<script src="lib/three.js?v=2612041000"></script>
-<script src="lib/OrbitControls.js?v=2612041000"></script>
-<script src="lib/Reflector.js?v=2612041000"></script>
-<script src="js/szene.js?v=2612041000"></script>
-<script src="js/app.js?v=2612041000"></script>
-<script src="js/lernen.js?v=2612041000"></script>
-<script src="js/anschluss.js?v=2612041000"></script>
-<script src="js/wiederholen.js?v=2612041000"></script>
-<script src="js/suche.js?v=2612041000"></script>
-<script src="js/aufgabe.js?v=2612041000"></script>
-<script src="js/profi.js?v=2612041000"></script>
-<script src="js/stream.js?v=2612041000"></script>
-<script src="js/editor.js?v=2612041000"></script>
+<script src="js/basis.js?v=2612041400"></script>
+<script src="figuren/standard.js?v=2612041400"></script>
+<script src="figuren/latein.js?v=2612041400"></script>
+<script src="figuren/gesellschaft.js?v=2612041400"></script>
+<script src="figuren/karibik.js?v=2612041400"></script>
+<script src="figuren/weitere.js?v=2612041400"></script>
+<script src="figuren/mehr.js?v=2612041400"></script>
+<script src="figuren/wtp.js?v=2612041400"></script>
+<script src="figuren/neu.js?v=2612041400"></script>
+<script src="figuren/kurs.js?v=2612041400"></script>
+<script src="figuren/profi.js?v=2612041400"></script>
+<script src="figuren/belegt.js?v=2612041400"></script>
+<script src="figuren/folgen.js?v=2612041400"></script>
+<script src="figuren/info.js?v=2612041400"></script>
+<script src="figuren/lehrplan.js?v=2612041400"></script>
+<script src="figuren/quellen.js?v=2612041400"></script>
+<script src="figuren/annemarie.js?v=2612041400"></script>
+<script src="figuren/kreistanz.js?v=2612041400"></script>
+<script src="figuren/arme.js?v=2612041400"></script>
+<script src="figuren/syllabus.js?v=2612041400"></script>
+<script src="figuren/aliase.js?v=2612041400"></script>
+<script src="js/speicher.js?v=2612041400"></script>
+<script src="js/engine.js?v=2612041400"></script>
+<script src="js/figurdaten.js?v=2612041400"></script>
+<script src="js/technik.js?v=2612041400"></script>
+<script src="lib/three.js?v=2612041400"></script>
+<script src="lib/OrbitControls.js?v=2612041400"></script>
+<script src="lib/Reflector.js?v=2612041400"></script>
+<script src="js/szene.js?v=2612041400"></script>
+<script src="js/app.js?v=2612041400"></script>
+<script src="js/lernen.js?v=2612041400"></script>
+<script src="js/anschluss.js?v=2612041400"></script>
+<script src="js/wiederholen.js?v=2612041400"></script>
+<script src="js/suche.js?v=2612041400"></script>
+<script src="js/qr.js?v=2612041400"></script>
+<script src="js/aufgabe.js?v=2612041400"></script>
+<script src="js/fquiz.js?v=2612041400"></script>
+<script src="js/profi.js?v=2612041400"></script>
+<script src="js/stream.js?v=2612041400"></script>
+<script src="js/editor.js?v=2612041400"></script>
 </body>
 </html>

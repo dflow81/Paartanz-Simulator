@@ -62,7 +62,11 @@ setInterval(()=>{ if(!lern||!LERN[lern.stage].step) return;
    im Browser gespeichert; „Weiterüben“ führt nach dem Neuladen genau dorthin zurück. Ungültige oder nicht mehr vorhandene Einträge
    werden verworfen, ohne den Start zu stören. */
 const LERN_KEY='tanzsim_lernen';
-const EINSTIEG=[{tanz:'Discofox',quelle:'seq:k_disco1'},{tanz:'Langsamer Walzer',quelle:'seq:k_walzer1'}];
+const EINSTIEG=[{tanz:'Discofox',quelle:'seq:k_disco1'},{tanz:'Langsamer Walzer',quelle:'seq:k_walzer1'},
+  // unter „Weitere Tänze“: jeweils die erste Kursfolge
+  {tanz:'Cha-Cha-Cha',quelle:'seq:k_chacha1',mehr:1},{tanz:'Rumba',quelle:'seq:k_rumba1',mehr:1},{tanz:'Jive',quelle:'seq:k_jive1',mehr:1},
+  {tanz:'Wiener Walzer',quelle:'seq:k_wwalzer1',mehr:1},{tanz:'Tango',quelle:'seq:k_tango1',mehr:1},{tanz:'Samba',quelle:'seq:k_samba_e',mehr:1},
+  {tanz:'Salsa',quelle:'seq:k_salsa_e',mehr:1},{tanz:'Paso Doble',quelle:'seq:k_paso_e',mehr:1}];
 /* Gespeicherten Lernstand lesen und prüfen; null, wenn keiner da ist oder er nicht mehr passt */
 function lernStandLesen(){
   let s=null; try{ s=JSON.parse(localStorage.getItem(LERN_KEY)); }catch(e){ s=null; }
@@ -81,6 +85,7 @@ const lernStandText=s=>{ const F=allFigs()[s.q.items[s.item].fig];
 /* Eine Folge oder Figur per Schlüssel spielen; der Tanzfilter wird bei Bedarf auf ihren Tanz gestellt */
 function quelleStarten(key){
   const q=sourceFromKey(key); if(!q) return false;
+  if(typeof fq!=='undefined'&&fq) fquizEnde(false);
   const F=allFigs()[q.items[0].fig];
   if(F&&!inDance(F.dance)){ $('danceSel').value=F.dance; if($('danceSel').value!==F.dance) $('danceSel').value=ALL; user.dance=curDance(); saveStore(); applyDance(false); }
   fillSource(key); setSource(q); remember(key); return true;
@@ -105,13 +110,27 @@ function weiterZeigen(){
 function einstiegAuf(){
   if(lern) lernEnd();
   const figs=allFigs();
-  $('einstiegTaenze').innerHTML=EINSTIEG.map(e=>{ const q=sourceFromKey(e.quelle); if(!q) return '';
+  const rollen=e=>['H','D'].map(r=>`<button data-tanz="${esc(e.tanz)}" data-role="${r}">${e.mehr?'':'Ich tanze '}${r==='H'?'Herr':'Dame'}</button>`).join('');
+  const da=EINSTIEG.filter(e=>sourceFromKey(e.quelle));
+  $('einstiegTaenze').innerHTML=da.filter(e=>!e.mehr).map(e=>{ const q=sourceFromKey(e.quelle);
     const namen=[...new Set(q.items.map(i=>figs[i.fig]&&figs[i.fig].name.replace(/\s*\(.*?\)/g,'')).filter(Boolean))].slice(0,4).join(', ');
-    return `<div class="etanz"><b>${esc(e.tanz)}</b><small>${esc(namen)} …</small><div class="row">`+
-      ['H','D'].map(r=>`<button data-tanz="${esc(e.tanz)}" data-role="${r}">Ich tanze ${r==='H'?'Herr':'Dame'}</button>`).join('')+'</div></div>'; }).join('');
+    return `<div class="etanz"><b>${esc(e.tanz)}</b><small>${esc(namen)} …</small><div class="row">${rollen(e)}</div></div>`; }).join('')
+    +(da.some(e=>e.mehr)?`<details class="emehr"><summary>Weitere Tänze (${da.filter(e=>e.mehr).length})</summary>`+da.filter(e=>e.mehr).map(e=>`<div class="emz"><b>${esc(e.tanz)}</b>${rollen(e)}</div>`).join('')+'</details>':'');
   $('einstiegTaenze').querySelectorAll('button').forEach(b=>b.onclick=()=>einstiegLernen(b.dataset.tanz,b.dataset.role));
-  weiterZeigen(); $('einstieg').hidden=false;
+  weiterZeigen(); fortschrittZeigen(); $('einstieg').hidden=false;
   const f=$('einstieg').querySelector('#einstiegWeiterBtn, #einstiegTaenze button'); if(f) f.focus();
+}
+/* Fortschritt je Tanz (aus dem Wiederholungsplan): gelernte und sichere Figuren der Kursfolgen. Eine Figur antippen = sie lernen. */
+function fortschrittZeigen(){
+  const box=$('einstiegFortschritt'); if(typeof wdhLesen!=='function'){ box.innerHTML=''; return; }
+  const f=wdhFortschritt(wdhLesen()); if(!f.length){ box.innerHTML=''; return; }
+  const kurz=n=>n.replace(/\s*\(.*?\)/g,'');
+  box.innerHTML=`<details class="efort"><summary>📊 Dein Fortschritt</summary><small>✔ sicher (kommt erst in zwei Wochen oder später wieder) · ◐ gelernt · ○ noch offen. Antippen zum Üben.</small>`+
+    f.map((t,i)=>`<details class="eft"${i?'':' open'}><summary><b>${esc(t.tanz)}</b> <span class="ebar"><i style="width:${Math.round(100*t.gelernt/Math.max(1,t.gesamt))}%"></i><i class="s" style="width:${Math.round(100*t.sicher/Math.max(1,t.gesamt))}%"></i></span> ${t.gelernt} von ${t.gesamt}</summary>`+
+      `<small>${t.sicher} sicher${t.uebergaenge?` · ${t.uebergaenge} Übergänge geübt`:''}${t.faellig?` · ${t.faellig} heute fällig`:''}</small><div class="efig">`+
+      t.figuren.map(x=>`<button data-fig="${esc(x.id)}" data-box="${x.box}" class="${x.box>=WDH_SICHER?'sicher':x.box>=0?'gelernt':'offen'}" title="${esc(x.name)}">${x.box>=WDH_SICHER?'✔':x.box>=0?'◐':'○'} ${esc(kurz(x.name))}</button>`).join('')+'</div></details>').join('')+'</details>';
+  box.querySelectorAll('button[data-fig]').forEach(b=>b.onclick=()=>{ const k='fig:'+b.dataset.fig; einstiegZu();
+    if(quelleStarten(k)) lernStart({quelle:k,role:look.role||'H',stage:+b.dataset.box>=0?2:0,item:0}); });   // schon gelernt: ab „Zu zweit, langsam“
 }
 function einstiegZu(){ $('einstieg').hidden=true; if(!look.einstieg){ look.einstieg=1; saveLook(); } }
 $('einstiegBtn').onclick=einstiegAuf; $('weiterBtn').onclick=weiterUeben;

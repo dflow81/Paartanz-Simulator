@@ -3,8 +3,8 @@
    sich der Übergang an? Aufruf über „⇄“ im Ablauf (Übergang von der vorigen zur angeklickten Figur).
    1. Zeigen:  die erste Figur wird getanzt, am Ende hält der Simulator an.
    2. Wählen:  drei Anschlüsse zum Antippen (anschlussWahl in js/figurdaten.js). Im Discofox passen alle drei (der aus der Folge,
-               möglichst einer ohne und einer mit Haltungswechsel); in Tänzen, in denen ein Anschluss am Fuß scheitern kann (Walzer),
-               passen zwei und einer nicht – eine falsche Wahl wird erklärt und gesperrt, dann noch einmal wählen.
+               möglichst einer ohne und einer mit Haltungswechsel); in Tänzen, in denen ein Anschluss am Fuß (Walzer) oder an der Haltung
+               (Fächer, Seitenposition) scheitern kann, passen zwei und einer nicht – eine falsche Wahl wird erklärt und gesperrt, dann noch einmal wählen.
                Danach die Erklärung über freien Fuß und Haltung.
    3. Üben:    die letzten Schritte der ersten und die ersten Schritte der gewählten Figur in Schleife, ab 60 % Tempo,
                jede Runde etwas schneller bis zum vollen Tempo.
@@ -15,6 +15,7 @@ const ansFig=id=>allFigs()[id];
 function anschlussStart(i){
   if(!src||!tl||i<1||!src.items[i]||!src.items[i-1]) return false;
   const w=anschlussWahl(src.items[i-1].fig,src.items[i].fig); if(!w) return false;
+  if(typeof fq!=='undefined'&&fq) fquizEnde(false);
   if(typeof lernEnd==='function') lernEnd(); if(typeof proEnd==='function'&&typeof pro!=='undefined'&&pro) proEnd();
   ans={w,phase:'zeigen',wahl:null,quelle:src,item:i,spielte:playing,
     saved:{loop:$('loopFig').checked,trainer:$('trainer').checked,countIn:$('countIn').checked,speed:speedEl.value}};
@@ -26,11 +27,11 @@ function anschlussStart(i){
 function anschlussFuer(a,b,titel){
   const f=allFigs(); if(!f[a]||!f[b]) return false;
   if(!inDance(f[a].dance)){ $('danceSel').value=f[a].dance; if($('danceSel').value!==f[a].dance) $('danceSel').value=ALL; user.dance=curDance(); saveStore(); applyDance(false); }
-  setSource({name:`${titel}: ${f[a].name} → ${f[b].name}`,bpm:f[a].bpm||120,items:[{fig:a,rep:1},{fig:b,rep:1}]});
+  setSource({name:`${titel}: ${f[a].name} → ${f[b].name}`,bpm:f[a].bpm||120,items:[{fig:a,rep:1},{fig:b,rep:1}],einmal:true});
   return anschlussStart(1);
 }
 /* Folge aus den zwei Figuren des Übergangs spielen */
-function ansQuelle(idB){ setSource({name:`Übergang: ${ans.w.nameA} → ${ansFig(idB).name}`,bpm:ans.quelle.bpm,items:[{fig:ans.w.A,rep:1},{fig:idB,rep:1}]}); }
+function ansQuelle(idB){ setSource({name:`Übergang: ${ans.w.nameA} → ${ansFig(idB).name}`,bpm:ans.quelle.bpm,items:[{fig:ans.w.A,rep:1},{fig:idB,rep:1}],einmal:true}); }   // einmal: nur der Übergang zählt, kein Hinweis zum Neubeginn
 function ansZeigen(){
   ans.phase='zeigen'; ans.versucht=new Set(); ans.fehler=0; ansQuelle(ans.w.B); speedEl.value=80; updBpm();
   const r=itemRange(0); jumpTo(r[0]); setPlaying(false); stepTarget=r[1];   // bis zum Ende der ersten Figur, dann anhalten
@@ -40,7 +41,7 @@ function ansZeigen(){
 }
 function ansFrage(){
   ans.phase='frage'; stepTarget=null; setPlaying(false);
-  const frage=ans.w.frage?'Zwei davon passen, einer nicht. Welcher Anschluss passt? Achte auf den freien Fuß.':'Tippe einen Anschluss an. Achte auf den freien Fuß und die Haltung.';
+  const frage=ans.w.frage?`Zwei davon passen, einer nicht. Welcher Anschluss passt? Achte auf ${ans.w.frageArt==='haltung'?'die Haltung am Ende der Figur':'den freien Fuß'}.`:'Tippe einen Anschluss an. Achte auf den freien Fuß und die Haltung.';
   ansBox(`<b>2. Wie geht es nach „${esc(ans.w.nameA)}“ weiter?</b><br>${frage}`,
     ans.w.optionen.map((o,k)=>`<button class="ansOpt${ans.versucht&&ans.versucht.has(k)?' aus':''}" data-k="${k}"${ans.versucht&&ans.versucht.has(k)?' disabled':''}>${esc(o.name)}${o.ausFolge?' <small>(aus deiner Folge)</small>':''}</button>`).join(''));
   document.querySelectorAll('#anschluss .ansOpt').forEach(b=>b.onclick=()=>ansErklaeren(+b.dataset.k));
