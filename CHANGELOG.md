@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## 2026-12-04 (4): Fehler-Lupe, Führung in Zeitlupe, Wege von oben, Zählleiste im Editor, Standfuß dreht auf dem Ballen
+
+- **🔍 Fehler-Lupe:** Die aktuelle Figur läuft im Wechsel mit einem typischen Fehler und richtig. Die Box sagt, welche Fassung gerade läuft und worauf man achten soll. Fehler je nach Tanz: auf der „3“ zu früh abgesenkt, kein Heben und Senken, vorwärts über die Spitze (Standard), mit der Ferse zuerst (Latein), Schritte zu groß, gehetzt statt im Takt, zu früh zu weit gedreht. Aufruf unter „🔁 Üben“ und in der Tanzlehrer-Ansicht.
+- **🎯 Führung in Zeitlupe:** Die aktuelle Figur mit dem Schritt davor läuft mit 40 % in Schleife. Drei Spuren zeigen, wann der Herr führt (Hand heben, Haltung wechseln), wann die Dame ihr Gewicht verlagert und wann sie dreht; ein Zeiger läuft mit, darunter steht, was gerade passiert.
+- **🗺 Wege von oben:** Die Wege aller Paare einer Runde auf der Tanzfläche, enge Begegnungen (Paarmitten näher als 90 cm) rot markiert. Ein Klick auf die Markierung oder in der Liste springt kurz davor und tanzt bis zur engsten Stelle.
+- **Zählleiste im Figuren-Editor:** Unter der Schritttabelle stehen Herr und Dame auf derselben Zeitachse. Dreht einer noch, während der andere schon den nächsten Schritt setzt, erscheint eine Warnung. Ein Schritt in der Leiste antippen wählt ihn in der Tabelle.
+- **Standfuß dreht auf dem Ballen:** Bisher drehte sich der Standfuß um den Knöchel, und der Ballen rutschte bei Drehungen bis zu 10 cm seitlich. Jetzt bleibt der Ballen am Boden stehen, die Ferse schwenkt. Der Versatz gilt nur für die Darstellung und wird abgebaut, während der Fuß beim nächsten Schritt in der Luft ist – die Schrittfolgen selbst bleiben unverändert.
+- **Tests:** Ballen bleibt in allen Drehungen stehen, keine sichtbaren Fußsprünge über 1 cm, Fehler-Lupe für alle passenden Figuren, Zählleiste, Führungsdaten, Begegnungen; im Browser alle vier neuen Ansichten.
+
 ## 2026-12-04 (3): Tempo unabhängig von der Bildrate, saubere Übergänge, Abschnitt üben, Rhythmus mittippen
 
 - **Tempo:** Die Wiedergabe rechnete pro Bild höchstens 50 ms weiter. Auf langsamen Rechnern (unter 20 Bildern pro Sekunde) tanzte das Paar dadurch zu langsam, bei 10 Bildern pro Sekunde nur mit halbem Tempo. Jetzt zählt der Takt die echte Zeit (bis 0,25 s je Bild); nur die weichen Bewegungen bleiben bei 50 ms begrenzt.

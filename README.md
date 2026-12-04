@@ -23,6 +23,10 @@ Ein 3D-Simulator im Browser zum Lernen und Üben von Paartänzen. Herr und Dame 
 - **Teilen mit QR-Code:** Tanzfolgen und Übungsaufgaben als Link oder QR-Code (auch als Bild zum Ausdrucken), ohne fremden Dienst
 - **Abschnitt üben:** Anfang und Ende frei wählen – zum Beispiel über die Grenze zweier Figuren – und in Schleife üben, auf Wunsch langsam beginnend
 - **🥁 Rhythmus mittippen:** zu jedem Schritt tippen und sehen, bei welchen Zählzeiten du zu früh oder zu spät bist
+- **🔍 Fehler-Lupe:** dieselbe Figur mit typischem Fehler und richtig im Wechsel – etwa im Walzer auf der „3“ zu früh abgesenkt
+- **🎯 Führung in Zeitlupe:** wann der Herr die Hand hebt, wann die Dame das Gewicht verlagert und wann sie dreht
+- **🗺 Wege von oben:** die Wege aller Paare, enge Begegnungen markiert, ein Klick springt dorthin
+- **Zählleiste im Editor:** Herr und Dame unter derselben Zählleiste, Warnung bei Drehung während des Partnerschritts
 - **Profi-Lernmodus:** Stopp nach jedem Schritt, belasteter Fuß und nächster Schritt am Boden markiert, Zählzeit wird angesagt
 - **Turniermodus:** Tanzrichtung, Ausrichtung, Ecken und Raumaufteilung auf der Fläche
 - **Figuren-Qualitätsprüfung:** meldet Fehler bei Startfuß, Endfuß, Gewichtswechsel, Takt und Anschlüssen – für alle Figuren auf Knopfdruck und für die gerade bearbeitete Figur direkt im Editor

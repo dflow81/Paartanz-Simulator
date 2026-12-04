@@ -17,13 +17,13 @@ function danceBpm(){ if(!hasMusic()||!mBpm||!src) return 0; let best=mBpm, e=9;
   for(const f of [.5,1,2]){ const d=Math.abs(Math.log(mBpm*f/src.bpm)); if(d<e){ e=d; best=mBpm*f; } } return best; }
 
 function setSource(s){
-  src=s; blocks=flatten(s);
+  src=s; blocks=flatten(s,s.figs?{...allFigs(),...s.figs}:undefined);   // s.figs: Figuren nur für diese Wiedergabe (Fehler-Lupe)
   if(!blocks.length){tl=null;$('seqlist').innerHTML='<div>Diese Folge enthält keine Schritte.</div>';return;}
   const wand=wandHier(blocks[0].F);   // an der Wand entlang: Start an der langen Seite, weitere Paare an den anderen Seiten
   const nPaare=1+extra.filter(p=>p.on).length; tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F,nPaare):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; { const andere=[tl]; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F,nPaare):startH(...startPos(i)),andere:andere.slice()}); andere.push(p.tl); p.next=null; p.off=0; p.H.reset(); p.D.reset(); } }); }   // Ballsaal: jedes weitere Paar weicht den schon berechneten aus
   // Zustand der vorherigen Folge zurücksetzen: Einzelschritt-Ziel, Fußspuren, Schrittmarkierungen, Tänzerhaltung
   lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; schleife=null; clearPrints(); clearDiagram(); herr.reset(); dame.reset(); if(typeof quizZurueck==='function') quizZurueck();
-  const figs=allFigs(), warn=new Set(tl.H.concat(tl.D).filter(r=>r.warn).map(r=>r.item));
+  const figs={...allFigs(),...(s.figs||{})}, warn=new Set(tl.H.concat(tl.D).filter(r=>r.warn).map(r=>r.item));
   $('seqlist').innerHTML=s.items.map((it,i)=>`<div data-i="${i}"><span class="turtle" data-slow="${i}" title="Diese Figur in Zeitlupe tanzen (halbes Tempo)">🐢</span>${i>0&&ueberOk(s.items[i-1],it,figs)?`<span class="ueb" data-ueb="${i}" title="Diesen Übergang üben: „${esc(figs[s.items[i-1].fig].name)}“ → „${esc(figs[it.fig].name)}“">⇄</span>`:''}${i+1}. ${figs[it.fig]?esc(figLabel(figs[it.fig])):'(fehlt)'}${it.rep>1?' ×'+it.rep:''}${warn.has(i)?' <span title="Ein Schritt beginnt mit dem Fuß, auf dem gerade das Gewicht steht.">⚠ falscher Fuß</span>':''}</div>`).join('')
     +(sp=>sp.ok||s.einmal?'':`<div class="loopbad" title="${esc(sp.gruende.join('; '))}">↻ ⚠ Beim Neubeginn passt der Anschluss nicht (${esc(sp.gruende[0]||'')})</div>`)(schleifePruefen(s.items));
   updBpm(); barPending=true; if(typeof dress==='function') dressed='';
@@ -255,7 +255,20 @@ function setWho(w){ figWho=w==='D'&&hasOwn()?'D':'H';
 function updFigSum(){ const sum=l=>l.reduce((a,s)=>a+Math.max(.25,+s.d||1),0), h=sum(figEdit.steps);
   let t='Herr: '+h+' Schläge';
   if(hasOwn()){ const d=sum(figEdit.dame); t+=' · Dame: '+d+' Schläge'+(Math.abs(h-d)>1e-6?' ⚠ ungleich – der kürzere Teil wartet am Ende':''); }
-  $('figSum').textContent=t; figPruefen(); }
+  $('figSum').textContent=t; figPruefen(); zaehlSpur(); }
+/* Zählleiste: Schritte von Herr und Dame unter derselben Zeitachse (spurDaten in js/figurdaten.js). Antippen wählt den Schritt in der Tabelle. */
+function zaehlSpur(){ const box=$('figSpur'); if(!box||!figEdit) return;
+  let t=null; try{ if(figEdit.steps.length){ const F={name:'x',dance:$('figDance').value||figEdit.dance||'Sonstige',bpm:figEdit.bpm,steps:figEdit.steps}; if(hasOwn()) F.dame=figEdit.dame;
+    t=simulate([{F,item:0,rep:1,reps:1}],{H:startH(),noSteer:true}); } }catch(e){ t=null; }
+  if(!t){ box.innerHTML=''; return; }
+  const z=spurDaten(t), pr=x=>(100*x/z.total).toFixed(2)+'%', kurz={vor:'vor',rueck:'rück',seit:'seit',schliessen:'schl.',platz:'Platz',halt:'–',tap:'Tap',kick:'Kick',ferse:'Ferse',vorAussen:'vor',rueckAussen:'rück',kreuzSeit:'kreuz',kreuzSeitHinter:'kreuz'};
+  const block=(w,x)=>`<span class="zs${x.warten?' warten':''}${z.konflikte.some(k=>(k.wer===(w==='H'?'Herr':'Dame')&&k.i===x.i)||(k.ander===(w==='H'?'Herr':'Dame')&&k.j===x.i))?' konflikt':''}" data-w="${w}" data-i="${x.i}" style="left:${pr(x.start)};width:${pr(x.d)}" title="${w==='H'?'Herr':'Dame'} Schritt ${x.i+1}: ${x.f==='L'?'links':'rechts'} ${esc(x.dir)}${x.turn?' · '+Math.abs(x.turn)+'° '+(x.turn>0?'links':'rechts'):''}">${x.warten?'':`<b>${x.f}</b> ${kurz[x.dir]||esc(x.dir)}${Math.abs(x.turn)>=20?(x.turn>0?' ↺':' ↻'):''}`}</span>`;
+  box.innerHTML=`<div class="zsLeiste">${z.H.filter(x=>!x.warten).map(x=>`<span style="left:${pr(x.start)}">${esc(x.c)}</span>`).join('')}</div>`
+    +['H','D'].map(w=>`<div class="zsReihe zs${w}"><i>${w==='H'?'Herr':'Dame'}</i><div>${z[w].map(x=>block(w,x)).join('')}</div></div>`).join('')
+    +z.konflikte.map(k=>`<div class="zsWarn">⚠ ${esc(k.text)}</div>`).join('');
+  box.querySelectorAll('.zs').forEach(b=>b.onclick=()=>{ const w=b.dataset.w; if(w==='D'&&!hasOwn()) return; if(figWho!==w) setWho(w);
+    const tr=$('figSteps').children[+b.dataset.i]; if(tr){ tr.scrollIntoView({block:'nearest'}); tr.classList.add('blink'); setTimeout(()=>tr.classList.remove('blink'),900); } });
+}
 /* Figuren-Qualitätsprüfung direkt im Editor: Startfuß, Endfuß, Gewichtswechsel, Takt, Anschlussfähigkeit der bearbeiteten Figur */
 function figPruefen(){ const box=$('figQual'); if(!box||!figEdit) return;
   try{ const F={...figEdit,name:$('figName').value.trim()||figEdit.name||'Ohne Namen',dance:$('figDance').value.trim()||figEdit.dance||'Sonstige'}; if(!hasOwn()) delete F.dame;

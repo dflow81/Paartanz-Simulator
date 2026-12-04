@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1b1d24">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="tanzsimulator.css?v=2612041800">
+<link rel="stylesheet" href="tanzsimulator.css?v=2612042200">
 </head>
 <body>
 <div id="ui">
@@ -48,6 +48,8 @@
       <div class="abschnitt"><label>Abschnitt üben <small>– etwa die letzten Schritte einer Figur und die ersten der nächsten</small></label>
         <div class="row"><button id="absA" class="sec" title="Der gerade getanzte Schritt wird der Anfang der Übungsschleife">⟦ Anfang: hier</button><button id="absB" class="sec" title="Der gerade getanzte Schritt wird das Ende der Übungsschleife">Ende: hier ⟧</button><button id="absAus" class="mini sec" hidden title="Abschnitt aufheben">✕</button></div>
         <div id="absInfo" class="info"></div></div>
+      <div class="row"><button id="fueBtn" class="sec" title="Die aktuelle Figur langsam: wann der Herr führt, wann die Dame das Gewicht verlagert und dreht">🎯 Führung in Zeitlupe</button></div>
+      <div class="row"><button id="lupeBtn" class="sec" title="Die aktuelle Figur zweimal im Wechsel: mit einem typischen Fehler und richtig">🔍 Fehler-Lupe</button></div>
       <div class="row"><button id="rhBtn" class="sec" title="Zu jedem Schritt die Leertaste drücken – du siehst, ob du zu früh oder zu spät warst">🥁 Rhythmus mittippen</button></div>
       <div class="chk"><input type="checkbox" id="mirror"><span>Spiegelbild (zum Mittanzen vor dem Bildschirm)</span></div>
       <div class="chk"><input type="checkbox" id="tips" checked><span>Führungshinweise einblenden</span></div>
@@ -88,6 +90,7 @@
         <div style="flex:3"><label>Tanzfläche</label><select id="room" class="full"><option value="5x4">klein (5 × 4 m)</option><option value="8x6" selected>mittel (8 × 6 m)</option><option value="12x9">groß (12 × 9 m)</option></select></div>
         <div style="flex:2"><label>Paare</label><select id="pairsN" class="full" title="Weitere Paare tanzen dieselbe Folge an anderer Stelle"><option value="1">1 Paar</option><option value="2">2 Paare</option><option value="3">3 Paare</option><option value="4">4 Paare</option><option value="5">5 Paare</option></select></div>
       </div>
+      <div class="row"><button id="raumBtn" class="sec" title="Die Wege aller Paare von oben, enge Begegnungen markiert – antippen springt dorthin">🗺 Wege von oben</button></div>
       <div class="chk"><input type="checkbox" id="wandOn" checked><span>An der Wand entlang in Tanzrichtung (Walzer, Tango, Slowfox, Quickstep, Foxtrott …)</span></div>
       <label>Start des Herrn</label>
       <select id="wandStart" class="full" title="Wo der Herr am Anfang hinschaut; das Paar beginnt an der langen Seite der Fläche"><option value="W">mit Blick zur Wand</option><option value="DW">diagonal zur Wand</option><option value="LOD">in Tanzrichtung</option></select>
@@ -197,6 +200,7 @@
     </table>
     <div class="row"><button id="figAddStep" class="sec">+ Schritt</button></div>
     <div class="info" id="figSum"></div>
+    <div id="figSpur" class="zaehlspur" title="Zählleiste: Schritte von Herr und Dame auf derselben Zeitachse"></div>
     <div class="info" id="figQual"></div>
     <details class="help"><summary>ℹ Was bedeuten die Spalten?</summary><div class="info">
       <b>cm</b> = Schrittlänge · <b>Dreh°</b> = Drehung dieses Tänzers (+ links, − rechts). Die Richtung gilt aus dem Blick <i>vor</i> der Drehung, gedreht wird auf dem gesetzten Fuß (2 × „vor“ mit −180° = ganze Rechtsdrehung). · <b>Schl.</b> = Dauer in Schlägen (0,5 = „&amp;“) · <b>Zähl.</b> = Anzeige (1, 2, 3, Q, S, &amp; …).<br>
@@ -268,6 +272,27 @@
     <div class="row" id="linkKnoepfe"></div>
   </div>
 </div>
+<!-- Tanzfläche von oben (js/raum.js) -->
+<div id="raum" hidden role="dialog" aria-modal="true" aria-labelledby="raumTitel">
+  <div class="ebox">
+    <div class="lhead"><b id="raumTitel">🗺 Wege von oben</b><button id="raumZu" class="mini sec" title="Schließen">✕</button></div>
+    <canvas id="raumBild" width="400" height="300"></canvas>
+    <div id="raumText"></div>
+  </div>
+</div>
+<!-- Führung in Zeitlupe (js/fuehrung.js) -->
+<div id="fuehrung" hidden>
+  <div class="lhead"><b id="fueTitel"></b><button id="fueZu" class="mini sec" title="Beenden">✕</button></div>
+  <div id="fueSpuren"></div>
+  <div id="fueJetzt"></div>
+</div>
+<!-- Fehler-Lupe (js/lupe.js) -->
+<div id="lupe" hidden>
+  <div class="lhead"><b id="lupeTitel"></b><button id="lupeZu" class="mini sec" title="Fehler-Lupe beenden">✕</button></div>
+  <div id="lupeJetzt"></div>
+  <div id="lupeText"></div>
+  <div id="lupeWahl"></div>
+</div>
 <!-- Rhythmus mittippen (js/ueben.js) -->
 <div id="rhythmus" hidden>
   <div class="lhead"><b id="rhTitel"></b><button id="rhZu" class="mini sec" title="Beenden">✕</button></div>
@@ -285,7 +310,7 @@
 <div id="lehrer" hidden>
   <div class="lhead"><b id="lehrerTitel"></b><button id="lehrerZu" class="mini sec" title="Schließen">✕</button></div>
   <div id="lehrerInhalt"></div>
-  <div class="row"><button id="lehrerUnterricht">▶ Unterrichtsmodus starten</button></div>
+  <div class="row"><button id="lehrerUnterricht">▶ Unterrichtsmodus starten</button><button id="lehrerLupe" class="sec" title="Typische Fehler sichtbar machen: die Figur mit Fehler und richtig im Wechsel">🔍 Fehler-Lupe</button></div>
 </div>
 <!-- Profi-Lernmodus -->
 <div id="profi" hidden>
@@ -326,46 +351,49 @@
   <span class="dot" style="background:#ff4d6d"></span>Dame &nbsp;|&nbsp; Maus: drehen / zoomen</div>
 
 <!-- Figuren-Bibliothek und Schritt-Engine (normale Skripte, damit die Seite auch direkt von der Festplatte läuft) -->
-<script src="js/basis.js?v=2612041800"></script>
-<script src="figuren/standard.js?v=2612041800"></script>
-<script src="figuren/latein.js?v=2612041800"></script>
-<script src="figuren/gesellschaft.js?v=2612041800"></script>
-<script src="figuren/karibik.js?v=2612041800"></script>
-<script src="figuren/weitere.js?v=2612041800"></script>
-<script src="figuren/mehr.js?v=2612041800"></script>
-<script src="figuren/wtp.js?v=2612041800"></script>
-<script src="figuren/neu.js?v=2612041800"></script>
-<script src="figuren/kurs.js?v=2612041800"></script>
-<script src="figuren/profi.js?v=2612041800"></script>
-<script src="figuren/belegt.js?v=2612041800"></script>
-<script src="figuren/folgen.js?v=2612041800"></script>
-<script src="figuren/info.js?v=2612041800"></script>
-<script src="figuren/lehrplan.js?v=2612041800"></script>
-<script src="figuren/quellen.js?v=2612041800"></script>
-<script src="figuren/annemarie.js?v=2612041800"></script>
-<script src="figuren/kreistanz.js?v=2612041800"></script>
-<script src="figuren/arme.js?v=2612041800"></script>
-<script src="figuren/syllabus.js?v=2612041800"></script>
-<script src="figuren/aliase.js?v=2612041800"></script>
-<script src="js/speicher.js?v=2612041800"></script>
-<script src="js/engine.js?v=2612041800"></script>
-<script src="js/figurdaten.js?v=2612041800"></script>
-<script src="js/technik.js?v=2612041800"></script>
-<script src="lib/three.js?v=2612041800"></script>
-<script src="lib/OrbitControls.js?v=2612041800"></script>
-<script src="lib/Reflector.js?v=2612041800"></script>
-<script src="js/szene.js?v=2612041800"></script>
-<script src="js/app.js?v=2612041800"></script>
-<script src="js/lernen.js?v=2612041800"></script>
-<script src="js/anschluss.js?v=2612041800"></script>
-<script src="js/wiederholen.js?v=2612041800"></script>
-<script src="js/suche.js?v=2612041800"></script>
-<script src="js/qr.js?v=2612041800"></script>
-<script src="js/aufgabe.js?v=2612041800"></script>
-<script src="js/fquiz.js?v=2612041800"></script>
-<script src="js/ueben.js?v=2612041800"></script>
-<script src="js/profi.js?v=2612041800"></script>
-<script src="js/stream.js?v=2612041800"></script>
-<script src="js/editor.js?v=2612041800"></script>
+<script src="js/basis.js?v=2612042200"></script>
+<script src="figuren/standard.js?v=2612042200"></script>
+<script src="figuren/latein.js?v=2612042200"></script>
+<script src="figuren/gesellschaft.js?v=2612042200"></script>
+<script src="figuren/karibik.js?v=2612042200"></script>
+<script src="figuren/weitere.js?v=2612042200"></script>
+<script src="figuren/mehr.js?v=2612042200"></script>
+<script src="figuren/wtp.js?v=2612042200"></script>
+<script src="figuren/neu.js?v=2612042200"></script>
+<script src="figuren/kurs.js?v=2612042200"></script>
+<script src="figuren/profi.js?v=2612042200"></script>
+<script src="figuren/belegt.js?v=2612042200"></script>
+<script src="figuren/folgen.js?v=2612042200"></script>
+<script src="figuren/info.js?v=2612042200"></script>
+<script src="figuren/lehrplan.js?v=2612042200"></script>
+<script src="figuren/quellen.js?v=2612042200"></script>
+<script src="figuren/annemarie.js?v=2612042200"></script>
+<script src="figuren/kreistanz.js?v=2612042200"></script>
+<script src="figuren/arme.js?v=2612042200"></script>
+<script src="figuren/syllabus.js?v=2612042200"></script>
+<script src="figuren/aliase.js?v=2612042200"></script>
+<script src="js/speicher.js?v=2612042200"></script>
+<script src="js/engine.js?v=2612042200"></script>
+<script src="js/figurdaten.js?v=2612042200"></script>
+<script src="js/technik.js?v=2612042200"></script>
+<script src="lib/three.js?v=2612042200"></script>
+<script src="lib/OrbitControls.js?v=2612042200"></script>
+<script src="lib/Reflector.js?v=2612042200"></script>
+<script src="js/szene.js?v=2612042200"></script>
+<script src="js/app.js?v=2612042200"></script>
+<script src="js/lernen.js?v=2612042200"></script>
+<script src="js/anschluss.js?v=2612042200"></script>
+<script src="js/wiederholen.js?v=2612042200"></script>
+<script src="js/suche.js?v=2612042200"></script>
+<script src="js/qr.js?v=2612042200"></script>
+<script src="js/aufgabe.js?v=2612042200"></script>
+<script src="js/fquiz.js?v=2612042200"></script>
+<script src="js/ueben.js?v=2612042200"></script>
+<script src="js/lupe.js?v=2612042200"></script>
+<script src="js/fuehrung.js?v=2612042200"></script>
+<script src="js/raum.js?v=2612042200"></script>
+<script src="js/profi.js?v=2612042200"></script>
+<script src="js/stream.js?v=2612042200"></script>
+<script src="js/editor.js?v=2612042200"></script>
 </body>
 </html>

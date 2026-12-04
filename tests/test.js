@@ -326,13 +326,14 @@ test('Einstieg: jede Einstiegsfolge gibt es und sie ist vom gleichen Tanz',()=>{
     return liste(bad); }); }
 
 /* ---------- Bewegung: keine Fußsprünge, Fußarbeit und Sway wie in der Techniktabelle ---------- */
-test('kein Fuß springt zwischen zwei Schritten (alle eingebauten Folgen, beide Rollen)',()=>liste(R(`(()=>{ const out=[];
+test('kein Fuß springt oder rutscht zwischen zwei Schritten (sichtbare Position, über 1 cm; alle eingebauten Folgen, beide Rollen)',()=>liste(R(`(()=>{ const out=[];
+  const z=(p,v,k=1)=>v?add(p,v,k):p, anf=r=>({[r.f]:z(r.from,r.fv),[r.o]:r.oball?add(r.oball,dirv(r.oyaw[0]+r.oturn).fw,-BALL):z(r.other,r.ov)}),
+    end=r=>({[r.f]:z(r.to,r.fv,r.fvBleibt?1:0),[r.o]:r.oball?add(r.oball,dirv(r.oyaw[1]+r.oturn).fw,-BALL):z(r.other,r.ov)});
   for(const [k,q] of Object.entries(DEFAULT_SEQS)){ const tl=simulate(flatten(q),{H:startH()});
-    for(const [w,rs] of [['Herr',tl.H],['Dame',tl.D]]){ const pos={};
-      for(const r of rs){ for(const [f,p] of [[r.f,r.from],[r.o,r.other]]) if(pos[f]&&Math.hypot(p[0]-pos[f][0],p[1]-pos[f][1])>.15){ out.push(k+' '+w+' '+f+' bei '+r.name); break; }
-        pos[r.f]=r.to; pos[r.o]=r.other; } } }
+    for(const [w,rs] of [['Herr',tl.H],['Dame',tl.D]]) for(let i=1;i<rs.length;i++){ const a=end(rs[i-1]), b=anf(rs[i]);
+      const f=['L','R'].find(f=>Math.hypot(a[f][0]-b[f][0],a[f][1]-b[f][1])>.01); if(f){ out.push(k+' '+w+' '+f+' bei '+rs[i].name+' ('+Math.round(Math.hypot(a[f][0]-b[f][0],a[f][1]-b[f][1])*100)+' cm)'); break; } } }
   return out; })()`)));
-test('Rumba Bronze: Dame geht vom Closed Hip Twist in die Alemana, ohne zu springen',()=>{ const r=R(`(()=>{ const tl=simulate(flatten(DEFAULT_SEQS.k_rumba3),{H:startH()}), i=tl.D.findIndex(r=>/Alemana/.test(r.name)), a=tl.D[i-1], b=tl.D[i];
+test('Rumba Bronze: Dame geht vom Closed Hip Twist in die Alemana, ohne zu springen',()=>{ const r=R(`(()=>{ const tl=simulate(flatten(DEFAULT_SEQS.k_rumba3),{H:startH()}), i=tl.D.findIndex(r=>/Alemana/.test(r.name)), z=(p,v,k=1)=>v?add(p,v,k):p, a0=tl.D[i-1], a={...a0,to:z(a0.to,a0.fv,a0.fvBleibt?1:0),other:a0.oball?add(a0.oball,dirv(a0.oyaw[1]+a0.oturn).fw,-BALL):z(a0.other,a0.ov)}, b0=tl.D[i], b={...b0,from:z(b0.from,b0.fv),other:b0.oball?add(b0.oball,dirv(b0.oyaw[0]+b0.oturn).fw,-BALL):z(b0.other,b0.ov)};
   return [b.f===a.f?Math.hypot(b.from[0]-a.to[0],b.from[1]-a.to[1]):Math.hypot(b.from[0]-a.other[0],b.from[1]-a.other[1]), b.f===a.f?Math.hypot(b.other[0]-a.other[0],b.other[1]-a.other[1]):Math.hypot(b.other[0]-a.to[0],b.other[1]-a.to[1])]; })()`);
   return r.every(x=>x<.02)||'Sprung: '+r.map(x=>Math.round(x*100)+' cm').join(', '); });
 test('Animation setzt den Fuß so auf wie die Techniktabelle (Ferse oder Ballen zuerst, alle belegten Figuren)',()=>liste(R(`(()=>{ const out=[];
@@ -350,6 +351,39 @@ test('Rhythmus: nächster Schritt, Abweichung und Vorzeichen; kein Treffer weit 
   return r==='2,-0.10,&,1,-0.10,&,-0.45,'||r; });
 test('Rhythmus-Auswertung: Mittel je Zählzeit in ms und Urteil',()=>{ const r=R(`JSON.stringify(rhythmusAuswertung([{c:'1',abw:-.2},{c:'1',abw:-.1},{c:'2',abw:.02}],2))`);
   return r==='[{"c":"1","n":2,"mittel":-75,"streuung":25,"urteil":"früh"},{"c":"2","n":1,"mittel":10,"streuung":0,"urteil":"genau"}]'||r; });
+
+/* ---------- Fehler-Lupe ---------- */
+test('Fehler-Lupe: Langsamer Walzer bietet „zu früh abgesenkt“, Cha-Cha „Ferse zuerst“, Discofox keine Technikfehler des Standards',()=>{ const r=R(`[lupeFehler(BUILTIN.b_w_box).map(f=>f.id).join(),lupeFehler(BUILTIN.b_c_gs).map(f=>f.id).join(),lupeFehler(BUILTIN.b_d_gs).map(f=>f.id).join()].join('|')`);
+  return /senken/.test(r.split('|')[0])&&/flach/.test(r.split('|')[0])&&/ferse/.test(r.split('|')[1])&&!/senken|flach|zehen|ferse/.test(r.split('|')[2])||r; });
+test('Fehler-Lupe: jeder Fehler lässt sich für jede passende Figur berechnen und ändert die Bewegung',()=>liste(R(`(()=>{ const out=[], n={};
+  for(const [id,F] of Object.entries(BUILTIN)){ for(const f of lupeFehler(F)){ if((n[f.id]=(n[f.id]||0)+1)>25) continue;
+    try{ const G=fehlerFigur(F,id,f.id), a=simulate([{F:G,id:'_lupe',item:0,rep:1,reps:1}],{H:startH(),noSteer:true}), b=simulate([{F,id,item:0,rep:1,reps:1}],{H:startH(),noSteer:true});
+      const sig=t=>JSON.stringify(t.H.concat(t.D).map(r=>[r.to.map(x=>+x.toFixed(3)),+r.hA.toFixed(3),r.start,r.pit[1],r.rise,!!r.frueh]));
+      if(Math.abs(a.total-b.total)>1e-6&&f.id!=='gehetzt') out.push(F.name+' '+f.id+': andere Länge'); if(sig(a)===sig(b)) out.push(F.name+' '+f.id+': keine Änderung');
+    }catch(e){ out.push(F.name+' '+f.id+': '+e.message); } } }
+  return out; })()`)));
+test('Fehler-Lupe „zu früh abgesenkt“: auf der 3 ist das Paar zur Hälfte des Schritts schon unten',()=>{ const r=R(`(()=>{ const G=fehlerFigur(BUILTIN.b_w_box,'b_w_box','senken'), a=simulate([{F:G,id:'_lupe',item:0,rep:1,reps:1}],{H:startH(),noSteer:true}), b=simulate([{F:BUILTIN.b_w_box,id:'b_w_box',item:0,rep:1,reps:1}],{H:startH(),noSteer:true});
+  const t=a.H.find(r=>r.late===false&&r.frueh).start+.5; return [evalRaw(a.H,t).rise,evalRaw(b.H,t).rise].map(x=>x.toFixed(2)).join(); })()`); const [f,k]=r.split(',').map(Number); return f<.15&&k>.5||r; });
+
+test('Standfuß dreht auf dem Ballen: der Ballen bleibt in jeder Drehung am Boden stehen (alle eingebauten Folgen)',()=>liste(R(`(()=>{ const out=[];
+  for(const [k,q] of Object.entries(DEFAULT_SEQS)){ const tl=simulate(flatten(q),{H:startH()});
+    for(const rs of [tl.H,tl.D]) for(const r of rs){ if(Math.abs(r.oyaw[1]-r.oyaw[0])<.05) continue; const to=(r.sty.turnout||0)*(r.o==='L'?1:-1);
+      const ball=t=>{ const f=evalRaw(rs,r.start+t*r.d*.999).feet[r.o]; return add(f.p,dirv(f.yaw+to).fw,BALL); }, a=ball(0), z=ball(1), m=ball(.5);
+      if(Math.max(Math.hypot(z[0]-a[0],z[1]-a[1]),Math.hypot(m[0]-a[0],m[1]-a[1]))>.005){ out.push(k+' '+r.name); break; } } }
+  return out; })()`)));
+
+/* ---------- Zählleiste, Führung, Begegnungen ---------- */
+test('Zählleiste: Herr dreht noch, während die Dame schon den nächsten Schritt setzt → Warnung; gegengleiche Figur ohne Warnung',()=>{ const r=R(`(()=>{
+  const F={name:'x',dance:'Discofox',bpm:120,steps:[S('L','vor',30,2,'1',-180),S('R','schliessen',0,2,'3')],dame:[S('R','rueck',30,1,'1'),S('L','schliessen',0,1,'2'),S('R','platz',0,2,'3')]};
+  const a=spurDaten(simulate([{F,item:0,rep:1,reps:1}],{H:startH(),noSteer:true})), b=spurDaten(simulate([{F:BUILTIN.b_w_nat,item:0,rep:1,reps:1}],{H:startH(),noSteer:true}));
+  return [a.konflikte.length,a.konflikte[0]&&a.konflikte[0].wer,a.konflikte[0]&&a.konflikte[0].j,b.konflikte.length].join(); })()`); return r==='1,Herr,1,0'||r; });
+test('Führung: Discofox-Damensolo nach dem Grundschritt – Herr hebt die Hand vor der Drehung, Dame verlagert und dreht',()=>{ const r=R(`(()=>{
+  const t=simulate(flatten({items:[{fig:'b_d_gs',rep:1},{fig:'b_d_solo',rep:1}]}),{H:startH()}), a=t.H.find(x=>x.item===1).start, b=t.total, d=fuehrungDaten(t.H,t.D,a-1,b);
+  const hand=d.herr.find(x=>/hebt die Hand/.test(x.text)), dreh=d.drehung[0];
+  return [!!hand,!!dreh,hand&&dreh&&hand.a<=dreh.a,d.gewicht.length>=2,dreh&&dreh.grad<0].join(); })()`); return r==='true,true,true,true,true'||r; });
+test('Begegnungen: zwei Wege, die sich kreuzen, ergeben genau eine Begegnung am engsten Punkt',()=>{ const r=R(`(()=>{
+  const w1=[], w2=[], w3=[]; for(let k=0;k<=20;k++){ const t=k/2; w1.push({t,p:[-2+k*.2,0]}); w2.push({t,p:[2-k*.2,.3]}); w3.push({t,p:[0,3]}); }
+  const b=begegnungen([w1,w2,w3]); return [b.length,b[0].a,b[0].b,b[0].t,b[0].d.toFixed(2)].join(); })()`); return r==='1,0,1,5,0.30'||r; });
 
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);

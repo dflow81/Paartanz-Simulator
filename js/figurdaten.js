@@ -231,6 +231,90 @@ const wdhFaellig=(plan,jetzt=Date.now())=>Object.values(plan).filter(e=>e.faelli
 /* Nächster Termin nach heute (oder null) */
 const wdhNaechster=(plan,jetzt=Date.now())=>{ const t=Object.values(plan).map(e=>e.faellig).filter(f=>f>jetzt); return t.length?Math.min(...t):null; };
 
+/* ---------- Tanzfläche von oben: enge Begegnungen ----------
+   wege: je Paar [{t, p:[x,z]}] zu denselben Zeiten. Eine Begegnung: zwei Paarmitten näher als `abstand` (Meter); zusammenhängende
+   Zeitpunkte zählen als eine Begegnung, gemeldet wird der engste Moment {t, a, b, d, p}. */
+const BEGEGNUNG_ABSTAND=.9;
+function begegnungen(wege,abstand=BEGEGNUNG_ABSTAND){
+  const out=[];
+  for(let a=0;a<wege.length;a++) for(let b=a+1;b<wege.length;b++){ let lauf=null;
+    const n=Math.min(wege[a].length,wege[b].length);
+    for(let k=0;k<=n;k++){ const pa=k<n&&wege[a][k], pb=k<n&&wege[b][k], d=k<n?Math.hypot(pa.p[0]-pb.p[0],pa.p[1]-pb.p[1]):Infinity;
+      if(d<abstand){ if(!lauf||d<lauf.d) lauf={t:pa.t,a,b,d,p:[(pa.p[0]+pb.p[0])/2,(pa.p[1]+pb.p[1])/2],offen:true}; else lauf.offen=true; }
+      else if(lauf){ delete lauf.offen; out.push(lauf); lauf=null; } } }
+  return out.sort((x,y)=>x.t-y.t);
+}
+
+/* ---------- Führung in Zeitlupe ----------
+   Für den Bereich [a, b) der Zeitleiste: wann der Herr führt (Hand heben, Haltung wechseln, Armführung), wann die Dame ihr Gewicht
+   verlagert und wann sie dreht. Gibt {herr:[{a,b,text}], gewicht:[{a,b,fuss}], drehung:[{a,b,grad}]} zurück (Zeiten in Schlägen). */
+function fuehrungDaten(H,D,a,b){
+  const drin=r=>r.start>=a-1e-6&&r.start<b-1e-6, herr=[], gewicht=[], drehung=[];
+  for(const r of H.filter(drin)){
+    if(r.holdPrev&&r.hold!==r.holdPrev) herr.push({a:r.start,b:r.start+.6*r.d,text:/^hoch/.test(r.hold)?'Herr hebt die Hand':/^hoch/.test(r.holdPrev)?'Herr senkt die Hand':`Herr führt in „${HOLDS[r.hold]?HOLDS[r.hold][0]:r.hold}“`});
+    if(r.arm&&ARM_TIP[r.arm]) herr.push({a:r.start,b:r.start+r.d,text:ARM_TIP[r.arm]}); }
+  for(const r of D.filter(drin)){
+    if(r.weight&&(r.kind==='step'||r.kind==='platz')) gewicht.push({a:r.start+.25*r.fe*r.d,b:r.start+Math.min(1,r.fe+.3)*r.d,fuss:r.f});
+    const g=Math.round((r.hA-r.hB)/RAD); if(Math.abs(g)>=20) drehung.push({a:r.start,b:r.start+r.d,grad:g}); }
+  return {herr,gewicht,drehung};
+}
+
+/* ---------- Zählleiste im Figuren-Editor: Herr und Dame auf einer Zeitachse ----------
+   spurDaten(tl) → {total, H:[…], D:[…], konflikte:[…]}; je Schritt {i, start, d, f, dir, turn (Grad, Drehung des Körpers), c, warten}.
+   Konflikt: Einer dreht (ab 45°) noch, während der andere schon den nächsten Schritt setzt – in einer Figur mit eigenen
+   Damenschritten meist ein Eingabefehler (Zählzeiten oder Schlaglängen passen nicht zueinander). */
+function spurDaten(tl){
+  const rolle=rs=>rs.map((r,i)=>({i,start:r.start,d:r.d,f:r.f,dir:r.dir,c:String(r.c??'').trim(),turn:Math.round((r.hA-r.hB)/RAD),warten:r.kind==='halt'&&!r.c}));
+  const H=rolle(tl.H), D=rolle(tl.D), konflikte=[];
+  for(const [wer,A,ander,B] of [['Herr',H,'Dame',D],['Dame',D,'Herr',H]]) for(const a of A){ if(Math.abs(a.turn)<45) continue;
+    const b=B.find(x=>!x.warten&&x.start>a.start+.05&&x.start<a.start+a.d-.05);
+    if(b) konflikte.push({wer,i:a.i,ander,j:b.i,start:b.start,text:`${wer} dreht in Schritt ${a.i+1} noch (${Math.abs(a.turn)}°), während ${ander==='Dame'?'die Dame':'der Herr'} schon Schritt ${b.i+1} setzt`}); }
+  return {total:tl.total,H,D,konflikte};
+}
+
+/* ---------- Fehler-Lupe: typische Fehler sichtbar machen ----------
+   Je Figur die Fehler, die sich zeigen lassen (aus den Hinweisen der Tanzlehrer-Ansicht). fehlerFigur(F,id,fehlerId) baut eine Kopie
+   der Figur mit dem Fehler: Fehler im Schrittbild (zu groß, gehetzt, zu früh gedreht) ändern die Schritte; Fehler in der Technik
+   (Heben und Senken, Fußaufsatz) setzt lupeAnwenden() nach der Simulation in die Zeitleiste (Aufruf in simBlock über F.lupe).
+   Jeder Eintrag: {id, titel, achte (worauf man schauen soll), richtig (wie es richtig ist)}. */
+const LUPE_FEHLER=[
+  {id:'senken',titel:'Auf der „3“ zu früh abgesenkt',achte:'Achte auf die Höhe des Paares: Mit dem Fehler sinkt es schon zu Beginn der „3“ ab.',richtig:'Richtig: oben bleiben und erst am Ende der „3“ absenken – so entsteht der Schwung für den nächsten Takt.',
+    gilt:(F,sty)=>{ const h=x=>RISE[String(x&&x.c||'').trim()]??.5; return sty.std&&sty.rise&&F.steps.some((x,i)=>i>0&&h(x)===0&&h(F.steps[i-1])>.3); }},   // nur, wo vor der „3“ gehoben wurde
+  {id:'flach',titel:'Kein Heben und Senken',achte:'Achte auf die Höhe: Mit dem Fehler bleibt das Paar die ganze Zeit gleich hoch.',richtig:'Richtig: am Ende von „1“ heben, auf „2“ oben, am Ende von „3“ senken.',
+    gilt:(F,sty)=>sty.std&&sty.rise},
+  {id:'zehen',titel:'Vorwärts über die Spitze statt über die Ferse',achte:'Achte auf die Füße bei den Vorwärtsschritten: Mit dem Fehler setzt zuerst die Spitze auf.',richtig:'Richtig: Vorwärtsschritte setzen mit der Ferse an und rollen dann über den Fuß.',
+    gilt:(F,sty)=>sty.std&&F.steps.some(x=>/^(vor|vorAussen)$/.test(x.dir))},
+  {id:'ferse',titel:'Mit der Ferse zuerst (im Lateintanz)',achte:'Achte auf die Füße: Mit dem Fehler setzt die Ferse zuerst auf, der Schritt wird schwer.',richtig:'Richtig: erst den Ballen aufsetzen, dann die Ferse absenken und das Knie strecken.',
+    gilt:(F,sty)=>sty===STYLES.latin&&F.steps.some(x=>/^(vor|vorAussen|diagVor)$/.test(x.dir))},
+  {id:'gross',titel:'Schritte zu groß',achte:'Achte auf die Schrittlänge: Mit dem Fehler werden die Schritte weit – das Gleichgewicht geht verloren, das Paar rutscht auseinander.',richtig:'Richtig: Schritte passend zum Partner und zur Musik, unter dem Körper.',
+    gilt:F=>F.steps.filter(x=>(+x.len||0)>=15).length>=2},
+  {id:'gehetzt',titel:'Gehetzt statt im Takt',achte:'Achte auf den Takt: Mit dem Fehler sind die Schritte zu schnell, am Ende wird gewartet.',richtig:'Richtig: jeden Schritt über seine ganze Zählzeit tanzen.',
+    gilt:F=>F.steps.filter(x=>x.dir!=='halt').length>=3&&!F.dame},
+  {id:'drehung',titel:'Zu früh zu weit gedreht',achte:'Achte auf die Drehung: Mit dem Fehler dreht das Paar gleich beim ersten Schritt fast ganz herum.',richtig:'Richtig: die Drehung über die Schritte verteilen, wie die Figur sie vorgibt.',
+    gilt:F=>!F.dame&&Math.abs(F.steps.reduce((a,x)=>a+(+x.turn||0),0))>=90&&F.steps.filter(x=>+x.turn).length>=2}
+];
+function lupeFehler(F){ if(!F||!F.steps||!F.steps.length) return []; const sty=styleOf(F.dance); return LUPE_FEHLER.filter(f=>f.gilt(F,sty)); }
+function fehlerFigur(F,id,fid){
+  const f=LUPE_FEHLER.find(x=>x.id===fid); if(!f) return null;
+  const G={...structuredClone(F),name:F.name+' – mit Fehler',techId:id,lupe:fid};
+  if(fid==='gross'){ const gr=x=>({...x,len:Math.round((+x.len||0)*1.8)}); G.steps=G.steps.map(gr); if(G.dame) G.dame=G.dame.map(gr); }
+  if(fid==='gehetzt'){ const st=G.steps, n=st.length, summe=st.reduce((a,x)=>a+(+x.d||1),0);
+    G.steps=st.map(x=>({...x,d:Math.max(.25,(+x.d||1)*.7)})); const rest=summe-G.steps.reduce((a,x)=>a+x.d,0);
+    if(rest>.01) G.steps.push({...st[n-1],dir:'halt',len:0,turn:0,d:rest,c:'',arm:undefined,tip:''}); }
+  if(fid==='drehung'){ const tot=G.steps.reduce((a,x)=>a+(+x.turn||0),0), i=G.steps.findIndex(x=>+x.turn);
+    G.steps=G.steps.map((x,k)=>({...x,turn:k===i?tot:0})); }
+  return G;
+}
+/* Technik-Fehler in der Zeitleiste einer Figur (hs: Herr, ds: Dame) */
+function lupeAnwenden(fid,hs,ds){
+  for(const r of hs.concat(ds)){
+    if(fid==='senken'&&r.rise&&r.late){ r.late=false; r.frueh=true; }
+    else if(fid==='flach'&&r.rise){ r.rise=[.35,.35]; r.late=false; }
+    else if(fid==='zehen'&&r.kind==='step'&&/^(vor|vorAussen)$/.test(r.dir)&&r.pit[1]<0) r.pit[1]=.35;
+    else if(fid==='ferse'&&r.kind==='step'&&/^(vor|vorAussen|diagVor)$/.test(r.dir)) r.pit[1]=-.45;
+  }
+}
+
 /* ---------- Rhythmus mittippen ----------
    schritte: Zeitleiste eines Tänzers (Einträge mit start, c, kind); getippt wird auf das Aufsetzen jedes Schritts mit Gewicht oder Tipp.
    rhythmusTreffer(schritte, schlag, gesamt) → {i, c, abw} – der nächste Schritt (auch der erste der nächsten Runde nach `gesamt`)

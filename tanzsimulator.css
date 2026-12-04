@@ -158,11 +158,11 @@ table.tech td.q{font-weight:600;color:#7fd67f}
 .lernstart button{background:#2f6b4f;font-size:15px} .lernstart #weiterBtn{background:#4b6bfb} .lernstart #wdhBtn{background:#8a5a12} .lernstart #fquizBtn{background:#3a3f55}
 #einstieg .ewdh{border-top:1px solid #333;padding:10px 0 4px;margin-top:8px} #einstieg .ewdh b{font-size:16px} #einstieg .ewdh small{display:block;color:#aaa;margin:2px 0 6px}
 #einstieg .ewdh button{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 10px;font-size:14px;background:#3a3f55}
-#einstieg,#aufgabe,#linkBox{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
-#einstieg[hidden],#aufgabe[hidden],#linkBox[hidden]{display:none}
-#einstieg .ebox,#aufgabe .ebox,#linkBox .ebox{width:440px;max-width:100%;max-height:100%;overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.98);border:1px solid #2f6b4f;border-radius:12px;padding:12px 14px;box-shadow:0 6px 28px #000a}
-#einstieg .lhead,#aufgabe .lhead,#linkBox .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
-#einstieg .einfo,#aufgabe .einfo,#linkBox .einfo{color:#bbb;font-size:13px;margin:8px 0}
+#einstieg,#aufgabe,#linkBox,#raum{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#einstieg[hidden],#aufgabe[hidden],#linkBox[hidden],#raum[hidden]{display:none}
+#einstieg .ebox,#aufgabe .ebox,#linkBox .ebox,#raum .ebox{width:440px;max-width:100%;max-height:100%;overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.98);border:1px solid #2f6b4f;border-radius:12px;padding:12px 14px;box-shadow:0 6px 28px #000a}
+#einstieg .lhead,#aufgabe .lhead,#linkBox .lhead,#raum .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
+#einstieg .einfo,#aufgabe .einfo,#linkBox .einfo,#raum .einfo{color:#bbb;font-size:13px;margin:8px 0}
 #einstieg .etanz{border-top:1px solid #333;padding:10px 0 4px}
 #einstieg .etanz b{font-size:16px} #einstieg .etanz small{display:block;color:#aaa;margin:2px 0 6px}
 #einstieg .etanz button,#einstiegWeiter button{padding:11px 8px;font-size:15px}
@@ -185,16 +185,16 @@ table.tech td.q{font-weight:600;color:#7fd67f}
 /* Anschluss-Trainer (js/anschluss.js) */
 .seqlist .ueb{float:right;padding:0 5px;margin-left:2px;color:#9fb4ff;opacity:.55;font-weight:700}
 .seqlist .ueb:hover{opacity:1;background:#4b6bfb44;border-radius:4px}
-#anschluss,#fquiz,#rhythmus{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
-#anschluss[hidden],#fquiz[hidden],#rhythmus[hidden]{display:none}
-#anschluss .lhead,#fquiz .lhead,#rhythmus .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#anschluss,#fquiz,#rhythmus,#lupe,#fuehrung{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
+#anschluss[hidden],#fquiz[hidden],#rhythmus[hidden],#lupe[hidden],#fuehrung[hidden]{display:none}
+#anschluss .lhead,#fquiz .lhead,#rhythmus .lhead,#lupe .lhead,#fuehrung .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 #ansText{margin-top:6px} #ansText ul{margin:6px 0;padding-left:18px} #ansText li{margin:3px 0;color:#ccc} #ansText li.gew{color:#fff;background:#4b6bfb33;border-radius:4px;padding:2px 4px}
 #ansKnoepfe{flex-wrap:wrap} #ansKnoepfe button{flex:1 1 auto} #ansKnoepfe .ansOpt{flex:1 1 100%;text-align:left;padding:9px 10px;font-size:14px}
 .ansNicht{color:#ffb3b3;margin-top:4px} .ansHinweis{color:#ffd166;margin-top:4px} #ansText li.falsch{color:#ffb3b3} #ansKnoepfe .ansOpt.aus{opacity:.45;text-decoration:line-through;cursor:default}
-@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz,#rhythmus{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
+@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz,#rhythmus,#lupe,#fuehrung{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
 @media (max-width:700px){
-  body.anschluss #ui,body.fquiz #ui{display:none}
-  #anschluss,#fquiz,#rhythmus{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
+  body.anschluss #ui,body.fquiz #ui,body.lupeAn #ui,body.fuehrungAn #ui{display:none}
+  #anschluss,#fquiz,#rhythmus,#lupe,#fuehrung{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
 }
 
 /* Suche (js/suche.js) */
@@ -224,3 +224,23 @@ body.fquizVerdeckt #source{color:transparent}
 .rhStand{color:#aaa;font-size:12px;margin-bottom:4px} .rhTab{width:100%;border-collapse:collapse;font-size:12px} .rhTab th{text-align:left;color:#999;font-weight:normal} .rhTab td{padding:2px 4px;border-top:1px solid #333}
 .rhBalken{display:inline-block;position:relative;width:70px;height:8px;margin-left:8px;background:linear-gradient(90deg,#ffc46b33,#7be08f55 40%,#7be08f55 60%,#ff9a8a33);border-radius:4px;vertical-align:middle}
 .rhBalken i{position:absolute;top:-2px;width:3px;height:12px;background:#fff;border-radius:2px;margin-left:-1px}
+/* Fehler-Lupe (js/lupe.js) */
+#lupe{border-color:#d0604f} #lupeJetzt{font-size:16px;font-weight:600;margin:6px 0 2px} #lupeJetzt.falsch{color:#ff9a8a} #lupeJetzt.richtig{color:#7be08f}
+#lupeText{color:#ccc;min-height:2.9em} #lupeWahl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px} #lupeWahl button{font-size:12px;padding:5px 8px;background:#2a2e3e} #lupeWahl button.on{background:#7a3a30}
+/* Zählleiste im Figuren-Editor */
+.zaehlspur{margin:6px 0;font-size:11px} .zaehlspur:empty{display:none}
+.zsLeiste,.zsReihe>div{position:relative;height:22px;margin-left:38px} .zsLeiste{height:14px;color:#999} .zsLeiste span{position:absolute;transform:translateX(2px)}
+.zsReihe{position:relative} .zsReihe i{position:absolute;left:0;top:4px;font-style:normal;color:#aaa;width:36px}
+.zsReihe .zs{position:absolute;top:1px;bottom:1px;box-sizing:border-box;border:1px solid #556;border-radius:4px;background:#2c3352;overflow:hidden;white-space:nowrap;padding:2px 3px;cursor:pointer}
+.zsReihe.zsD .zs{background:#4a2c3d} .zsReihe .zs.warten{background:repeating-linear-gradient(45deg,#2228,#2228 4px,#3338 4px,#3338 8px);border-style:dashed}
+.zsReihe .zs.konflikt{border-color:#ffb347;box-shadow:inset 0 0 0 1px #ffb347} .zsWarn{color:#ffc46b;margin-top:3px}
+#figSteps tr.blink{background:#4b6bfb55}
+/* Führung in Zeitlupe (js/fuehrung.js) */
+#fuehrung{border-color:#c79a2b} #fueSpuren{position:relative;margin-top:8px}
+.fuReihe{position:relative;height:24px;margin:3px 0} .fuReihe i{position:absolute;left:0;top:4px;width:54px;font-style:normal;color:#aaa;font-size:12px}
+.fuReihe>div{position:absolute;left:56px;right:0;top:0;bottom:0;background:#ffffff0a;border-radius:4px} .fuReihe em{color:#666;font-size:11px;padding:4px}
+.fuReihe span{position:absolute;top:2px;bottom:2px;border-radius:4px;font-size:10px;line-height:20px;padding:0 3px;overflow:hidden;white-space:nowrap;box-sizing:border-box}
+.fuH{background:#4b6bfb} .fuG{background:#3fae6a} .fuD{background:#c0577a}
+.fuZeiger{position:absolute;top:0;bottom:0;width:2px;background:#fff;margin-left:-1px;pointer-events:none} #fueJetzt{margin-top:6px;font-size:14px;min-height:1.4em}
+/* Tanzfläche von oben (js/raum.js) */
+#raumBild{width:100%;height:auto;margin:8px 0;border-radius:6px;cursor:pointer} #raumText button{display:block;width:100%;text-align:left;margin:4px 0;font-size:13px}

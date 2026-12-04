@@ -3,6 +3,7 @@
    wird ihr Schrittziel aus dem Schritt des Herrn und der Tanzhaltung abgeleitet. */
 const RAD=Math.PI/180, W=0.2;
 const dirv=h=>({fw:[Math.sin(h),Math.cos(h)],lf:[Math.cos(h),-Math.sin(h)]});
+const BALL=.11;   // Abstand Knöchel → Ballen (Drehpunkt des Standfußes), wie in szene.js
 const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
@@ -156,11 +157,18 @@ function doStep(st,s,sty,start,d,forced,shift,piv){
   if(sty.rise){ const t=RISE[String(s.c??'').trim()]??.5; riseA=t*sty.rise; late=t===0&&st.rise>.3; }
   const yTo=kind==='halt'?yc:(Math.abs(h2-yc)<=Math.PI+.01?h2:yc+wrap(h2-yc));
   const dY=wrap(yo-h2), yoTo=yo+(clamp(dY,-.9,.9)-dY);
+  /* Der Standfuß dreht auf dem Ballen (fester Drehpunkt am Boden), nicht um den Knöchel – sonst rutscht der Ballen seitlich weg.
+     Der Versatz des Knöchels gilt nur für die Darstellung (st.vL / st.vR): Er bleibt, solange der Fuß steht, und wird abgebaut, während
+     der Fuß beim nächsten Schritt in der Luft ist. Die Schrittpositionen der Figur bleiben dadurch unverändert. */
+  const nul=[0,0], vo=st['v'+o]||nul, vf=st['v'+f]||nul, oturn=(sty.turnout||0)*(o==='L'?1:-1), oq=add(oth,vo),
+    oball=Math.abs(yoTo-yo)>1e-3?add(oq,dirv(yo+oturn).fw,BALL):null, voNeu=oball?sub(add(oball,dirv(yoTo+oturn).fw,-BALL),oth):vo;
   const fe=kind==='platz'||kind==='halt'?.6:clamp(Math.min(d*sty.fe,.85)/d,.3,.85);
   const r={f,o,dir:s.dir,len:s.len,turn:s.turn,c:s.c,d,start,kind,weight,fe,dist,from:[...cur],to,kickAt,other:[...oth],
     yaw:[yc,yTo],oyaw:[yo,yoTo],pit:[pc,land,endP],opit:[po,oEnd],supB:st.sup,supA:weight?to:st.sup,
     sideB:st.side,sideA:weight?side:st.side,hB:h,hA:h2,rise:[st.rise,riseA],late,
     warn:!forced&&weight&&kind==='step'&&st.side===side&&!(shift&&shift.platz&&s.dir==='platz')};   // Nachrutschen beim Anfangsausgleich ist kein Fußfehler
+  r.ov=vo; if(oball){ r.oball=oball; r.oturn=oturn; } st['v'+o]=voNeu;
+  const bleibt=kind==='halt'||(kind==='platz'&&dist<=.03); r.fv=vf; r.fvBleibt=bleibt; st['v'+f]=bleibt?vf:nul;   // gesetzter Fuß: Versatz in der Luft abbauen
   st[f]=to; st['y'+f]=yTo; st['y'+o]=yoTo; st['p'+f]=endP; st['p'+o]=oEnd; st.h=h2; st.rise=riseA;
   if(weight){ st.sup=to; st.side=side; }
   return r;
@@ -198,10 +206,10 @@ function umsetzenGehen(ds,i0,alt){
   const fertig={L:false,R:false}, seite=x=>x===1?'L':'R';
   for(let i=i0;i<ds.length&&!(fertig.L&&fertig.R);i++){ const r=ds[i], f=r.f, o=r.o, vorher={...fertig};
     if(i===i0) r.hB=r.hA+wrap(alt.h-r.hA);
-    if(!fertig[f]){ r.from=[...alt[f]]; r.yaw=[r.yaw[0]+wrap(alt['y'+f]-r.yaw[0]),r.yaw[1]];
+    if(!fertig[f]){ r.from=[...alt[f]]; r.fv=alt['v'+f]||[0,0]; r.yaw=[r.yaw[0]+wrap(alt['y'+f]-r.yaw[0]),r.yaw[1]];
       if(r.kind==='halt'){ r.to=[...alt[f]]; r.yaw=[r.yaw[0],r.yaw[0]]; } else fertig[f]=true;
       r.dist=Math.hypot(r.to[0]-r.from[0],r.to[1]-r.from[1]); if(r.kind==='platz'&&r.dist>.03) r.kind='step'; }
-    if(!fertig[o]){ r.other=[...alt[o]]; r.oyaw=[alt['y'+o],alt['y'+o]]; }
+    if(!fertig[o]){ r.other=[...alt[o]]; r.oyaw=[alt['y'+o],alt['y'+o]]; delete r.oball; r.ov=alt['v'+o]||[0,0]; }
     if(!vorher[seite(r.sideB)]) r.supB=[...alt[seite(r.sideB)]];
     if(!fertig[seite(r.sideA)]) r.supA=[...alt[seite(r.sideA)]];
   }
@@ -211,7 +219,7 @@ function umsetzenGehen(ds,i0,alt){
    Sway: r.sway = 1 links, -1 rechts, 0 gerade (szene.js neigt den Oberkörper dorthin). */
 function technikAnwenden(b,sty,hs,hs0,ds,ds0){
   if(typeof technikKurz!=='function') return;
-  const td=typeof TECHNIK_DATEN!=='undefined'?TECHNIK_DATEN[b.id]:null;
+  const td=typeof TECHNIK_DATEN!=='undefined'?TECHNIK_DATEN[b.F.techId||b.id]:null;   // techId: Kopie einer Figur (Fehler-Lupe)
   for(const [recs,tdr] of [[hs.slice(hs0),td&&td.H],[ds.slice(ds0),td&&td.D]]){ if(!recs.length) continue;
     technikKurz(recs,sty,tdr).forEach((x,i)=>{ const r=recs[i];
       r.sway=x.sway==='links'?1:x.sway==='rechts'?-1:0;
@@ -308,6 +316,7 @@ function simBlock(b,H,D,beat,extra,hs,ds){
       const h=hs.findLast(x=>x.start<=r.start+1e-6); if(h&&h.blockStart===beat&&(!h.tip||h.tip===HOLD_TIP.hoch)) h.tip=r.tip||'Dame dreht '+(r.turn>0?'links':'rechts')+(h.hold==='hoch'?' unter seiner erhobenen Hand':''); } }
   }
   technikAnwenden(b,sty,hs,hs0,ds,ds0);
+  if(F.lupe&&typeof lupeAnwenden==='function') lupeAnwenden(F.lupe,hs.slice(hs0),ds.slice(ds0));   // Fehler-Lupe: Fehler in der Technik
   const end=Math.max(tH,tD);
   if(end-tH>1e-6) hs.push(Object.assign(doStep(H,{f:'L',dir:'halt',c:''},sty,tH,end-tH),meta,{hold:H.hold,holdPrev:H.hold}));
   if(end-tD>1e-6) ds.push(Object.assign(doStep(D,{f:'L',dir:'halt',c:''},sty,tD,end-tD),meta));
@@ -412,8 +421,10 @@ function evalRaw(steps,tb){
   else if(s.kind==='tap') lift=.04*bump;
   else if(s.kind==='kick'){ const kb=Math.sin(Math.PI*sm(ue)); p=lerp(p,s.kickAt,kb); lift=.22*kb; pitch+=.5*kb; }
   const feet={};
+  if(s.fv&&(s.fv[0]||s.fv[1])) p=add(p,s.fv,s.fvBleibt?1:1-ef);   // Darstellungsversatz nach einer Drehung auf dem Ballen
   feet[s.f]={p,lift,pitch,yaw:mix(s.yaw[0],s.yaw[1],ef)};
-  feet[s.o]={p:s.other,lift:0,pitch:mix(s.opit[0],s.opit[1],sm((wt-.3)/.7)),yaw:mix(s.oyaw[0],s.oyaw[1],e)};
+  const oy=mix(s.oyaw[0],s.oyaw[1],e);
+  feet[s.o]={p:s.oball?add(s.oball,dirv(oy+s.oturn).fw,-BALL):s.ov?add(s.other,s.ov):s.other,lift:0,pitch:mix(s.opit[0],s.opit[1],sm((wt-.3)/.7)),yaw:oy};
   return {feet,sup:s.supVia?durch(s.supB,s.supA,s.supVia,wt):lerp(s.supB,s.supA,wt),side:mix(s.sideB,s.sideA,wt),h:mix(s.hB,s.hA,e),
-    rise:mix(s.rise[0],s.rise[1],s.late?sm((u-.45)/.55):sm(u)),idx:i,step:s,u};
+    rise:mix(s.rise[0],s.rise[1],s.late?sm((u-.45)/.55):s.frueh?sm(u/.3):sm(u)),idx:i,step:s,u};
 }

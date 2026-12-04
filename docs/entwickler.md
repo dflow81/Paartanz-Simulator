@@ -29,6 +29,9 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/aufgabe.js` | Übungsaufgaben per Link (`#aufgabe=`), Teilen-Fenster mit QR-Code | ja |
 | `js/fquiz.js` | Quiz „❓ Figur erraten“ | ja |
 | `js/ueben.js` | Abschnitt üben (Schleife über frei gewählte Schritte), Rhythmus mittippen | ja |
+| `js/lupe.js` | Fehler-Lupe (Figur mit Fehler und richtig im Wechsel) | ja |
+| `js/fuehrung.js` | Führung in Zeitlupe (Spuren Hand, Gewicht, Drehung) | ja |
+| `js/raum.js` | Wege von oben, enge Begegnungen | ja |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -132,6 +135,14 @@ Fortschritt: `wdhFortschritt(plan, figs, seqs)` fasst je Tanz die Figuren der Ku
 - Weitere Paare haben eigene Runden: `p.off` ist der Versatz ihres Schlags zu `beat`, `drawPair(…, bt)` bekommt ihn mit. Beim Rundenwechsel des ersten Paares wächst `p.off` um dessen Rundenlänge; jedes weitere Paar wechselt, sobald `beat + p.off` seine eigene Rundenlänge erreicht.
 - Feste Anfangsstellung der Dame (`simBlock`, eigene Damenschritte): Steht sie mehr als 40 cm entfernt, wird sie für die Rechnung an den Startplatz gesetzt, und `umsetzenGehen()` lässt jeden Fuß bis zu seinem ersten Schritt am alten Platz stehen – kein Sprung.
 - `technikAnwenden()` setzt nach jeder Figur Fußaufsatz (`pit[1]`: negativ = Ferse zuerst) und `sway` (1 links, −1 rechts) aus `technikKurz()` in `js/technik.js` – dieselben Regeln und belegten Daten (`TECHNIK_DATEN`, über `block.id`) wie die Techniktabelle. `szene.js` neigt den Oberkörper danach (zusätzlich zur Neigung aus der Bewegung).
+
+## Fehler-Lupe, Führung, Wege von oben, Zählleiste
+
+- Fehler-Lupe: `LUPE_FEHLER`, `lupeFehler(F)`, `fehlerFigur(F, id, fehlerId)` in `js/figurdaten.js`. Fehler im Schrittbild ändern die Kopie der Figur; Technikfehler stehen als `F.lupe` in der Kopie und werden in `simBlock` über `lupeAnwenden()` in die Zeitleiste gesetzt (Rise mit `frueh`, Fußaufsatz). `setSource` versteht `s.figs` (Figuren nur für diese Wiedergabe), die Kopie heißt `_lupe`; `F.techId` hält die belegten Technikdaten des Originals.
+- Führung: `fuehrungDaten(H, D, a, b)` → Spuren `herr` (Haltungswechsel, Armführung), `gewicht` (Fenster der Gewichtsübertragung der Dame), `drehung` (ab 20°). `js/fuehrung.js` setzt `schleife` vom Schritt vor der Figur bis zu ihrem Ende und das Tempo auf 40 %.
+- Wege von oben: `begegnungen(wege, abstand)` fasst zusammenhängende enge Momente zusammen und meldet den engsten. `js/raum.js` tastet die Runde alle ½ Schlag ab (weitere Paare mit ihrem `off`).
+- Zählleiste: `spurDaten(tl)` (Schritte beider Rollen mit Körperdrehung, Konflikte), angezeigt von `zaehlSpur()` in `js/app.js` unter der Schritttabelle.
+- Standfuß: `doStep` setzt `r.oball` (Ballen, um den der Standfuß dreht) und führt den sichtbaren Knöchelversatz in `st.vL/st.vR`; `r.ov`/`r.fv` tragen ihn in die Zeitleiste, `evalRaw` baut ihn beim nächsten Schritt in der Luft ab (`fvBleibt` bei Platz und Pause).
 
 ## Abschnitt üben und Rhythmus mittippen
 
