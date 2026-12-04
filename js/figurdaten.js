@@ -231,6 +231,27 @@ const wdhFaellig=(plan,jetzt=Date.now())=>Object.values(plan).filter(e=>e.faelli
 /* Nächster Termin nach heute (oder null) */
 const wdhNaechster=(plan,jetzt=Date.now())=>{ const t=Object.values(plan).map(e=>e.faellig).filter(f=>f>jetzt); return t.length?Math.min(...t):null; };
 
+/* ---------- Rhythmus mittippen ----------
+   schritte: Zeitleiste eines Tänzers (Einträge mit start, c, kind); getippt wird auf das Aufsetzen jedes Schritts mit Gewicht oder Tipp.
+   rhythmusTreffer(schritte, schlag, gesamt) → {i, c, abw} – der nächste Schritt (auch der erste der nächsten Runde nach `gesamt`)
+   und die Abweichung in Schlägen (negativ = zu früh); null, wenn kein Schritt näher als einen halben Schlag liegt.
+   rhythmusAuswertung(treffer, bps) → je Zählzeit {c, n, mittel (ms), streuung (ms), urteil}; urteil 'genau' bis 60 ms, sonst 'früh'/'spät'. */
+const RHYTHMUS_GENAU=60;
+const rhythmusSchritte=schritte=>schritte.filter(r=>r.kind==='step'||r.kind==='platz'||r.kind==='tap'||r.kind==='kick');
+function rhythmusTreffer(schritte,schlag,gesamt){
+  const st=rhythmusSchritte(schritte); if(!st.length) return null;
+  let best=null;
+  const pruefe=(r,start,i)=>{ const abw=schlag-start; if(Math.abs(abw)<=.5&&(!best||Math.abs(abw)<Math.abs(best.abw))) best={i,c:String(r.c??'').trim()||String(i+1),abw}; };
+  st.forEach((r,i)=>pruefe(r,r.start,i)); if(gesamt) pruefe(st[0],gesamt,0);
+  return best;
+}
+const rhythmusUrteil=ms=>Math.abs(ms)<=RHYTHMUS_GENAU?'genau':ms<0?'früh':'spät';
+function rhythmusAuswertung(treffer,bps){
+  const g=new Map(); for(const t of treffer){ const k=t.c; if(!g.has(k)) g.set(k,[]); g.get(k).push(t.abw/bps*1000); }
+  return [...g].map(([c,ms])=>{ const m=ms.reduce((a,b)=>a+b,0)/ms.length, sd=Math.sqrt(ms.reduce((a,b)=>a+(b-m)**2,0)/ms.length);
+    return {c,n:ms.length,mittel:Math.round(m),streuung:Math.round(sd),urteil:rhythmusUrteil(m)}; });
+}
+
 /* ---------- Quiz „Welche Figur ist das?“ ----------
    Eine Runde: eine Figur des Tanzes und drei Namen zur Wahl (die richtige und zwei andere). Gewählt wird aus den Figuren der
    eingebauten Folgen (bekannte Kursfiguren); gibt es davon zu wenige, aus allen Figuren bis Silber. Figuren mit gleichem Schrittbild

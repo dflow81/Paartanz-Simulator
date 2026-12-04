@@ -1,5 +1,15 @@
 # Änderungsprotokoll
 
+## 2026-12-04 (3): Tempo unabhängig von der Bildrate, saubere Übergänge, Abschnitt üben, Rhythmus mittippen
+
+- **Tempo:** Die Wiedergabe rechnete pro Bild höchstens 50 ms weiter. Auf langsamen Rechnern (unter 20 Bildern pro Sekunde) tanzte das Paar dadurch zu langsam, bei 10 Bildern pro Sekunde nur mit halbem Tempo. Jetzt zählt der Takt die echte Zeit (bis 0,25 s je Bild); nur die weichen Bewegungen bleiben bei 50 ms begrenzt.
+- **Weitere Paare:** Jedes Paar beendet seine eigene Runde. Durch Eckfiguren kann sie länger sein (Quickstep Bronze: 68, 74 und 74 Schläge). Bisher wechselten alle nach der Runde des ersten Paares, und den anderen fehlten Schläge.
+- **Rumba-Übergang:** Beginnt eine Figur in fester Stellung (zum Beispiel Alemana aus dem Fächer) und steht die Dame woanders, wurde sie an den Startplatz versetzt; ihr Fuß sprang um bis zu 59 cm (Rumba Bronze nach dem Closed Hip Twist). Jetzt geht jeder Fuß mit seinem ersten Schritt vom alten Platz hinüber.
+- **Technik und Animation stimmen überein:** Ob der Fuß mit der Ferse oder dem Ballen aufsetzt und wohin sich der Oberkörper neigt (Sway), kommt jetzt aus denselben Technikdaten wie die Techniktabelle – belegt aus der Quelle, sonst abgeleitet. Beispiel: Slowfox Basic Weave, Dame Schritt 1 „Ferse → Spitze“.
+- **Abschnitt üben:** Unter „🔁 Üben“ Anfang und Ende beim gerade getanzten Schritt setzen, etwa die letzten zwei Schritte einer Figur und die ersten drei der nächsten. Der Abschnitt läuft in Schleife, mit dem Tempo-Trainer ab 60 % und jede Runde schneller.
+- **🥁 Rhythmus mittippen:** Zu jedem Schritt die Leertaste oder „Tipp“ drücken. Angezeigt wird sofort „genau“, „zu früh“ oder „zu spät“ (in ms) und je Zählzeit der Durchschnitt – so sieht man, ob man etwa das „und“ im Cha-Cha immer zu früh setzt.
+- **Tests:** keine Fußsprünge in allen eingebauten Folgen, Fußarbeit der Animation gleich der Tabelle in allen belegten Figuren, Sway im Basic Weave, Rhythmus-Auswertung; im Browser Tempo bei 10 Bildern pro Sekunde, eigene Runden der weiteren Paare, Abschnitt üben und Mittippen.
+
 ## 2026-12-04 (2): Fortschritt, Figuren-Quiz, QR-Code, mehr Tänze zum Einstieg
 
 - **Fortschritt:** Im Dialog „Tanzen lernen“ zeigt „📊 Dein Fortschritt“ je Tanz, wie viele Figuren der Kursfolgen schon gelernt (◐) und sicher (✔, kommt erst in zwei Wochen oder später wieder) sind, dazu die geübten Übergänge. Eine Figur antippen startet den Lernmodus.

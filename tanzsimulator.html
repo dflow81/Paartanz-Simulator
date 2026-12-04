@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1b1d24">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="tanzsimulator.css?v=2612041400">
+<link rel="stylesheet" href="tanzsimulator.css?v=2612041800">
 </head>
 <body>
 <div id="ui">
@@ -45,6 +45,10 @@
       <summary>🔁 Üben</summary>
       <div class="chk"><input type="checkbox" id="loopFig"><span>Aktuelle Figur wiederholen</span></div>
       <div class="chk"><input type="checkbox" id="trainer"><span>Tempo-Trainer: bei 60 % beginnen, jede Runde 10 % schneller</span></div>
+      <div class="abschnitt"><label>Abschnitt üben <small>– etwa die letzten Schritte einer Figur und die ersten der nächsten</small></label>
+        <div class="row"><button id="absA" class="sec" title="Der gerade getanzte Schritt wird der Anfang der Übungsschleife">⟦ Anfang: hier</button><button id="absB" class="sec" title="Der gerade getanzte Schritt wird das Ende der Übungsschleife">Ende: hier ⟧</button><button id="absAus" class="mini sec" hidden title="Abschnitt aufheben">✕</button></div>
+        <div id="absInfo" class="info"></div></div>
+      <div class="row"><button id="rhBtn" class="sec" title="Zu jedem Schritt die Leertaste drücken – du siehst, ob du zu früh oder zu spät warst">🥁 Rhythmus mittippen</button></div>
       <div class="chk"><input type="checkbox" id="mirror"><span>Spiegelbild (zum Mittanzen vor dem Bildschirm)</span></div>
       <div class="chk"><input type="checkbox" id="tips" checked><span>Führungshinweise einblenden</span></div>
       <label>Wer ist zu sehen?</label>
@@ -264,6 +268,12 @@
     <div class="row" id="linkKnoepfe"></div>
   </div>
 </div>
+<!-- Rhythmus mittippen (js/ueben.js) -->
+<div id="rhythmus" hidden>
+  <div class="lhead"><b id="rhTitel"></b><button id="rhZu" class="mini sec" title="Beenden">✕</button></div>
+  <div id="rhText"></div>
+  <div class="row"><button id="rhTipp">👟 Tipp</button><button id="rhNeu" class="sec">Neu zählen</button></div>
+</div>
 <!-- Quiz „Welche Figur ist das?“ (js/fquiz.js) -->
 <div id="fquiz" hidden>
   <div class="lhead"><b id="fqTitel"></b><button id="fqZu" class="mini sec" title="Quiz beenden">✕</button></div>
@@ -316,45 +326,46 @@
   <span class="dot" style="background:#ff4d6d"></span>Dame &nbsp;|&nbsp; Maus: drehen / zoomen</div>
 
 <!-- Figuren-Bibliothek und Schritt-Engine (normale Skripte, damit die Seite auch direkt von der Festplatte läuft) -->
-<script src="js/basis.js?v=2612041400"></script>
-<script src="figuren/standard.js?v=2612041400"></script>
-<script src="figuren/latein.js?v=2612041400"></script>
-<script src="figuren/gesellschaft.js?v=2612041400"></script>
-<script src="figuren/karibik.js?v=2612041400"></script>
-<script src="figuren/weitere.js?v=2612041400"></script>
-<script src="figuren/mehr.js?v=2612041400"></script>
-<script src="figuren/wtp.js?v=2612041400"></script>
-<script src="figuren/neu.js?v=2612041400"></script>
-<script src="figuren/kurs.js?v=2612041400"></script>
-<script src="figuren/profi.js?v=2612041400"></script>
-<script src="figuren/belegt.js?v=2612041400"></script>
-<script src="figuren/folgen.js?v=2612041400"></script>
-<script src="figuren/info.js?v=2612041400"></script>
-<script src="figuren/lehrplan.js?v=2612041400"></script>
-<script src="figuren/quellen.js?v=2612041400"></script>
-<script src="figuren/annemarie.js?v=2612041400"></script>
-<script src="figuren/kreistanz.js?v=2612041400"></script>
-<script src="figuren/arme.js?v=2612041400"></script>
-<script src="figuren/syllabus.js?v=2612041400"></script>
-<script src="figuren/aliase.js?v=2612041400"></script>
-<script src="js/speicher.js?v=2612041400"></script>
-<script src="js/engine.js?v=2612041400"></script>
-<script src="js/figurdaten.js?v=2612041400"></script>
-<script src="js/technik.js?v=2612041400"></script>
-<script src="lib/three.js?v=2612041400"></script>
-<script src="lib/OrbitControls.js?v=2612041400"></script>
-<script src="lib/Reflector.js?v=2612041400"></script>
-<script src="js/szene.js?v=2612041400"></script>
-<script src="js/app.js?v=2612041400"></script>
-<script src="js/lernen.js?v=2612041400"></script>
-<script src="js/anschluss.js?v=2612041400"></script>
-<script src="js/wiederholen.js?v=2612041400"></script>
-<script src="js/suche.js?v=2612041400"></script>
-<script src="js/qr.js?v=2612041400"></script>
-<script src="js/aufgabe.js?v=2612041400"></script>
-<script src="js/fquiz.js?v=2612041400"></script>
-<script src="js/profi.js?v=2612041400"></script>
-<script src="js/stream.js?v=2612041400"></script>
-<script src="js/editor.js?v=2612041400"></script>
+<script src="js/basis.js?v=2612041800"></script>
+<script src="figuren/standard.js?v=2612041800"></script>
+<script src="figuren/latein.js?v=2612041800"></script>
+<script src="figuren/gesellschaft.js?v=2612041800"></script>
+<script src="figuren/karibik.js?v=2612041800"></script>
+<script src="figuren/weitere.js?v=2612041800"></script>
+<script src="figuren/mehr.js?v=2612041800"></script>
+<script src="figuren/wtp.js?v=2612041800"></script>
+<script src="figuren/neu.js?v=2612041800"></script>
+<script src="figuren/kurs.js?v=2612041800"></script>
+<script src="figuren/profi.js?v=2612041800"></script>
+<script src="figuren/belegt.js?v=2612041800"></script>
+<script src="figuren/folgen.js?v=2612041800"></script>
+<script src="figuren/info.js?v=2612041800"></script>
+<script src="figuren/lehrplan.js?v=2612041800"></script>
+<script src="figuren/quellen.js?v=2612041800"></script>
+<script src="figuren/annemarie.js?v=2612041800"></script>
+<script src="figuren/kreistanz.js?v=2612041800"></script>
+<script src="figuren/arme.js?v=2612041800"></script>
+<script src="figuren/syllabus.js?v=2612041800"></script>
+<script src="figuren/aliase.js?v=2612041800"></script>
+<script src="js/speicher.js?v=2612041800"></script>
+<script src="js/engine.js?v=2612041800"></script>
+<script src="js/figurdaten.js?v=2612041800"></script>
+<script src="js/technik.js?v=2612041800"></script>
+<script src="lib/three.js?v=2612041800"></script>
+<script src="lib/OrbitControls.js?v=2612041800"></script>
+<script src="lib/Reflector.js?v=2612041800"></script>
+<script src="js/szene.js?v=2612041800"></script>
+<script src="js/app.js?v=2612041800"></script>
+<script src="js/lernen.js?v=2612041800"></script>
+<script src="js/anschluss.js?v=2612041800"></script>
+<script src="js/wiederholen.js?v=2612041800"></script>
+<script src="js/suche.js?v=2612041800"></script>
+<script src="js/qr.js?v=2612041800"></script>
+<script src="js/aufgabe.js?v=2612041800"></script>
+<script src="js/fquiz.js?v=2612041800"></script>
+<script src="js/ueben.js?v=2612041800"></script>
+<script src="js/profi.js?v=2612041800"></script>
+<script src="js/stream.js?v=2612041800"></script>
+<script src="js/editor.js?v=2612041800"></script>
 </body>
 </html>

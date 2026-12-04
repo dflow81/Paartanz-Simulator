@@ -32,6 +32,14 @@ function riseText(steps,i,sty){
   if(d>.05) return 'beginnt am Ende zu heben';
   return b>=.6?'oben':'unten';
 }
+/* Sway (Neigung) eines Schritts, abgeleitet: in den Schwungtänzen bei Drehung zur Gegenseite der Drehung */
+function swayVon(steps,i,sty){
+  if(!sty.std||!sty.rise) return '–';
+  const s=steps[i], prev=steps[i-1], turn=+s.turn||0, dreht=turn!==0||(prev&&(+prev.turn||0)!==0);
+  return i>0&&dreht&&!OHNE_GEWICHT.has(s.dir)?(turn||(prev&&+prev.turn)||0)<0?'rechts':'links':'gerade';
+}
+/* Nur Fußarbeit und Sway – für die Animation (js/engine.js), schnell genug für jede Simulation. Gleiche Regeln wie technikVon. */
+const technikKurz=(steps,sty,td)=>steps.map((s,i)=>({technik:td&&td.fuss&&td.fuss[i]||fussTechnik(s.dir,sty),sway:td&&td.sway&&td.sway[i]||swayVon(steps,i,sty)}));
 /* Technik eines ganzen Ablaufs. steps = Schritte einer Figur oder Einträge der Zeitleiste; alle Angaben aus Sicht dieses Tänzers */
 function technikVon(steps,sty,td){   // td: belegte Technikdaten dieser Rolle {fuss:[], sway:[]} aus TECHNIK_DATEN – ersetzen die abgeleiteten Werte
   let last=null;
@@ -45,7 +53,7 @@ function technikVon(steps,sty,td){   // td: belegte Technikdaten dieser Rolle {f
       rise:rt,heben:rt==='hebt'?'hebt':rt==='beginnt am Ende zu heben'?'am Ende':/^oben/.test(rt)?'oben':'–',senken:/senkt/.test(rt)?'am Ende':'–',
       cbm:!!sty.std&&Math.abs(turn)>=30&&/^(vor|rueck|vorAussen|rueckAussen|diagVor)$/.test(dir),
       cbmp:/^kreuz|Aussen$/.test(dir),
-      sway:sty.std&&sty.rise?(i>0&&dreht&&gewicht?(turn||(prev&&+prev.turn)||0)<0?'rechts':'links':'gerade'):'–',quelle:false,
+      sway:swayVon(steps,i,sty),quelle:false,
       ...(td&&td.fuss&&td.fuss[i]?{technik:td.fuss[i],heel:/H/.test(td.fuss[i]),toe:/T/.test(td.fuss[i]),ball:/B/.test(td.fuss[i]),flat:/F/.test(td.fuss[i]),quelle:true}:{}),
       ...(td&&td.sway&&td.sway[i]?{sway:td.sway[i],swayQuelle:true}:{})};
   });
@@ -138,7 +146,7 @@ function qualitaetAlle(tanz,figs=allFigs()){
 function technikFigur(F,id){
   const sty=styleOf(F.dance), td=typeof TECHNIK_DATEN!=='undefined'&&TECHNIK_DATEN[id], raum={...ROOM}, ls=lastSteer;
   try{ ROOM.w=8; ROOM.d=6;
-    const t=simulate([{F,item:0,rep:1,reps:1}],{H:startH(0,ROOM.d/2-ROOM.margin,Math.PI/2),noSteer:true});
+    const t=simulate([{F,id,item:0,rep:1,reps:1}],{H:startH(0,ROOM.d/2-ROOM.margin,Math.PI/2),noSteer:true});
     const rolle=(w,tdr)=>{ const st=t[w].filter(r=>r.kind!=='halt'||r.dir==='halt'), tx=technikVon(st,sty,tdr);
       return tx.map((x,i)=>{ const a=ausrichtung(st[i].to,st[i].hA); return {...x,ausrichtung:a.kurz,ausrichtungText:a.lang}; }); };
     return {H:rolle('H',td&&td.H),D:rolle('D',td&&td.D)};

@@ -101,7 +101,7 @@ function startD(H,sty,hold){
 function flatten(src,figs=allFigs()){
   const out=[];
   src.items.forEach((it,i)=>{const F=figs[it.fig]; if(!F||!F.steps||!F.steps.length) return;
-    const n=Math.max(1,it.rep||1); for(let r=0;r<n;r++) out.push({F,item:i,rep:r+1,reps:n});});
+    const n=Math.max(1,it.rep||1); for(let r=0;r<n;r++) out.push({F,id:it.fig,item:i,rep:r+1,reps:n});});
   return out;
 }
 /* Ein Schritt eines Tänzers. Die Richtung gilt aus der Blickrichtung VOR der Drehung; gedreht wird auf dem gesetzten Fuß.
@@ -191,6 +191,34 @@ function startWand(i=0,F,n=1){ const st=F&&START_LOD.has(F.dance)?'LOD':WAND.sta
   let r=sl, k=0; while(r>seiten[k][0]&&k<3){ r-=seiten[k][0]; k++; } r=Math.min(Math.max(r,.6),seiten[k][0]-.6);   // nicht genau in die Ecke
   const [x,z]=seiten[k][1](r), lod=seiten[k][2];
   return startH(x,z,lod-(st==='W'?Math.PI/2:st==='DW'?Math.PI/4:0)); }
+/* Die Dame wurde für eine Figur aus fester Stellung (z. B. Alemana aus dem Fächer) an ihren Startplatz gesetzt. Damit ihre Füße nicht
+   springen, beginnt jeder Fuß beim alten Platz: Bis er zum ersten Mal tritt, steht er noch dort, und sein erster Schritt führt vom alten
+   Platz zum neuen Ziel. Auch Blickrichtung und Standfuß beginnen bei der alten Stellung. */
+function umsetzenGehen(ds,i0,alt){
+  const fertig={L:false,R:false}, seite=x=>x===1?'L':'R';
+  for(let i=i0;i<ds.length&&!(fertig.L&&fertig.R);i++){ const r=ds[i], f=r.f, o=r.o, vorher={...fertig};
+    if(i===i0) r.hB=r.hA+wrap(alt.h-r.hA);
+    if(!fertig[f]){ r.from=[...alt[f]]; r.yaw=[r.yaw[0]+wrap(alt['y'+f]-r.yaw[0]),r.yaw[1]];
+      if(r.kind==='halt'){ r.to=[...alt[f]]; r.yaw=[r.yaw[0],r.yaw[0]]; } else fertig[f]=true;
+      r.dist=Math.hypot(r.to[0]-r.from[0],r.to[1]-r.from[1]); if(r.kind==='platz'&&r.dist>.03) r.kind='step'; }
+    if(!fertig[o]){ r.other=[...alt[o]]; r.oyaw=[alt['y'+o],alt['y'+o]]; }
+    if(!vorher[seite(r.sideB)]) r.supB=[...alt[seite(r.sideB)]];
+    if(!fertig[seite(r.sideA)]) r.supA=[...alt[seite(r.sideA)]];
+  }
+}
+/* Fußarbeit und Neigung (Sway) der Animation aus denselben Technikdaten wie die Techniktabelle (technikKurz in js/technik.js, gleiche Regeln wie technikVon):
+   belegte Werte aus TECHNIK_DATEN, sonst die abgeleiteten. Fußarbeit: H… = Ferse setzt zuerst auf, T…/B… = Ballen zuerst.
+   Sway: r.sway = 1 links, -1 rechts, 0 gerade (szene.js neigt den Oberkörper dorthin). */
+function technikAnwenden(b,sty,hs,hs0,ds,ds0){
+  if(typeof technikKurz!=='function') return;
+  const td=typeof TECHNIK_DATEN!=='undefined'?TECHNIK_DATEN[b.id]:null;
+  for(const [recs,tdr] of [[hs.slice(hs0),td&&td.H],[ds.slice(ds0),td&&td.D]]){ if(!recs.length) continue;
+    technikKurz(recs,sty,tdr).forEach((x,i)=>{ const r=recs[i];
+      r.sway=x.sway==='links'?1:x.sway==='rechts'?-1:0;
+      if(r.kind!=='step'||!x.technik) return; const erst=x.technik.replace(/[^HTBF]/g,'')[0];
+      if(erst==='H'&&r.pit[1]>=0) r.pit[1]=-.4*Math.max(.4,Math.min(1,r.dist/.3));
+      else if((erst==='T'||erst==='B')&&r.pit[1]<=0) r.pit[1]=.3; }); }
+}
 function simBlock(b,H,D,beat,extra,hs,ds){
   const hs0=hs.length, ds0=ds.length;   // für den Bogenweg der Dame (Ende der Funktion)
   const F=b.F, sty=styleOf(F.dance), c0=parseInt(F.steps[0].c);
@@ -198,9 +226,10 @@ function simBlock(b,H,D,beat,extra,hs,ds){
   const meta={fig:figTitle(F),item:b.item,rep:b.rep,reps:b.reps,sty,name:F.name,blockStart:beat,meter:taktVon(F.dance),off:c0>0?c0-1:0};
   const own=Array.isArray(F.dame)&&F.dame.length>0, ohneLenk=/^(halt|tap|tapSeit|tapRueck|kick)$/, nsB=F.steps.filter(s=>!ohneLenk.test(s.dir)).length, ex=extra*Math.min(1,8/Math.max(1,nsB)),
     tw=s=>ex&&!ohneLenk.test(s.dir)?{...s,turn:(+s.turn||0)+ex}:s;   // Raumlenkung je Schritt; Tipps ohne Gewicht drehen nicht mit, lange Figuren (über 8 Schritte) anteilig weniger
+  let altD=null;   // Stellung der Dame vor dem Umsetzen (siehe unten: sie geht mit den ersten Schritten hinüber, statt zu springen)
   if(own){ // Figur beginnt in einer festen Stellung (z. B. aus dem Fächer): Steht die Dame ganz woanders, etwa beim Üben in Schleife, beginnt sie dort
     const h0=HOLDS[F.steps[0].hold]?F.steps[0].hold:'zu', g0=holdGeo(h0,sty);
-    if(g0.exact||g0.face===0){ const want=startD(H,sty,h0), c=lerp(D.L,D.R,.5), w=lerp(want.L,want.R,.5); if(Math.hypot(c[0]-w[0],c[1]-w[1])>.4) Object.assign(D,want); }
+    if(g0.exact||g0.face===0){ const want=startD(H,sty,h0), c=lerp(D.L,D.R,.5), w=lerp(want.L,want.R,.5); if(Math.hypot(c[0]-w[0],c[1]-w[1])>.4){ altD=structuredClone(D); Object.assign(D,want); } }
     /* Beginnt die Figur in der Promenade, steht die Dame nicht frontal vor dem Herrn, sondern in der V-Stellung: Blick ¼ links von seinem
        (Herr Diagonale Wand, Dame Diagonale Mitte). Ihre Schritte aus der Quelle (vor und über Kreuz …) beziehen sich auf diese Blickrichtung. */
     if(h0==='prom') D.h=H.h+Math.PI/2; }
@@ -274,9 +303,11 @@ function simBlock(b,H,D,beat,extra,hs,ds){
       const l=Math.hypot(sh[0],sh[1]); if(l>.25) sh=[sh[0]*.25/l,sh[1]*.25/l];
     }
     const d0=ds.length; tD=run(D,Math.hypot(sh[0],sh[1])>.004?sh:null,ds);
+    if(altD) umsetzenGehen(ds,d0,altD);
     for(let i=d0;i<ds.length;i++){ const r=ds[i]; if(r.tip||Math.abs(+r.turn||0)>=135){ // Hinweise der Dame beim passenden Schritt des Herrn zeigen
       const h=hs.findLast(x=>x.start<=r.start+1e-6); if(h&&h.blockStart===beat&&(!h.tip||h.tip===HOLD_TIP.hoch)) h.tip=r.tip||'Dame dreht '+(r.turn>0?'links':'rechts')+(h.hold==='hoch'?' unter seiner erhobenen Hand':''); } }
   }
+  technikAnwenden(b,sty,hs,hs0,ds,ds0);
   const end=Math.max(tH,tD);
   if(end-tH>1e-6) hs.push(Object.assign(doStep(H,{f:'L',dir:'halt',c:''},sty,tH,end-tH),meta,{hold:H.hold,holdPrev:H.hold}));
   if(end-tD>1e-6) ds.push(Object.assign(doStep(D,{f:'L',dir:'halt',c:''},sty,tD,end-tD),meta));
@@ -294,7 +325,7 @@ function eckBlock(prevF,nextF,p0,figs){
   if(voraus>ECK_ABST||typeof uebergang!=='function') return null;
   for(const id of ECKFIGUR[nextF.dance]||[]){ const C=figs[id]; if(!C||C===nextF) continue;
     const mc=figMeta(C,id); if((prevF&&!uebergang(figMeta(prevF),mc).ok)||!uebergang(mc,figMeta(nextF)).ok) continue;
-    return {F:{...C,name:'Ecke: '+C.name},rep:1,reps:1,ecke:lod.join()}; }
+    return {F:{...C,name:'Ecke: '+C.name},id,rep:1,reps:1,ecke:lod.join()}; }
   return null;
 }
 /* Bogenweg: Führt der Weg der Dame (Fuß und Körpergewicht) näher als BOGEN.r am Herrn vorbei, geht sie in einem Bogen um ihn herum

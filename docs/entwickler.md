@@ -28,6 +28,7 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/qr.js` | QR-Code-Kodierer (Byte-Modus, Fehlerkorrektur M/L, Version 1–40) | ja |
 | `js/aufgabe.js` | Übungsaufgaben per Link (`#aufgabe=`), Teilen-Fenster mit QR-Code | ja |
 | `js/fquiz.js` | Quiz „❓ Figur erraten“ | ja |
+| `js/ueben.js` | Abschnitt üben (Schleife über frei gewählte Schritte), Rhythmus mittippen | ja |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -124,6 +125,17 @@ Logik in `js/figurdaten.js` (ohne Fenster testbar): `wdhEintragen(plan, daten, o
 `js/wiederholen.js` trägt ein: im Lernmodus beim Abschluss der letzten Stufe einer Figur (`ok`, wenn währenddessen keine Stufe zurück), im Anschluss-Trainer bei „Fertig“ (`ok` ohne Fehlversuch). Wiederholt wird eine Figur ab Stufe 3, ein Übergang über `anschlussFuer(a, b, titel)`.
 
 Fortschritt: `wdhFortschritt(plan, figs, seqs)` fasst je Tanz die Figuren der Kursfolgen (`k_…`) zusammen (gelernt = im Plan, sicher = Stufe ≥ `WDH_SICHER` = 3, also ≥ 14 Tage). Angezeigt in „📊 Dein Fortschritt“ im Einstieg (`fortschrittZeigen` in `js/lernen.js`). Export und Import nehmen den Plan mit (`wdh`), `wdhZusammen(alt, neu)` behält je Übung den zuletzt geübten Stand.
+
+## Wiedergabezeit, weitere Paare, Technik in der Animation
+
+- `animate()` in `js/app.js`: `beat` läuft mit der echten Zeit (`dtTakt`, höchstens 0,25 s je Bild), die Glättung der Bewegungen mit `dt` (höchstens 50 ms). `taktZeit` merkt sich den Zeitpunkt, damit `js/ueben.js` beim Mittippen zwischen zwei Bildern genau rechnen kann.
+- Weitere Paare haben eigene Runden: `p.off` ist der Versatz ihres Schlags zu `beat`, `drawPair(…, bt)` bekommt ihn mit. Beim Rundenwechsel des ersten Paares wächst `p.off` um dessen Rundenlänge; jedes weitere Paar wechselt, sobald `beat + p.off` seine eigene Rundenlänge erreicht.
+- Feste Anfangsstellung der Dame (`simBlock`, eigene Damenschritte): Steht sie mehr als 40 cm entfernt, wird sie für die Rechnung an den Startplatz gesetzt, und `umsetzenGehen()` lässt jeden Fuß bis zu seinem ersten Schritt am alten Platz stehen – kein Sprung.
+- `technikAnwenden()` setzt nach jeder Figur Fußaufsatz (`pit[1]`: negativ = Ferse zuerst) und `sway` (1 links, −1 rechts) aus `technikKurz()` in `js/technik.js` – dieselben Regeln und belegten Daten (`TECHNIK_DATEN`, über `block.id`) wie die Techniktabelle. `szene.js` neigt den Oberkörper danach (zusätzlich zur Neigung aus der Bewegung).
+
+## Abschnitt üben und Rhythmus mittippen
+
+`js/ueben.js`: „Anfang: hier“ / „Ende: hier“ nehmen den Schritt des Herrn an der aktuellen Stelle und setzen die globale `schleife` (wie der Anschluss-Trainer). Wird `schleife` von außen ersetzt (Folgenwechsel, Trainer), verfällt der Abschnitt. Mittippen: `rhythmusTreffer(schritte, schlag, gesamt)` sucht den nächsten Schritt mit Gewicht oder Tipp (auch den ersten der nächsten Runde), `rhythmusAuswertung(treffer, bps)` mittelt je Zählzeit; „genau“ heißt höchstens `RHYTHMUS_GENAU` = 60 ms daneben.
 
 ## Quiz „Figur erraten“
 

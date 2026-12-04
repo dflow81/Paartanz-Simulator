@@ -325,6 +325,32 @@ test('Einstieg: jede Einstiegsfolge gibt es und sie ist vom gleichen Tanz',()=>{
       if(a.join()!==b.join()) f.push('Format'); if(!m[n-8][8]) f.push('dunkles Modul'); return f.join(','); })()`); if(r) bad.push(L+': '+r); }
     return liste(bad); }); }
 
+/* ---------- Bewegung: keine Fußsprünge, Fußarbeit und Sway wie in der Techniktabelle ---------- */
+test('kein Fuß springt zwischen zwei Schritten (alle eingebauten Folgen, beide Rollen)',()=>liste(R(`(()=>{ const out=[];
+  for(const [k,q] of Object.entries(DEFAULT_SEQS)){ const tl=simulate(flatten(q),{H:startH()});
+    for(const [w,rs] of [['Herr',tl.H],['Dame',tl.D]]){ const pos={};
+      for(const r of rs){ for(const [f,p] of [[r.f,r.from],[r.o,r.other]]) if(pos[f]&&Math.hypot(p[0]-pos[f][0],p[1]-pos[f][1])>.15){ out.push(k+' '+w+' '+f+' bei '+r.name); break; }
+        pos[r.f]=r.to; pos[r.o]=r.other; } } }
+  return out; })()`)));
+test('Rumba Bronze: Dame geht vom Closed Hip Twist in die Alemana, ohne zu springen',()=>{ const r=R(`(()=>{ const tl=simulate(flatten(DEFAULT_SEQS.k_rumba3),{H:startH()}), i=tl.D.findIndex(r=>/Alemana/.test(r.name)), a=tl.D[i-1], b=tl.D[i];
+  return [b.f===a.f?Math.hypot(b.from[0]-a.to[0],b.from[1]-a.to[1]):Math.hypot(b.from[0]-a.other[0],b.from[1]-a.other[1]), b.f===a.f?Math.hypot(b.other[0]-a.other[0],b.other[1]-a.other[1]):Math.hypot(b.other[0]-a.to[0],b.other[1]-a.to[1])]; })()`);
+  return r.every(x=>x<.02)||'Sprung: '+r.map(x=>Math.round(x*100)+' cm').join(', '); });
+test('Animation setzt den Fuß so auf wie die Techniktabelle (Ferse oder Ballen zuerst, alle belegten Figuren)',()=>liste(R(`(()=>{ const out=[];
+  for(const id of Object.keys(TECHNIK_DATEN)){ const F=BUILTIN[id]; if(!F) continue; const t=simulate([{F,id,item:0,rep:1,reps:1}],{H:startH(),noSteer:true}), tf=technikFigur(F,id);
+    for(const w of ['H','D']) t[w].forEach((r,i)=>{ const x=tf[w][i]; if(!x||r.kind!=='step') return; const e=x.technik.replace(/[^HTBF]/g,'')[0];
+      if((e==='H'&&!(r.pit[1]<0))||((e==='T'||e==='B')&&!(r.pit[1]>0))) out.push(F.name+' '+w+' Schritt '+(i+1)+': Tabelle '+x.technik+', Animation '+(r.pit[1]<0?'Ferse':'Ballen')); }); }
+  return out; })()`)));
+test('Sway der Animation wie in der Tabelle: Slowfox Basic Weave',()=>{ const r=R(`(()=>{ const t=simulate([{F:BUILTIN.b_sf_bweave,id:'b_sf_bweave',item:0,rep:1,reps:1}],{H:startH(),noSteer:true}); return t.H.map(r=>r.sway).join()+'|'+t.D.map(r=>r.sway).join(); })()`);
+  return r==='0,1,1,0,-1,-1|0,-1,-1,0,1,1'||r; });
+
+/* ---------- Rhythmus mittippen ---------- */
+test('Rhythmus: nächster Schritt, Abweichung und Vorzeichen; kein Treffer weit weg; erster Schritt der nächsten Runde',()=>{ const r=R(`(()=>{ const st=[{start:0,c:'1',kind:'step'},{start:1,c:'2',kind:'step'},{start:2,c:'3',kind:'halt'},{start:2.5,c:'&',kind:'step'}];
+  const a=rhythmusTreffer(st,.9,4), b=rhythmusTreffer(st,2.3,4), e=rhythmusTreffer(st,1.62,4), c=rhythmusTreffer(st,3.9,4), d=rhythmusTreffer(st,2.05,4);
+  return [a.c,a.abw.toFixed(2),b.c,c.c,c.abw.toFixed(2),d.c,d.abw.toFixed(2),e].join(); })()`);
+  return r==='2,-0.10,&,1,-0.10,&,-0.45,'||r; });
+test('Rhythmus-Auswertung: Mittel je Zählzeit in ms und Urteil',()=>{ const r=R(`JSON.stringify(rhythmusAuswertung([{c:'1',abw:-.2},{c:'1',abw:-.1},{c:'2',abw:.02}],2))`);
+  return r==='[{"c":"1","n":2,"mittel":-75,"streuung":25,"urteil":"früh"},{"c":"2","n":1,"mittel":10,"streuung":0,"urteil":"genau"}]'||r; });
+
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);
 for(const f of fehler) console.log('  ✖ '+f);

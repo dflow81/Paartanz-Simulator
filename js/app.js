@@ -1,7 +1,8 @@
 /* ================= Wiedergabe ================= */
 const $=id=>document.getElementById(id);
-let schleife=null;   // Übungsschleife über einen Schlagbereich {a,b,runde} (Anschluss-Trainer, js/anschluss.js)
+let schleife=null;   // Übungsschleife über einen Schlagbereich {a,b,runde} (Anschluss-Trainer, js/anschluss.js; Abschnitt üben, js/ueben.js)
 let taktBasis=0;   // Schläge aus früheren Durchläufen: hält die betonte „1“ über das Wiederholen hinweg im Takt
+let taktZeit=0;   // Zeitpunkt (performance.now), zu dem `beat` zuletzt weitergezählt wurde – für genaues Mittippen (js/ueben.js)
 let src=null, blocks=[], tl=null, beat=0, playing=true, lastH=-1, lastD=-1, lastBeatIdx=-99, stepTarget=null, curItem=-1, lastSaid=-1;
 const speedEl=$('speed');
 /* Musik-Zustand (steht oben, weil schon beim ersten Laden einer Folge das Tempo gebraucht wird) */
@@ -19,7 +20,7 @@ function setSource(s){
   src=s; blocks=flatten(s);
   if(!blocks.length){tl=null;$('seqlist').innerHTML='<div>Diese Folge enthält keine Schritte.</div>';return;}
   const wand=wandHier(blocks[0].F);   // an der Wand entlang: Start an der langen Seite, weitere Paare an den anderen Seiten
-  const nPaare=1+extra.filter(p=>p.on).length; tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F,nPaare):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; { const andere=[tl]; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F,nPaare):startH(...startPos(i)),andere:andere.slice()}); andere.push(p.tl); p.next=null; p.H.reset(); p.D.reset(); } }); }   // Ballsaal: jedes weitere Paar weicht den schon berechneten aus
+  const nPaare=1+extra.filter(p=>p.on).length; tl=simulate(blocks,{H:wand?startWand(0,blocks[0].F,nPaare):startH()}); taktBasis=0; beat=$('countIn').checked?-tl.H[0].meter-tl.H[0].off:0; slow.clear(); exItem=-1; { const andere=[tl]; extra.forEach((p,i)=>{ if(p.on){ p.tl=simulate(blocks,{H:wand?startWand(i+1,blocks[0].F,nPaare):startH(...startPos(i)),andere:andere.slice()}); andere.push(p.tl); p.next=null; p.off=0; p.H.reset(); p.D.reset(); } }); }   // Ballsaal: jedes weitere Paar weicht den schon berechneten aus
   // Zustand der vorherigen Folge zurücksetzen: Einzelschritt-Ziel, Fußspuren, Schrittmarkierungen, Tänzerhaltung
   lastH=lastD=-1; lastBeatIdx=-99; stepTarget=null; curItem=-1; lastSaid=-1; schleife=null; clearPrints(); clearDiagram(); herr.reset(); dame.reset(); if(typeof quizZurueck==='function') quizZurueck();
   const figs=allFigs(), warn=new Set(tl.H.concat(tl.D).filter(r=>r.warn).map(r=>r.item));
@@ -165,7 +166,7 @@ function figOptions(sel,side=0){ // Figuren des gewählten Tanzes; eine bereits 
 function seqFootInfo(){
   const figs=allFigs(), info=[]; let st={H:startH()};
   seqEdit.items.forEach((it,i)=>{ const F=figs[it.fig], row={side:st.H.side,bad:false}; info.push(row); if(!F||!F.steps||!F.steps.length) return;
-    const bl=[]; for(let r=0;r<Math.max(1,it.rep||1);r++) bl.push({F,item:i,rep:r+1,reps:1});
+    const bl=[]; for(let r=0;r<Math.max(1,it.rep||1);r++) bl.push({F,id:it.fig,item:i,rep:r+1,reps:1});
     const res=simulate(bl,st); row.bad=res.H.concat(res.D).some(r=>r.warn); st=res.end; });
   return info;
 }
@@ -596,8 +597,8 @@ function syncMusic(dt){
 /* Haltung zwischen zwei Stellungen überblenden (Partnerwechsel: die Dame wandert zum nächsten Paar) */
 const mischPose=(a,b,w)=>{ const o={...a,sup:lerp(a.sup,b.sup,w),h:a.h+wrap(b.h-a.h)*w,feet:{}};
   for(const k of ['L','R']) o.feet[k]={...a.feet[k],p:lerp(a.feet[k].p,b.feet[k].p,w),yaw:a.feet[k].yaw+wrap(b.feet[k].yaw-a.feet[k].yaw)*w}; return o; };
-function drawPair(h,d,tlx,dt,tlZiel,w){
-  const ep=evalPair(tlx,beat), pH=ep.H, pD=tlZiel&&w>0?mischPose(ep.D,evalPair(tlZiel,beat).D,w):ep.D, s=pH.step, sty=s.sty;
+function drawPair(h,d,tlx,dt,tlZiel,w,bt=beat){   // bt: Schlag dieses Paares (weitere Paare haben ihre eigene Runde)
+  const beat=bt, ep=evalPair(tlx,beat), pH=ep.H, pD=tlZiel&&w>0?mischPose(ep.D,evalPair(tlZiel,beat).D,w):ep.D, s=pH.step, sty=s.sty;
     // Übergang zwischen zwei Tanzhaltungen
     const hb=sm(pH.u/.6), closed=mix(isClosed(s.holdPrev),isClosed(s.hold),hb), prom=mix(isProm(s.holdPrev),isProm(s.hold),hb);
     h.update(pH,sty,dt,beat,{prom:.3*prom,closed}); d.update(pD,sty,dt,beat,{prom:-.3*prom,closed});
@@ -622,11 +623,12 @@ function setPairs(n){
 const isClosed=h=>h==='zu'||h==='prom'?1:0, isProm=h=>h==='prom'?1:0;
 function animate(){
   requestAnimationFrame(animate); watchFps();
-  const dt=Math.min(clock.getDelta(),.05);
+  const echt=clock.getDelta(), dt=Math.min(echt,.05), dtTakt=Math.min(echt,.25);   // dt: weiche Bewegungen; dtTakt: Wiedergabezeit, auch bei wenigen Bildern pro Sekunde im richtigen Tempo
   if(tl){
     const bps=baseBpm()/60*spd();
-    if(playing) beat+=dt*bps;
-    else if(stepTarget!==null){ beat=Math.min(stepTarget,beat+dt*bps); if(beat>=stepTarget) stepTarget=null; }
+    if(playing) beat+=dtTakt*bps;
+    else if(stepTarget!==null){ beat=Math.min(stepTarget,beat+dtTakt*bps); if(beat>=stepTarget) stepTarget=null; }
+    taktZeit=performance.now();
     syncMusic(dt);
     if($('loopFig').checked&&curItem>=0){ // nur die aktuelle Figur üben: am Ende zurück an ihren Anfang
       const r=itemRange(curItem); if(r&&beat>=r[1]-1e-6){ const b=r[0]+Math.min(beat-r[1],.5); if(stepTarget!==null) stepTarget=null; jumpTo(b); lastBeatIdx=-99; clearPrints();
@@ -635,18 +637,20 @@ function animate(){
     if(beat>=tl.total){ // Folge beginnt von vorn – weitertanzen ab aktueller Position
       markStep(tl.H.at(-1),'H'); markStep(tl.D.at(-1),'D');
       taktBasis+=tl.total; beat=Math.min(beat-tl.total,tl.total*.5); if(stepTarget!==null) stepTarget=Math.max(0,stepTarget-tl.total);
-      tl=tl.next||simulate(blocks,tl.end); { const andere=[tl]; for(const p of extra) if(p.on&&p.tl){ p.tl=p.next||simulate(blocks,{...p.tl.end,andere:andere.slice()}); p.next=null; andere.push(p.tl); } }
+      for(const p of extra) if(p.on&&p.tl) p.off+=tl.total;   // weitere Paare behalten ihre eigene Runde (andere Länge durch Eckfiguren)
+      tl=tl.next||simulate(blocks,tl.end);
       lastH=lastD=-1; lastBeatIdx=-99; lastSaid=-1;
     }
     if(!tl.next&&beat>tl.total-8){ tl.next=simulate(blocks,tl.end); chain(tl,tl.next); }   // Anschluss vorausberechnen: weicher Übergang beim Neubeginn
-    else if(tl.next&&beat>tl.total-8){ const andere=[tl.next]; for(const p of extra){ if(!p.on||!p.tl) continue; if(!p.next){ p.next=simulate(blocks,{...p.tl.end,andere:andere.slice()}); break; } andere.push(p.next); } }   // weitere Paare: höchstens eines pro Bild vorausberechnen (kein Ruckeln am Rundenende)
+    else { const andere=[tl.next||tl]; for(const p of extra){ if(!p.on||!p.tl) continue; if(!p.next&&beat+p.off>p.tl.total-8){ p.next=simulate(blocks,{...p.tl.end,andere:andere.slice()}); break; } if(p.next) andere.push(p.next); } }   // weitere Paare: höchstens eines pro Bild vorausberechnen (kein Ruckeln am Rundenende)
+    for(const p of extra) if(p.on&&p.tl&&beat+p.off>=p.tl.total){ p.off-=p.tl.total; p.tl=p.next||simulate(blocks,p.tl.end); p.next=null; }   // eigener Rundenwechsel je Paar
     /* Annemarie-Polka mit Partnerwechsel: in jeder Runde wandert jede Dame während ihrer Drehungen (Schlag 12–16) zum Herrn des Paares davor */
-    const paare=[{H:herr,D:dame,tl}].concat(extra.filter(p=>p.on&&p.tl).map(p=>({H:p.H,D:p.D,tl:p.tl}))), n=paare.length;
+    const paare=[{H:herr,D:dame,tl,off:0}].concat(extra.filter(p=>p.on&&p.tl).map(p=>({H:p.H,D:p.D,tl:p.tl,off:p.off}))), n=paare.length;
     const wechsel=$('wechselOn').checked&&n>1&&WAND.an&&blocks.length&&blocks.every(b=>b.F===BUILTIN.b_am_ganz);
     let pH,pD,s,sty;
     if(wechsel){ const abs=taktBasis+Math.max(0,beat), r=Math.floor(abs/16), m=abs-16*r, w=sm((m-12)/4);
-      paare.forEach((p,i)=>{ const dame_=paare[((i-r)%n+n)%n].D, e=drawPair(p.H,dame_,p.tl,dt,paare[(i+1)%n].tl,w); if(!i) ({pH,pD,s,sty}=e); }); }
-    else { ({pH,pD,s,sty}=drawPair(herr,dame,tl,dt)); for(const p of extra) if(p.on&&p.tl) drawPair(p.H,p.D,p.tl,dt); }
+      paare.forEach((p,i)=>{ const dame_=paare[((i-r)%n+n)%n].D, e=drawPair(p.H,dame_,p.tl,dt,paare[(i+1)%n].tl,w,beat+p.off); if(!i) ({pH,pD,s,sty}=e); }); }
+    else { ({pH,pD,s,sty}=drawPair(herr,dame,tl,dt)); for(const p of extra) if(p.on&&p.tl) drawPair(p.H,p.D,p.tl,dt,null,0,beat+p.off); }
     dress(sty);
     curItem=s.item;
     if(typeof quizPruefen==='function') quizPruefen(s);   // Übung Ausrichtung (js/profi.js)

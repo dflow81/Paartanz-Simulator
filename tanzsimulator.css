@@ -185,16 +185,16 @@ table.tech td.q{font-weight:600;color:#7fd67f}
 /* Anschluss-Trainer (js/anschluss.js) */
 .seqlist .ueb{float:right;padding:0 5px;margin-left:2px;color:#9fb4ff;opacity:.55;font-weight:700}
 .seqlist .ueb:hover{opacity:1;background:#4b6bfb44;border-radius:4px}
-#anschluss,#fquiz{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
-#anschluss[hidden],#fquiz[hidden]{display:none}
-#anschluss .lhead,#fquiz .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#anschluss,#fquiz,#rhythmus{position:absolute;left:calc(237px + 50vw);bottom:56px;transform:translateX(-50%);width:480px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow-y:auto;box-sizing:border-box;background:rgba(20,22,30,.96);border:1px solid #4b6bfb;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px #000a;z-index:6;font-size:13px;line-height:1.45}
+#anschluss[hidden],#fquiz[hidden],#rhythmus[hidden]{display:none}
+#anschluss .lhead,#fquiz .lhead,#rhythmus .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 #ansText{margin-top:6px} #ansText ul{margin:6px 0;padding-left:18px} #ansText li{margin:3px 0;color:#ccc} #ansText li.gew{color:#fff;background:#4b6bfb33;border-radius:4px;padding:2px 4px}
 #ansKnoepfe{flex-wrap:wrap} #ansKnoepfe button{flex:1 1 auto} #ansKnoepfe .ansOpt{flex:1 1 100%;text-align:left;padding:9px 10px;font-size:14px}
 .ansNicht{color:#ffb3b3;margin-top:4px} .ansHinweis{color:#ffd166;margin-top:4px} #ansText li.falsch{color:#ffb3b3} #ansKnoepfe .ansOpt.aus{opacity:.45;text-decoration:line-through;cursor:default}
-@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
+@media (min-width:701px) and (max-width:1250px){ #anschluss,#fquiz,#rhythmus{left:auto;right:12px;transform:none;bottom:60px;width:400px} }
 @media (max-width:700px){
   body.anschluss #ui,body.fquiz #ui{display:none}
-  #anschluss,#fquiz{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
+  #anschluss,#fquiz,#rhythmus{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:58vh;border-radius:12px 12px 0 0;padding:8px 10px;font-size:12px}
 }
 
 /* Suche (js/suche.js) */
@@ -217,3 +217,10 @@ body.fquizVerdeckt #figname,body.fquizVerdeckt #explain,body.fquizVerdeckt #figI
 body.fquizVerdeckt #source{color:transparent}
 #linkBox .qrbild{text-align:center;margin:8px 0} #linkBox .qrbild svg{width:min(260px,70vw);height:auto;border-radius:6px}
 #linkFeld{width:100%;box-sizing:border-box;margin:4px 0 8px;font-size:12px} #linkKnoepfe{flex-wrap:wrap} #linkKnoepfe button{flex:1 1 auto}
+/* Abschnitt üben und Rhythmus mittippen (js/ueben.js) */
+.abschnitt{margin-top:8px} .abschnitt #absInfo{font-size:12px;color:#bbb;margin-top:4px} .abschnitt #absInfo:empty{display:none}
+#rhythmus{border-color:#3fae6a} #rhText{margin-top:6px} #rhythmus .row button{flex:1} #rhTipp{font-size:18px;padding:14px;background:#2f6b4f;touch-action:manipulation}
+.rhLetzter{font-size:16px;font-weight:600;margin:2px 0 6px} .rhLetzter.genau,.rhTab .genau{color:#7be08f} .rhLetzter.früh,.rhTab .früh{color:#ffc46b} .rhLetzter.spät,.rhTab .spät{color:#ff9a8a} .rhLetzter.daneben{color:#aaa}
+.rhStand{color:#aaa;font-size:12px;margin-bottom:4px} .rhTab{width:100%;border-collapse:collapse;font-size:12px} .rhTab th{text-align:left;color:#999;font-weight:normal} .rhTab td{padding:2px 4px;border-top:1px solid #333}
+.rhBalken{display:inline-block;position:relative;width:70px;height:8px;margin-left:8px;background:linear-gradient(90deg,#ffc46b33,#7be08f55 40%,#7be08f55 60%,#ff9a8a33);border-radius:4px;vertical-align:middle}
+.rhBalken i{position:absolute;top:-2px;width:3px;height:12px;background:#fff;border-radius:2px;margin-left:-1px}

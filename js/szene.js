@@ -256,7 +256,7 @@ class Dancer{
   setColor(c){ this.col=c; const col=new THREE.Color(c); this.topM.color.copy(col); for(const m of [this.topM,this.skM]) if(m&&m.sheenColor) m.sheenColor.copy(col).lerp(new THREE.Color(0xffffff),.5); if(this.lapM) this.lapM.color.copy(col).multiplyScalar(.6);
     if(this.fem){ this.skM.color.copy(col); this.hemM.color.copy(col).lerp(new THREE.Color(0xffffff),.45); } else if(this.outfit==='latein') this.legM.color.set(0x121214); else if(this.outfit==='freizeit') this.legM.color.set(0x2c4268); else this.legM.color.copy(col).multiplyScalar(.28); }
   setVisible(v){ this.vis=v; for(const m of this.meshes) m.visible=v; const o=this.outfit; this.outfit=null; this.setOutfit(o); }
-  reset(){ this.lag=null; this.hyS=null; this.headYaw=0; this.skY=null; this.prevYaw=null; this.spin=0; this.hs=null; }
+  reset(){ this.lag=null; this.hyS=null; this.headYaw=0; this.swayT=0; this.skY=null; this.prevYaw=null; this.spin=0; this.hs=null; }
   /* po = Ergebnis von evalDancer, sty = Bewegungsstil, tb = Zeit in Schlägen, ex = {prom, closed} */
   update(po,sty,dt,tb,ex){
     const k=this.k, yaw=po.h+ex.prom;
@@ -287,7 +287,8 @@ class Dancer{
     const swing=this.swing=clamp((fl[0]-fr[0])*fw.x+(fl[1]-fr[1])*fw.z,-.5,.5);
     const cy=this.chestYaw=yaw+clamp(swing*.45,-.2,.2)*(1-.6*ex.closed)-hipA*po.side*.07;   // Schultern drehen leicht gegen die Hüfte
     const ol=(this.lag[0]-gx)*left.x+(this.lag[1]-gz)*left.z;
-    const sway=this.sway=clamp(-ol*(sty.rise?1.4:.5),-.14,.14);
+    const st=po.step&&po.step.sway||0; this.swayT=(this.swayT||0)+(st-(this.swayT||0))*Math.min(1,dt*4);   // Sway aus der Technik (links +1, rechts −1)
+    const sway=this.sway=clamp(-ol*(sty.rise?1.4:.5)-this.swayT*.06,-.16,.16);   // Drehung um z: positiv neigt nach rechts
     // Vorlage: in lockeren Tänzen geht der Oberkörper leicht mit der Bewegung mit; dazu ruhiges Atmen
     const of=(this.lag[0]-gx)*fw.x+(this.lag[1]-gz)*fw.z, lean=this.lean=sty.std?0:clamp(-of*.5,-.04,.07);
     const br=Math.sin(performance.now()*.0021+(this.fem?1.7:0));
