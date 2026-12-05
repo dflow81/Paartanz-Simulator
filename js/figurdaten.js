@@ -250,7 +250,13 @@ function platzBedarf(tl,schritt=.25){
    liedSprung: wohin Musik und Tanz springen, um `takte` Takte vor dem Liedteil einzuzählen; der Tanz beginnt die Figur genau auf dem Teil.
    liedKreuzung: welcher Liedteil zwischen zwei Abspielzeiten erreicht wurde (nur bei normalem Weiterlaufen, nicht nach einem Sprung). */
 const LIED_NAMEN=['Intro','Strophe','Refrain','Strophe','Refrain','Bridge','Refrain','Schluss'];
-const liedEinrasten=(t,mOff,bpm)=>bpm>0?Math.max(0,mOff+Math.round((t-mOff)*bpm/60)*60/bpm):t;
+/* liedEinrasten: auf den nächsten Schlag legen – ist eine „1“ bekannt (eins: Zeit einer Takt-Eins in Sekunden), auf den nächsten
+   Taktanfang. So landet ein Liedteil auch bei Liedern mit Auftakt nicht mitten im Takt. */
+const liedEinrasten=(t,mOff,bpm,eins=null,takt=4)=>!(bpm>0)?t:eins!==null&&eins!==undefined?Math.max(0,eins+Math.round((t-eins)*bpm/60/takt)*takt*60/bpm)
+  :Math.max(0,mOff+Math.round((t-mOff)*bpm/60)*60/bpm);
+/* Einzählen vor einem Liedteil: Welche Zahl gehört zum Schlag bi (0 = erster Schlag des Vorlaufs)? Gezählt wird rückwärts vom Teil
+   aus, damit die „1“ auf einen Taktanfang fällt – auch wenn der Vorlauf am Liedanfang kürzer als zwei Takte ist. */
+const liedZahl=(vorlauf,bi,takt)=>{ const r=Math.round(vorlauf-bi); return ((takt-r%takt)%takt)+1; };
 function liedSprung(teil,itemStart,meter,db,takte=2){
   const vor=takte*meter, sek=vor*60/db, musik=Math.max(0,teil.t-sek), echt=(teil.t-musik)*db/60;   // am Liedanfang ist weniger Vorlauf möglich
   return {musik,beat:itemStart===null?null:itemStart-echt,vorlauf:echt};
@@ -280,7 +286,8 @@ function begegnungen(wege,abstand=BEGEGNUNG_ABSTAND){
 function fuehrungDaten(H,D,a,b){
   const drin=r=>r.start>=a-1e-6&&r.start<b-1e-6, herr=[], gewicht=[], drehung=[];
   for(const r of H.filter(drin)){
-    if(r.holdPrev&&r.hold!==r.holdPrev) herr.push({a:r.start,b:r.start+.6*r.d,text:/^hoch/.test(r.hold)?'Herr hebt die Hand':/^hoch/.test(r.holdPrev)?'Herr senkt die Hand':`Herr führt in „${HOLDS[r.hold]?HOLDS[r.hold][0]:r.hold}“`});
+    const vz=typeof vorlaufZiel==='function'&&vorlaufZiel(H,D,H.indexOf(r));   // Discofox: die Hand geht schon vor der Figur hoch
+    if(r.holdPrev&&r.hold!==r.holdPrev) herr.push({a:vz?r.start-VORLAUF:r.start,b:r.start+.6*r.d,text:vz?'Herr hebt die Hand – schon vor dem ersten Schritt':/^hoch/.test(r.hold)?'Herr hebt die Hand':/^hoch/.test(r.holdPrev)?'Herr senkt die Hand':`Herr führt in „${HOLDS[r.hold]?HOLDS[r.hold][0]:r.hold}“`});
     if(r.arm&&ARM_TIP[r.arm]) herr.push({a:r.start,b:r.start+r.d,text:ARM_TIP[r.arm]}); }
   for(const r of D.filter(drin)){
     if(r.weight&&(r.kind==='step'||r.kind==='platz')) gewicht.push({a:r.start+.25*r.fe*r.d,b:r.start+Math.min(1,r.fe+.3)*r.d,fuss:r.f});
@@ -290,16 +297,17 @@ function fuehrungDaten(H,D,a,b){
 
 /* ---------- Führungsquiz: die Führung lesen (aus Sicht der Dame) ----------
    Das Paar tanzt den Discofox-Grundschritt; kurz nachdem der Herr die nächste Figur vorbereitet, hält die Wiedergabe an.
-   Drei Möglichkeiten, woran man sie erkennt (zeichen) und was danach passiert (aufloesung). FQ_STOP: Anteil des ersten Schritts
-   der nächsten Figur, an dem angehalten wird (die Hand geht gerade nach oben, die Dame beginnt erst zu drehen).
+   Drei Möglichkeiten, woran man sie erkennt (zeichen) und was danach passiert (aufloesung). FQ_STOP: Schläge vor dem Anfang der
+   nächsten Figur, an denen angehalten wird – die Hand ist schon halb oben (Vorlauf, fuehrVorlauf in js/engine.js), die Dame hat noch
+   nicht gedreht und der Herr noch keinen Schritt der neuen Figur gemacht. Erkennen muss man es also allein an der Führung.
    fuehrungsQuizRunde(zufall) → {start, ziel, optionen:[…]} – die Optionen immer in derselben Reihenfolge. */
-const FQ_STOP=.2;
+const FQ_STOP=-.45;
 const FUEHRUNGS_QUIZ={start:'b_d_gs',optionen:[
-  {id:'b_d_gs',name:'Nächster Grundschritt',zeichen:'Die Hand bleibt unten in Hüfthöhe, der Herr geht gerade vor und zurück, sein Körper bleibt zur Dame gerichtet.',
+  {id:'b_d_gs',name:'Nächster Grundschritt',zeichen:'Die Hand bleibt unten in Hüfthöhe, der Herr tanzt einfach weiter.',
     aufloesung:'Keine Führung zu einer Figur: Die Hände bleiben unten, ihr tanzt einfach den nächsten Grundschritt.'},
-  {id:'b_d_solo',name:'Damendrehung (Damensolo rechts)',zeichen:'Der Herr hebt seine linke Hand, bleibt aber am Platz und bewegt sich nicht zur Seite.',
+  {id:'b_d_solo',name:'Damendrehung (Damensolo rechts)',zeichen:'Der Herr hebt seine linke Hand gerade nach oben, vor dir über deinen Kopf – sie zieht nicht zur Seite.',
     aufloesung:'Die Hand geht hoch und kreist über deinem Kopf im Uhrzeigersinn: Du drehst rechts herum am Platz, der Herr bleibt stehen.'},
-  {id:'b_d_pw',name:'Platzwechsel',zeichen:'Der Herr hebt die Hand und macht dir mit einem Kreuzschritt Platz – sein Körper dreht sich zur Seite.',
+  {id:'b_d_pw',name:'Platzwechsel',zeichen:'Der Herr hebt die Hand und zieht sie schon zu seiner linken Seite – er zeigt dir den Weg an ihm vorbei.',
     aufloesung:'Die Hand geht hoch, der Herr gibt den Weg frei: Du gehst an ihm vorbei auf seine Seite und drehst dabei links herum.'}]};
 function fuehrungsQuizRunde(zufall=Math.random){
   const wahl=FUEHRUNGS_QUIZ.optionen, ziel=wahl[Math.min(wahl.length-1,Math.floor(zufall()*wahl.length))].id;

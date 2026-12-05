@@ -5,6 +5,8 @@
    Rechnen: LIED_NAMEN, liedEinrasten, liedSprung, liedKreuzung in js/figurdaten.js. */
 let liedKey=null, liedVorher=null, liedVz=null;
 const liedTeile=()=>liedKey&&user.lieder&&user.lieder[liedKey]?user.lieder[liedKey]:[];
+const liedEins=()=>liedKey&&user.liedEins&&user.liedEins[liedKey]!==undefined?user.liedEins[liedKey]:mOne?mOff:null;   // bekannte Takt-„1“ (getippt oder geschätzt)
+const liedTakt=()=>tl?tl.H[0].meter:4;
 const liedZeit=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function liedSpeichern(teile){ (user.lieder||(user.lieder={}))[liedKey]=teile.sort((a,b)=>a.t-b.t); if(!teile.length) delete user.lieder[liedKey]; saveStore(); liedZeigen(); }
 function liedZeigen(){
@@ -14,6 +16,8 @@ function liedZeigen(){
   $('liedListe').innerHTML=teile.length?teile.map((t,k)=>`<div class="liedZeile" data-k="${k}"><input class="liedName" value="${esc(t.name)}" list="liedNamen" aria-label="Name des Liedteils"><span class="liedT">${liedZeit(t.t)}</span>`
     +`<select class="liedFig" title="Welche Figur beginnt hier?">${opt(t)}</select><button class="mini liedGo" title="Hierher springen, zwei Takte vorher einzählen">▶</button><button class="mini del liedWeg" title="Liedteil löschen">✕</button></div>`).join('')
     :'<div class="info">Noch keine Liedteile. Musik abspielen und bei jedem neuen Teil (Intro, Strophe, Refrain …) „📍 Teil hier“ drücken.</div>';
+  const e=liedEins(); $('liedEinsInfo').textContent=e===null?'Tipp: Mit „Hier ist die 1“ (oben) rasten die Teile auf den Taktanfang – wichtig bei Liedern mit Auftakt.'
+    :`Teile rasten auf den Taktanfang (eine „1“ bei ${liedZeit(e)},${String(Math.floor(e%1*10))} s${user.liedEins&&user.liedEins[liedKey]!==undefined?', getippt':', geschätzt'}).`;
   $('liedListe').querySelectorAll('.liedZeile').forEach(z=>{ const k=+z.dataset.k, t=liedTeile()[k];
     z.querySelector('.liedName').onchange=e=>{ t.name=e.target.value.trim()||t.name; liedSpeichern(liedTeile()); };
     z.querySelector('.liedFig').onchange=e=>{ const v=e.target.value; t.item=v===''?null:+v; t.fig=v===''?null:items[+v].fig; liedSpeichern(liedTeile()); };
@@ -22,7 +26,7 @@ function liedZeigen(){
 }
 function liedMarkieren(){
   if(!hasMusic()) return; const teile=liedTeile().slice();
-  const t=liedEinrasten(Math.max(0,music.currentTime-.12),mOff,mBpm);   // kleine Reaktionszeit abziehen, dann auf den Schlag legen
+  const t=liedEinrasten(Math.max(0,music.currentTime-.12),mOff,mBpm,liedEins(),liedTakt());   // kleine Reaktionszeit abziehen, dann auf den Schlag (mit „1“: Taktanfang) legen
   if(teile.some(x=>Math.abs(x.t-t)<.5)) return flash($('liedMark'),'Hier ist schon ein Liedteil');
   const davor=teile.filter(x=>x.t<t).length; teile.push({name:LIED_NAMEN[Math.min(davor,LIED_NAMEN.length-1)],t,item:null,fig:null});
   liedSpeichern(teile);
@@ -34,13 +38,13 @@ function liedSpringe(t){
   const z=liedSprung(t,i===null?null:itemRange(i)[0],m,db);
   music.currentTime=z.musik; liedVorher=z.musik;
   if(z.beat!==null){ jumpTo(Math.max(0,z.beat)); beat=z.beat; lastBeatIdx=-99; clearPrints(); }
-  liedVz={bis:z.beat===null?beat+z.vorlauf:z.beat+z.vorlauf,start:z.beat===null?beat:z.beat,m,letzter:null};
+  liedVz={bis:z.beat===null?beat+z.vorlauf:z.beat+z.vorlauf,start:z.beat===null?beat:z.beat,m,vorlauf:z.vorlauf,letzter:null};
   setPlaying(true); liedZaehlen();
 }
 /* Laut einzählen, solange der Vorlauf läuft */
 function liedZaehlen(){
   if(!liedVz) return; if(!playing||beat>=liedVz.bis-.05){ liedVz=null; return; }
-  const bi=Math.floor(beat-liedVz.start+1e-6); if(bi!==liedVz.letzter&&bi>=0){ liedVz.letzter=bi; say(ZAHL[String(bi%liedVz.m+1)]||'',1.5); }
+  const bi=Math.floor(beat-liedVz.start+1e-6); if(bi!==liedVz.letzter&&bi>=0){ liedVz.letzter=bi; say(ZAHL[String(liedZahl(liedVz.vorlauf,bi,liedVz.m))]||'',1.5); }
   requestAnimationFrame(liedZaehlen);
 }
 /* Läuft die Musik über einen Liedteil mit Figur: Tanz an den Anfang dieser Figur */
@@ -57,4 +61,8 @@ $('musicFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(f){ 
 $('musicOff').addEventListener('click',()=>{ liedKey=null; liedVz=null; setTimeout(liedZeigen,0); });
 $('source').addEventListener('change',()=>setTimeout(liedZeigen,0));
 $('liedMark').onclick=liedMarkieren;
+/* „Hier ist die 1“ (js/app.js) mit Musik: die „1“ für dieses Lied merken und die Liedteile auf den nächsten Taktanfang legen */
+$('oneBtn').addEventListener('click',()=>{ if(!hasMusic()||!liedKey) return; (user.liedEins||(user.liedEins={}))[liedKey]=mOff;
+  const teile=liedTeile().map(x=>({...x,t:liedEinrasten(x.t,mOff,mBpm,mOff,liedTakt())}));
+  if(teile.length) liedSpeichern(teile.filter((x,i)=>!teile.some((y,j)=>j<i&&Math.abs(y.t-x.t)<.5))); else { saveStore(); liedZeigen(); } });
 liedZeigen();

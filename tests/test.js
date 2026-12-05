@@ -386,16 +386,19 @@ test('Begegnungen: zwei Wege, die sich kreuzen, ergeben genau eine Begegnung am 
   const b=begegnungen([w1,w2,w3]); return [b.length,b[0].a,b[0].b,b[0].t,b[0].d.toFixed(2)].join(); })()`); return r==='1,0,1,5,0.30'||r; });
 
 /* ---------- Führungsquiz, Schwung, Schrittgröße, Liedteile ---------- */
-test('Führungsquiz: an der Haltestelle hebt der Herr bei Damendrehung und Platzwechsel die Hand (beim Grundschritt nicht), die Dame hat kaum gedreht, nur beim Platzwechsel geht der Herr zur Seite',()=>{ const r=R(`(()=>{
+test('Führungsquiz: an der Haltestelle (vor der Figur) ist die Hand bei Damendrehung und Platzwechsel schon halb oben, beim Grundschritt nicht; die Dame hat noch nicht gedreht; nur beim Platzwechsel zieht die Hand zur Seite',()=>{ const r=R(`(()=>{
   const out=[], gew=new Set(); for(let z=0;z<1;z+=.1) gew.add(fuehrungsQuizRunde(()=>z).ziel);
   if(gew.size!==3) out.push('Zufall wählt nicht alle drei: '+[...gew]);
+  if(!(FQ_STOP<0)) out.push('Haltestelle nicht vor der Figur');
   for(const o of FUEHRUNGS_QUIZ.optionen){ if(!BUILTIN[o.id]){ out.push(o.id+' fehlt'); continue; }
-    const t=simulate(flatten({items:[{fig:FUEHRUNGS_QUIZ.start,rep:1},{fig:o.id,rep:1}]}),{H:startH()}), s1=t.H.find(x=>x.item===1), d1=t.D.find(x=>x.item===1);
-    const stop=s1.start+FQ_STOP*s1.d, hebt=s1.hold!==s1.holdPrev&&s1.hold.indexOf('hoch')===0, dreh=Math.abs(evalDancer(t.D,stop).h-d1.hB)/RAD;
-    if(hebt!==(o.id!=='b_d_gs')) out.push(o.id+' Hand '+hebt);
-    if(dreh>45) out.push(o.id+' Dame schon '+Math.round(dreh)+' Grad gedreht');
-    const quer=Math.abs((s1.to[0]-s1.from[0])*Math.cos(s1.hB)-(s1.to[1]-s1.from[1])*Math.sin(s1.hB));
-    if((quer>.15)!==(o.id==='b_d_pw')) out.push(o.id+' Herr seitlich '+quer.toFixed(2)); }
+    const t=simulate(flatten({items:[{fig:FUEHRUNGS_QUIZ.start,rep:1},{fig:o.id,rep:1}]}),{H:startH()}), s1=t.H.find(x=>x.item===1), d0=t.D.filter(x=>x.item===0).at(-1);
+    const stop=s1.start+FQ_STOP, v=fuehrVorlauf(t.H,t.D,stop), dreh=Math.abs(evalDancer(t.D,stop).h-d0.hA)/RAD;
+    if(o.id==='b_d_gs'){ if(v) out.push('Grundschritt hebt die Hand'); }
+    else if(!v||v.nach.indexOf('hoch')!==0||v.w<.4) out.push(o.id+' Hand an der Haltestelle '+(v?v.w.toFixed(2):'unten'));
+    if(dreh>5) out.push(o.id+' Dame schon '+Math.round(dreh)+' Grad gedreht');
+    if(v&&(Math.abs(v.seite)>.5)!==(o.id==='b_d_pw')) out.push(o.id+' Hand seitlich '+v.seite.toFixed(2));
+    const v0=fuehrVorlauf(t.H,t.D,s1.start-.001), v1=fuehrVorlauf(t.H,t.D,s1.start+.001);
+    if(v0&&(!v1||Math.abs(v0.w-v1.w)>.02)) out.push(o.id+' Hand springt am Figurbeginn'); }
   return out.join(' | ')||'ok'; })()`); return r==='ok'||r; });
 test('Schwung: Walzer Rechtsdrehung → Rückwärts-Wechsel und Vorwärts-Wechsel → Rechtsdrehung – ohne Richtungswechsel gleitet das Paar ohne Stocken über die Figurengrenze',()=>{ const r=R(`(()=>{ const out=[];
   for(const [a,b] of [['b_w_nat','b_w_rw'],['b_w_vw','b_w_nat'],['b_w_rw','b_w_vw']]){
@@ -418,6 +421,24 @@ test('Liedteile: auf den Schlag einrasten, zwei Takte vorher einspringen (am Lie
   const T=[{t:10,name:'Strophe'},{t:20,name:'Refrain'}];
   return [a,b.musik,b.beat,c.musik,c.beat,d.musik.toFixed(2),d.beat,(liedKreuzung(T,19.9,20.05)||{}).name,liedKreuzung(T,5,20.5),liedKreuzung(T,20.05,19.9)].join(); })()`);
   return r==='10,26,8,0,12,26.00,,Refrain,,'||r; });
+
+test('Liedteile mit Takt-„1“: rastet auf den Taktanfang (Auftakt), Einzählen endet mit der 4 direkt vor dem Teil',()=>{ const r=R(`(()=>{
+  const a=liedEinrasten(10.4,.5,120,1.5,4), b=liedEinrasten(11.7,.5,120,1.5,4), c=liedEinrasten(10.13,.5,120,null,4);
+  const z=[0,1,2,3,4,5,6,7].map(i=>liedZahl(8,i,4)).join(''), k=[0,1,2].map(i=>liedZahl(3,i,4)).join('');
+  return [a,b,c,z,k].join(); })()`); return r==='9.5,11.5,10,12341234,234'||r; });
+test('Discofox: Die Hand geht vor jeder Figur mit erhobener Hand schon hoch, in anderen Tänzen und ohne Handwechsel nicht',()=>{ const r=R(`(()=>{ const out=[];
+  for(const [a,b,soll] of [['b_d_gs','b_d_solol',1],['b_d_gs','b_d_doppel',1],['b_d_gs','b_d_offen',0],['b_d_gs','b_d_gs',0]]){
+    const t=simulate(flatten({items:[{fig:a,rep:1},{fig:b,rep:1}]}),{H:startH()}), s1=t.H.find(x=>x.item===1), v=fuehrVorlauf(t.H,t.D,s1.start-.3);
+    if(!!v!==!!soll) out.push(a+'→'+b+' '+(v?'hebt':'hebt nicht')); }
+  const f=simulate(flatten({items:[{fig:'b_f_gs',rep:1},{fig:'b_f_solo',rep:1}]}),{H:startH()}), s1=f.H.find(x=>x.item===1);
+  if(fuehrVorlauf(f.H,f.D,s1.start-.3)) out.push('Foxtrott hebt vorher');
+  return out.join(' | ')||'ok'; })()`); return r==='ok'||r; });
+
+test('WebM-Datei: Länge, Bildzeiten, Schlüsselbilder und Sprungtabelle stimmen (auch über 30 s)',()=>{ const r=R(`(()=>{
+  const b=[]; for(let i=0;i<1000;i++) b.push({data:new Uint8Array([i%256,1,2]),t:i*40,key:i%50===0});
+  const w=webmLesen(webmBauen({breite:640,hoehe:360,codec:'V_VP9',bilder:b,dauer:40000}));
+  const zeitOk=w.zeiten.every((t,i)=>t===i*40);
+  return [w.codec,w.breite,w.hoehe,w.dauer,w.bloecke,w.keys,w.cues,zeitOk].join(); })()`); return r==='V_VP9,640,360,40000,1000,20,20,true'||r; });
 
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);

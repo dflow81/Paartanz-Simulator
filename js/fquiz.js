@@ -9,9 +9,9 @@ function fquizTanz(){
   const F=src&&src.items[0]&&allFigs()[src.items[0].fig]; return F&&quizRunde(F.dance)?F.dance:'Discofox';
 }
 function fquizStart(tanz=fquizTanz()){
-  if(!quizRunde(tanz)) return false;
+  if(!quizRunde(tanz)) return false; const grund=uebGrund();
   if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(fq) fquizEnde(false); if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
-  fq={tanz,n:0,ok:0,runde:null,quelle:src,saved:{loop:$('loopFig').checked,countIn:$('countIn').checked}};
+  fq={tanz,n:0,ok:0,runde:null,quelle:grund.quelle,abs:grund.abs,saved:{loop:$('loopFig').checked,countIn:$('countIn').checked}};
   $('loopFig').checked=true; $('countIn').checked=false;
   document.body.classList.add('fquiz'); $('fquiz').hidden=false;
   fquizRunde(); return true;
@@ -41,7 +41,7 @@ function fquizEnde(zurueck){
   if(!fq) return; const q=fq; fq=null;
   $('fquiz').hidden=true; document.body.classList.remove('fquiz','fquizVerdeckt');
   $('loopFig').checked=q.saved.loop; $('countIn').checked=q.saved.countIn;
-  if(zurueck&&q.quelle){ setSource(q.quelle); setPlaying(false); }
+  if(zurueck&&q.quelle){ setSource(q.quelle); setPlaying(false); absWieder(q.abs); }
 }
 $('fqZu').onclick=()=>fquizEnde(true);
 $('fquizBtn').onclick=()=>fquizStart();

@@ -1,5 +1,15 @@
 # Änderungsprotokoll
 
+## 2026-12-05: Führung vor dem ersten Schritt, Modi sauber wechseln, Takt-„1“ für Liedteile, Video Bild für Bild
+
+- **Führung vor dem ersten Schritt (Discofox):** Vor jeder Figur mit erhobener Hand (Damendrehung, Platzwechsel, doppelte Drehung …) hebt der Herr die Hand schon im Tap davor. Zum Beginn der Figur ist sie zu drei Vierteln oben. Beim Platzwechsel zieht die Hand dabei schon zu seiner linken Seite, bei der Drehung geht sie gerade hoch. Die Führung in Zeitlupe zeigt „Herr hebt die Hand – schon vor dem ersten Schritt“.
+- **🧩 Führung lesen:** Das Quiz hält jetzt vor der Figur an (0,45 Schläge vorher). Die Hand ist halb oben, die Dame hat noch nicht gedreht und der Herr noch keinen Schritt gemacht. Man erkennt die Figur also nur an der Führung. Die Hinweise sind entsprechend angepasst.
+- **Ansage verriet die Lösung:** Mit eingeschalteter Figuransage hat das Führungsquiz die nächste Figur laut genannt. In beiden Quiz wird jetzt keine Figur angesagt, solange die Namen verdeckt sind.
+- **Übungsmodi sauber wechseln:** Führungsquiz, Figuren-Quiz, Fehler-Lupe, Anschluss-Trainer und Führung in Zeitlupe merken sich den markierten Abschnitt und stellen ihn beim Schließen wieder her. Wechselt man direkt von einem Modus in den nächsten, kehrt man beim Schließen zur eigentlichen Folge zurück, nicht zur Übungsfolge des vorigen Modus.
+- **Liedteile auf dem Taktanfang:** Wer mit Musik „Hier ist die 1“ drückt, legt die Takt-Eins für dieses Lied fest. Liedteile rasten dann auf den nächsten Taktanfang statt nur auf den nächsten Schlag, auch bei Liedern mit Auftakt. Schon gesetzte Teile werden nachgerückt. Das Einzählen vor einem Teil endet immer mit der „4“ direkt vor dem Teil, auch wenn am Liedanfang weniger als zwei Takte Vorlauf bleiben.
+- **🎬 Video Bild für Bild:** Bisher nahm der Browser in Echtzeit auf. Auf langsamen Rechnern lief der Tanz im Video dadurch zu langsam (im Test 13,6 s statt 5,5 s). Jetzt ist jedes Videobild genau 1/25 s Tanzzeit; zeichnet der Rechner langsamer, dauert nur die Aufnahme länger. Gespeichert wird als WebM (VP9 oder VP8) mit richtiger Längenangabe und Sprungtabelle, damit Player spulen können. Browser ohne WebCodecs nehmen weiter in Echtzeit auf.
+- **Tests:** Hand vor der Figur, Haltestelle des Quiz, Takt-Einrasten und Einzählen, WebM-Datei (auch über 30 s); im Browser Modiwechsel mit Abschnitt, Kamera, Tempo und stummer Ansage, kurzer und längerer Clip mit Länge und hellem erstem und letztem Bild.
+
 ## 2026-12-04 (5): Führung lesen, Schrittgröße, Liedteile, Übungsclip als Video
 
 - **🧩 Führung lesen (Quiz):** Aus Sicht der Dame (Kamera hinter der Dame) tanzt das Paar den Discofox-Grundschritt. Kurz nachdem der Herr die nächste Figur einleitet, hält das Bild an. Figurname und Schrittansagen sind verdeckt. Zur Wahl stehen „Nächster Grundschritt“, „Damendrehung“ und „Platzwechsel“. Danach steht da, woran man es erkennt (Hand oben oder unten, Herr am Platz oder seitlich), und die Auflösung läuft mit 40 % in Schleife.

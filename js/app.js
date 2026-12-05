@@ -467,6 +467,7 @@ function einzaehl(bi,ziffer){ if(!tl) return ''; const m=tl.H[0].meter, o=tl.H[0
   const n=vor?(m===3?3:4)+z:z; return ziffer?String(n):(ZAHL[String(n)]||''); }
 /* ================= Hauptschleife ================= */
 const clock=new THREE.Clock();
+let festDt=null;   // Videoaufnahme Bild für Bild (js/clip.js): Jedes Bild rückt genau um festDt Sekunden vor, egal wie lange das Zeichnen dauert
 /* Takt (Metronom): ein Klick pro Schlag, die „1“ ist betont. Browser erlauben Ton erst nach dem ersten Klick/Tastendruck. */
 let actx=null;
 const wakeAudio=()=>{ try{ actx??=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} };
@@ -598,6 +599,7 @@ $('tapBtn').onclick=()=>{ if(!hasMusic()) { musicInfo(); return; }
 /* Musik starten/anhalten wie der Tanz und den Tanz Schlag für Schlag an die Musik heranführen */
 function syncMusic(dt){
   if(!hasMusic()) return;
+  if(festDt!==null){ if(!music.paused) music.pause(); return; }   // während der Videoaufnahme ohne Musik (das Video hat keinen Ton)
   const moving=playing||stepTarget!==null, rate=clamp(spd(),.25,2);
   if(Math.abs(music.playbackRate-rate)>.002) music.playbackRate=rate;
   if(moving&&music.paused) music.play().catch(()=>{}); else if(!moving&&!music.paused) music.pause();
@@ -613,11 +615,15 @@ const mischPose=(a,b,w)=>{ const o={...a,sup:lerp(a.sup,b.sup,w),h:a.h+wrap(b.h-
 function drawPair(h,d,tlx,dt,tlZiel,w,bt=beat){   // bt: Schlag dieses Paares (weitere Paare haben ihre eigene Runde)
   const beat=bt, ep=evalPair(tlx,beat), pH=ep.H, pD=tlZiel&&w>0?mischPose(ep.D,evalPair(tlZiel,beat).D,w):ep.D, s=pH.step, sty=s.sty;
     // Übergang zwischen zwei Tanzhaltungen
-    const hb=sm(pH.u/.6), closed=mix(isClosed(s.holdPrev),isClosed(s.hold),hb), prom=mix(isProm(s.holdPrev),isProm(s.hold),hb);
+    // im Discofox hebt der Herr die Hand schon vor der Figur (fuehrVorlauf in js/engine.js)
+    const vf=fuehrVorlauf(tlx.H,tlx.D,beat), von=vf?vf.von:s.holdPrev, nach=vf?vf.nach:s.hold;
+    const hb=vf?vf.w:sm(pH.u/.6), closed=mix(isClosed(von),isClosed(nach),hb), prom=mix(isProm(von),isProm(nach),hb);
     h.update(pH,sty,dt,beat,{prom:.3*prom,closed}); d.update(pD,sty,dt,beat,{prom:-.3*prom,closed});
     aimHead(h,d,sty,closed,prom,.35,.75,dt); aimHead(d,h,sty,closed,prom,.5,-.75,dt);
-    const t=handTargets(s.hold,sty,h,d,s.arm?{arm:s.arm,u:pH.u}:null);
-    if(s.holdPrev!==s.hold&&hb<1) wickelWeg(t,handTargets(s.holdPrev,sty,h,d),hb,s.holdPrev,s.hold,h,d);
+    const t=handTargets(nach,sty,h,d,s.arm?{arm:s.arm,u:pH.u}:null);
+    if(von!==nach&&hb<1) wickelWeg(t,handTargets(von,sty,h,d),hb,von,nach,h,d);
+    if(vf&&vf.seite){ const z=vf.seite*.22*Math.min(1,hb/VOR_W)*(1-sm((hb-VOR_W)/(1-VOR_W)));   // Platzwechsel: die Hand zeigt der Dame schon den Weg
+      for(const k of ['HL','DR']) t[k].addScaledVector(h.left,z); }
     // Hände folgen ihrem Ziel leicht verzögert (relativ zum Paar), das macht Armwege bei Drehungen weich
     const pc=h.P.clone().add(d.P).multiplyScalar(.5), ka=1-Math.exp(-dt/.085);
     if(!h.hs||!d.hs){ h.hs={}; d.hs={}; for(const k in t) (k[0]==='H'?h:d).hs[k]=t[k].clone().sub(pc); }
@@ -636,7 +642,7 @@ function setPairs(n){
 const isClosed=h=>h==='zu'||h==='prom'?1:0, isProm=h=>h==='prom'?1:0;
 function animate(){
   requestAnimationFrame(animate); watchFps();
-  const echt=clock.getDelta(), dt=Math.min(echt,.05), dtTakt=Math.min(echt,.25);   // dt: weiche Bewegungen; dtTakt: Wiedergabezeit, auch bei wenigen Bildern pro Sekunde im richtigen Tempo
+  const uhr=clock.getDelta(), echt=festDt!==null?festDt:uhr, dt=Math.min(echt,.05), dtTakt=Math.min(echt,.25);   // dt: weiche Bewegungen; dtTakt: Wiedergabezeit, auch bei wenigen Bildern pro Sekunde im richtigen Tempo
   if(tl){
     const bps=baseBpm()/60*spd();
     if(playing) beat+=dtTakt*bps;
@@ -667,9 +673,9 @@ function animate(){
     dress(sty);
     curItem=s.item;
     if(typeof quizPruefen==='function') quizPruefen(s);   // Übung Ausrichtung (js/profi.js)
-    if($('say').checked&&playing){ // etwa 1,3 Sekunden vor dem Wechsel die nächste Figur ansagen
+    if($('say').checked&&playing){ // etwa 1,3 Sekunden vor dem Wechsel die nächste Figur ansagen (nicht im Quiz: das verriete die Lösung)
       const la=beat+1.3*bps, nx=la<tl.total?evalDancer(tl.H,la).step:tl.H[0], key=nx.item+(la<tl.total?0:1000);
-      if(key!==lastSaid&&!$('loopFig').checked){ if(lastSaid!==-1||beat<1) say(nx.name.replace(/\s*\(.*?\)/g,'')); lastSaid=key; } }
+      if(key!==lastSaid&&!$('loopFig').checked&&!document.body.classList.contains('fquizVerdeckt')){ if(lastSaid!==-1||beat<1) say(nx.name.replace(/\s*\(.*?\)/g,'')); lastSaid=key; } }
     if($('prints').value==='diagramm') showDiagram(tl,s.item,s.rep,$('printWho').value==='HD'?['H','D']:[$('printWho').value]);
     const hi=Math.floor(beat*2+1e-6); if(hi!==lastHalf){ lastHalf=hi; if(playing||stepTarget!==null) groove(hi,s,bps); }
     const bi=Math.floor(beat+1e-6);

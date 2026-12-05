@@ -29,7 +29,7 @@ Ein 3D-Simulator im Browser zum Lernen und Üben von Paartänzen. Herr und Dame 
 - **🧩 Führung lesen:** Quiz aus Sicht der Dame – das Bild hält an, wenn der Herr führt: Grundschritt, Damendrehung oder Platzwechsel?
 - **Schrittgröße:** kurze, normale oder lange Schritte, mit Vergleich von Weg, Fläche und Partnerabstand
 - **Liedteile:** in der eigenen Musik Intro, Strophe und Refrain markieren, je Teil die Figur wählen, zum Refrain springen mit Einzählen
-- **🎬 Übungsclip:** einen Abschnitt als Video speichern, mit Zählzeit und Rollenfarben
+- **🎬 Übungsclip:** einen Abschnitt als Video speichern, mit Zählzeit und Rollenfarben – Bild für Bild, also auch auf langsamen Rechnern im richtigen Tempo
 - **Zählleiste im Editor:** Herr und Dame unter derselben Zählleiste, Warnung bei Drehung während des Partnerschritts
 - **Profi-Lernmodus:** Stopp nach jedem Schritt, belasteter Fuß und nächster Schritt am Boden markiert, Zählzeit wird angesagt
 - **Turniermodus:** Tanzrichtung, Ausrichtung, Ecken und Raumaufteilung auf der Fläche

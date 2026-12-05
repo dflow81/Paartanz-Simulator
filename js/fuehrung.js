@@ -9,7 +9,7 @@ function fuehrungStart(){
   if(typeof lern!=='undefined'&&lern) lernEnd(); if(typeof ans!=='undefined'&&ans) anschlussEnde(false); if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   const r=itemRange(curItem); if(!r) return false;
   const vor=tl.H.filter(x=>x.start<r[0]-1e-6).at(-1), a=vor?vor.start:r[0], b=r[1];
-  fue={a,b,item:curItem,saved:{speed:speedEl.value,loop:$('loopFig').checked}};
+  fue={a,b,item:curItem,abs:absMerken(),saved:{speed:speedEl.value,loop:$('loopFig').checked}};
   $('loopFig').checked=false; speedEl.value=FUE_TEMPO; updBpm();
   fue.s=schleife={a,b,runde:null}; jumpTo(a); setPlaying(true);
   const d=fuehrungDaten(tl.H,tl.D,a,b), pr=x=>(100*(Math.min(b,Math.max(a,x))-a)/(b-a)).toFixed(2)+'%', w=(x,y)=>`left:${pr(x)};width:calc(${pr(y)} - ${pr(x)})`;
@@ -31,7 +31,7 @@ function fuehrungStand(){
 function fuehrungEnde(zurueck=true){
   if(!fue) return; const f=fue; fue=null; if(schleife===f.s) schleife=null;
   $('fuehrung').hidden=true; document.body.classList.remove('fuehrungAn');
-  speedEl.value=f.saved.speed; updBpm(); $('loopFig').checked=f.saved.loop; if(zurueck) setPlaying(false);
+  speedEl.value=f.saved.speed; updBpm(); $('loopFig').checked=f.saved.loop; if(zurueck){ setPlaying(false); absWieder(f.abs); }
 }
 setInterval(fuehrungStand,100);
 $('fueBtn').onclick=()=>{ if(!fuehrungStart()) flash($('fueBtn'),'Erst eine Figur abspielen'); };

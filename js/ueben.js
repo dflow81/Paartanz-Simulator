@@ -18,13 +18,22 @@ function absZeigen(){
     :abs.b!==null?`Ende: ${esc(absName(abs.rb))} – jetzt den Anfang setzen.`:'';
 }
 function absAus(){ if(schleife&&schleife===abs.s) schleife=null; Object.assign(abs,{a:null,b:null,ra:null,rb:null,s:null}); absZeigen(); }
+const absSchleife=()=>abs.s=schleife={a:abs.a,b:abs.b,runde:()=>{ if($('trainer').checked&&+speedEl.value<100){ speedEl.value=Math.min(100,+speedEl.value+10); updBpm(); } }};
 function absStarten(){
   if(abs.a===null||abs.b===null) return absZeigen();
   if(abs.b<=abs.a+1e-6){ const [a,ra]=[abs.a,abs.ra]; abs.a=abs.rb.start; abs.ra=abs.rb; abs.b=a+ra.d; abs.rb=ra; }   // Ende vor dem Anfang: tauschen
   if(typeof ans!=='undefined'&&ans) anschlussEnde(false);
   $('loopFig').checked=false; if($('trainer').checked){ speedEl.value=60; updBpm(); }
-  abs.s=schleife={a:abs.a,b:abs.b,runde:()=>{ if($('trainer').checked&&+speedEl.value<100){ speedEl.value=Math.min(100,+speedEl.value+10); updBpm(); } }};
-  jumpTo(abs.a); setPlaying(true); absZeigen();
+  absSchleife(); jumpTo(abs.a); setPlaying(true); absZeigen();
+}
+/* Übungsmodi (Führungsquiz, Figuren-Quiz, Fehler-Lupe, Anschluss-Trainer, Führung in Zeitlupe) laden eine eigene Folge oder Schleife.
+   Beim Start merken sie sich mit uebGrund() die eigentliche Folge und den markierten Abschnitt – auch wenn gerade ein anderer Modus
+   läuft (dann dessen gemerkte Folge, nicht die Übungsfolge). Beim Schließen stellt absWieder() den Abschnitt wieder her. */
+function absMerken(){ return abs.a!==null&&abs.b!==null&&schleife&&schleife===abs.s?{a:abs.a,b:abs.b,ra:abs.ra,rb:abs.rb}:null; }
+function absWieder(m){ if(!m||!tl||m.b>tl.total+1e-6) return; Object.assign(abs,m); $('loopFig').checked=false; absSchleife(); jumpTo(abs.a); absZeigen(); }
+function uebGrund(){
+  for(const m of [typeof fuq!=='undefined'&&fuq,typeof fq!=='undefined'&&fq,typeof lupe!=='undefined'&&lupe,typeof ans!=='undefined'&&ans]) if(m&&m.quelle) return {quelle:m.quelle,abs:m.abs||null};
+  return {quelle:src,abs:absMerken()};
 }
 $('absA').onclick=()=>{ const r=absStelle(); if(!r) return; abs.a=r.start; abs.ra=r; absStarten(); };
 $('absB').onclick=()=>{ const r=absStelle(); if(!r) return; abs.b=r.start+r.d; abs.rb=r; absStarten(); };

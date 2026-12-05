@@ -232,7 +232,7 @@ function simBlock(b,H,D,beat,extra,hs,ds){
   const hs0=hs.length, ds0=ds.length;   // für den Bogenweg der Dame (Ende der Funktion)
   const F=b.F, sty=styleOf(F.dance), c0=parseInt(F.steps[0].c);
   // Takt: Die Figur beginnt auf Zählzeit c0 (z. B. Cha-Cha auf „2“), betont wird die „1“ jedes Takts
-  const meta={fig:figTitle(F),item:b.item,rep:b.rep,reps:b.reps,sty,name:F.name,blockStart:beat,meter:taktVon(F.dance),off:c0>0?c0-1:0};
+  const meta={fig:figTitle(F),dance:F.dance,item:b.item,rep:b.rep,reps:b.reps,sty,name:F.name,blockStart:beat,meter:taktVon(F.dance),off:c0>0?c0-1:0};
   const own=Array.isArray(F.dame)&&F.dame.length>0, ohneLenk=/^(halt|tap|tapSeit|tapRueck|kick)$/, nsB=F.steps.filter(s=>!ohneLenk.test(s.dir)).length, ex=extra*Math.min(1,8/Math.max(1,nsB)),
     tw=s=>ex&&!ohneLenk.test(s.dir)?{...s,turn:(+s.turn||0)+ex}:s;   // Raumlenkung je Schritt; Tipps ohne Gewicht drehen nicht mit, lange Figuren (über 8 Schritte) anteilig weniger
   let altD=null;   // Stellung der Dame vor dem Umsetzen (siehe unten: sie geht mit den ersten Schritten hinüber, statt zu springen)
@@ -386,6 +386,25 @@ function simulate(blocks,st){
 /* Zwei aufeinanderfolgende Abläufe verbinden, damit die Bewegung über die Nahtstelle hinweg weich bleibt */
 function chain(a,b){
   for(const k of 'HD'){ b[k].pre=a[k].slice(-6).map(s=>({...s,start:s.start-a.total})); a[k].post=b[k].slice(0,6).map(s=>({...s,start:s.start+a.total})); }
+}
+/* Führung vor dem ersten Schritt: Beginnt im Discofox eine Figur mit erhobener Hand (Damendrehung, Platzwechsel …), hebt der Herr die Hand
+   schon im letzten Schlag davor (VORLAUF Schläge vor der Figur) – die Dame spürt die Führung, bevor sie dreht. Zum Anfang der Figur ist die
+   Hand zu VOR_W oben, im ersten Schritt geht sie ganz hinauf. seite: wohin die Dame im ersten Schritt geht (in Blickrichtung des Herrn,
+   + = zu seiner linken Seite, −1 … 1) – beim Platzwechsel zieht die Hand schon dorthin, bei der Drehung am Platz geht sie gerade hoch.
+   Gibt {von, nach, w, seite} zurück (w: wie weit die Hände von der alten zur neuen Haltung sind) oder null (normale Überblendung). */
+const VORLAUF=1.2, VOR_W=.75, VORLAUF_TAENZE={Discofox:1};
+function vorlaufZiel(H,D,k){
+  const s=H[k], p=H[k-1]; if(!s||!p||s.item===p.item&&s.rep===p.rep||!VORLAUF_TAENZE[s.dance]||!/^hoch/.test(s.hold)||s.holdPrev===s.hold) return null;
+  const d=D&&D.find(x=>Math.abs(x.start-s.start)<1e-6), lf=dirv(s.hB).lf;
+  const v=d?[d.supA[0]-d.supB[0]-(s.supA[0]-s.supB[0]),d.supA[1]-d.supB[1]-(s.supA[1]-s.supB[1])]:[0,0], q=v[0]*lf[0]+v[1]*lf[1], seite=Math.abs(q)<.25?0:clamp(q/.5,-1,1);   // ihr Weg gegenüber seinem; kleine Schritte beim Drehen am Platz zählen nicht
+  return {von:s.holdPrev,nach:s.hold,seite};
+}
+function fuehrVorlauf(H,D,tb){
+  let i=H.length-1; for(let k=0;k<H.length;k++) if(tb<H[k].start+H[k].d){ i=k; break; }
+  const n=H[i+1]&&H[i+1].start-tb<=VORLAUF&&tb<H[i+1].start?vorlaufZiel(H,D,i+1):null;
+  if(n) return {...n,w:VOR_W*sm(1-(H[i+1].start-tb)/VORLAUF)};
+  const j=vorlaufZiel(H,D,i); if(!j) return null;
+  const u=clamp((tb-H[i].start)/H[i].d,0,1); return {...j,w:VOR_W+(1-VOR_W)*sm(u/.6)};
 }
 /* Haltung eines Tänzers zum Zeitpunkt tb (in Schlägen). Die Füße setzen genau auf den Schlag; der Körper (Schwerpunkt, Blickrichtung,
    Heben/Senken) wird über ein kleines Zeitfenster gemittelt. So bleibt er zwischen zwei Schritten und Figuren nicht stehen,

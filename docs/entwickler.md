@@ -34,7 +34,8 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/fuehrquiz.js` | Führungsquiz „🧩 Führung lesen“ (Discofox, aus Sicht der Dame) | ja |
 | `js/raum.js` | Wege von oben, enge Begegnungen, Schrittgröße mit Vergleich | ja |
 | `js/lied.js` | Liedteile in der eigenen Musik (Figur je Teil, Sprung mit Einzählen) | ja |
-| `js/clip.js` | Übungsclip als Video (MediaRecorder) | ja |
+| `js/clip.js` | Übungsclip als Video (Bild für Bild mit WebCodecs, sonst MediaRecorder) | ja |
+| `js/webm.js` | WebM-Datei aus kodierten Bildern schreiben und lesen (`webmBauen`, `webmLesen`) | nein |
 | `js/profi.js` | Technikanzeige, Tanzlehrer, Profi-Lernmodus, Turniermodus, Qualitätsprüfung | ja |
 
 ## Datenmodell
@@ -149,10 +150,13 @@ Fortschritt: `wdhFortschritt(plan, figs, seqs)` fasst je Tanz die Figuren der Ku
 
 ## Führungsquiz, Schrittgröße, Liedteile, Übungsclip
 
-- Führungsquiz: `FUEHRUNGS_QUIZ` (Startfigur, drei Optionen mit `zeichen` und `aufloesung`), `FQ_STOP` (Anteil des ersten Schritts der nächsten Figur, an dem angehalten wird) und `fuehrungsQuizRunde(zufall)` in `js/figurdaten.js`. `js/fuehrquiz.js` hält mit `stepTarget` an, verdeckt Namen (`fquizVerdeckt`) und Schrittansagen (`fuqVerdeckt`) und spielt die Auflösung als `schleife` mit 40 %.
+- Führungsquiz: `FUEHRUNGS_QUIZ` (Startfigur, drei Optionen mit `zeichen` und `aufloesung`), `FQ_STOP` (Schläge vor der nächsten Figur, an denen angehalten wird; negativ) und `fuehrungsQuizRunde(zufall)` in `js/figurdaten.js`. `js/fuehrquiz.js` hält mit `stepTarget` an, verdeckt Namen (`fquizVerdeckt`) und Schrittansagen (`fuqVerdeckt`) und spielt die Auflösung als `schleife` mit 40 %.
 - Schrittgröße: `SCHRITT_GROESSE` in `js/engine.js` (Faktor in `doStep`), `SCHRITT_STUFEN` und `platzBedarf(tl)` in `js/figurdaten.js`. Der Vergleich rechnet ohne Raumlenkung (`noSteer`) und setzt den Faktor danach zurück.
 - Liedteile: `user.lieder[name|größe]` = `[{name, t, item, fig}]`. `liedEinrasten`, `liedSprung`, `liedKreuzung` in `js/figurdaten.js`. Eine Figur wird nur angesprungen, wenn `src.items[item].fig` noch zu `fig` passt, und nicht in Übungsmodi oder Schleifen.
-- Übungsclip: `js/clip.js` zeichnet je Bild das WebGL-Bild und die Texte in eine 2D-Fläche (direkt nach `renderer.render` im selben Bild) und nimmt sie mit `captureStream` und `MediaRecorder` auf.
+- Übungsclip: `js/clip.js` zeichnet je Bild das WebGL-Bild und die Texte in eine 2D-Fläche (im `requestAnimationFrame` nach `animate`). Mit WebCodecs setzt es `festDt=1/25` (js/app.js): `animate` rückt dann je Bild genau so weit vor, unabhängig von der Uhr; kommt der `VideoEncoder` nicht nach, steht `festDt` auf 0 und der Tanz wartet. `js/webm.js` packt die Bilder in eine WebM-Datei (Duration, Cluster je Schlüsselbild, Cues). Ohne WebCodecs: `captureStream` und `MediaRecorder` in Echtzeit.
+- Führung vor dem ersten Schritt: `fuehrVorlauf(H,D,tb)` und `vorlaufZiel` in `js/engine.js` (`VORLAUF`=1,2 Schläge, `VOR_W`=0,75, nur Tänze in `VORLAUF_TAENZE`). `drawPair` nimmt daraus alte/neue Haltung und Überblendung; `seite` verschiebt beim Platzwechsel die gefassten Hände seitlich.
+- Übungsmodi: `uebGrund()`, `absMerken()`, `absWieder()` in `js/ueben.js` – jeder Modus merkt sich Folge und Abschnitt beim Start und stellt sie beim Schließen wieder her.
+- Takt-„1“ der Liedteile: `user.liedEins[name|größe]` (gesetzt mit „Hier ist die 1“), sonst die geschätzte „1“ (`mOne`). `liedEinrasten(t,mOff,bpm,eins,takt)` rastet auf Taktanfänge, `liedZahl` zählt rückwärts vom Teil ein.
 - Schwung: Ein Test prüft, dass die Paarmitte an Walzer-Figurengrenzen ohne Richtungswechsel nicht unter die Hälfte der Geschwindigkeit davor und danach fällt.
 
 ## Abschnitt üben und Rhythmus mittippen

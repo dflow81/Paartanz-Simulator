@@ -149,6 +149,17 @@ try{
     document.getElementById('fuqWeiter').click(); r.weiter=fuq.phase==='zeigen'&&!schleife&&fuq.n===1;
     document.getElementById('fuqZu').click(); r.ende=!fuq&&document.getElementById('cam').value===cam0&&speedEl.value===sp&&document.getElementById('fuq').hidden;
     return {ok:Object.values(r).every(Boolean),info:JSON.stringify(r)}; })()`);
+  await pruef('Modi wechseln: Abschnitt → Führungsquiz → Figuren-Quiz → zurück: Folge, Abschnitt, Kamera und Tempo wieder da, keine Ansage verrät die Lösung',`(async()=>{ const r={}, s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change'));
+    const name0=src.name, cam=document.getElementById('cam'), cam0=cam.value, sp0=speedEl.value, sag=document.getElementById('say'), sag0=sag.checked, gesagt=[], say0=say;
+    abs.a=3; abs.ra=tl.H.find(x=>x.start>=3); abs.b=9; abs.rb=tl.H.filter(x=>x.start<9).at(-1); absStarten(); setPlaying(false); r.abschnitt=schleife===abs.s;
+    sag.checked=true; say=t=>gesagt.push(t);
+    document.getElementById('fuqBtn').click(); r.quiz=!!fuq&&cam.value==='dame'&&!(schleife&&schleife===abs.s);
+    for(let n=0;n<2;n++){ document.getElementById('fuqSofort').click(); for(let i=0;i<60&&fuq.phase!=='frage';i++) await new Promise(x=>setTimeout(x,100)); if(n===0) document.querySelectorAll('#fuqKnoepfe .fqOpt')[0].click(), document.getElementById('fuqWeiter').click(); }
+    r.stumm=!gesagt.some(t=>/Damensolo|Platzwechsel|Grundschritt/.test(t)); say=say0; sag.checked=sag0;
+    fquizStart('Discofox'); r.wechsel=!fuq&&!!fq&&fq.quelle.name===name0&&!!fq.abs&&fq.abs.a===3;
+    document.getElementById('fqZu').click();
+    r.zurueck=!fq&&src.name===name0&&schleife===abs.s&&abs.a===3&&abs.b===9&&cam.value===cam0&&speedEl.value===sp0&&!playing;
+    absAus(); return {ok:Object.values(r).every(Boolean),info:JSON.stringify(r)+' '+gesagt.join('/')}; })()`);
   await pruef('Schrittgröße: kurz neu berechnet, Vergleich zeigt drei Zeilen, zurück auf normal',`(()=>{ const r={}, g=document.getElementById('schrittGr'), s=document.getElementById('source'); s.value='seq:s_walzer2'; s.dispatchEvent(new Event('change'));
     const w=t=>{ const a=t.H.at(-1).to, b=t.H[0].from; return Math.hypot(a[0]-b[0],a[1]-b[1]); };
     g.value='0.7'; g.dispatchEvent(new Event('change')); r.kurz=SCHRITT_GROESSE===.7&&!!tl;
@@ -167,12 +178,26 @@ try{
     setPlaying(false); music.pause(); delete user.lieder[liedKey]; saveStore(); document.getElementById('musicOff').click(); await new Promise(x=>setTimeout(x,50));
     r.weg=document.getElementById('lied').hidden;
     return {ok:Object.values(r).every(Boolean),info:JSON.stringify(r)+' db '+db}; })()`);
-  await pruef('Übungsclip: kurzer Abschnitt wird als Video aufgenommen, das Bild ist nicht leer',`(async()=>{ const r={}, s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change'));
-    r.format=clipFormat(); abs.a=0; abs.b=1.5; const t0=performance.now(), alt=clipStopp; clipStopp=()=>{ r.stopp=Math.round(performance.now()-t0)+"ms beat "+beat.toFixed(2)+" spd "+speedEl.value; clipStopp=alt; alt(); }; document.getElementById('clipBtn').click(); r.laeuft=!!clip&&clip.rec.state==='recording';
-    await new Promise(x=>setTimeout(x,700)); let hell=0; if(clip){ const d=clip.g.getImageData(0,0,clip.W,clip.H).data; for(let i=0;i<d.length;i+=4*97) hell+=d[i]+d[i+1]+d[i+2]; }
-    r.bild=hell>1000; for(let i=0;i<100&&(clip||!clipLetzter);i++) await new Promise(x=>setTimeout(x,100));
-    r.zustand=clip?("läuft noch, beat "+beat.toFixed(2)+", rec "+clip.rec.state):"fertig: "+document.getElementById("clipInfo").textContent; r.datei=!!clipLetzter&&clipLetzter.blob.size>1000&&/^Tanzsimulator Abschnitt[.](mp4|webm)$/.test(clipLetzter.name)&&!playing;
-    abs.a=abs.b=null; return {ok:Object.values(r).every(Boolean),info:JSON.stringify(r)+(clipLetzter?' '+clipLetzter.blob.size+' Bytes':'')}; })()`);
+  await pruef('Übungsclip kurz: Bild für Bild als WebM, richtige Länge in der Datei, Einstellungen danach zurück',`(async()=>{ const r={}, s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change'));
+    abs.a=0; abs.b=1.5; clipLetzter=null; const lf=document.getElementById('loopFig').checked; document.getElementById('clipBtn').click();
+    for(let i=0;i<40&&!clip;i++) await new Promise(x=>setTimeout(x,50)); r.laeuft=!!clip;
+    for(let i=0;i<1200&&(clip||!clipLetzter);i++) await new Promise(x=>setTimeout(x,100)); abs.a=abs.b=null;
+    r.datei=!!clipLetzter&&/^Tanzsimulator Abschnitt[.]webm$/.test(clipLetzter.name)&&!playing&&festDt===null&&document.getElementById('loopFig').checked===lf;
+    if(clipLetzter){ const w=webmLesen(new Uint8Array(await clipLetzter.blob.arrayBuffer())), soll=1.5/(baseBpm()/60*spd())*1000+1000; r.w=w.codec+' '+w.bloecke+' Bilder, '+Math.round(w.dauer)+' ms';
+      r.inhalt=/^V_VP[89]$/.test(w.codec)&&w.keys>=1&&w.cues>=1&&Math.abs(w.dauer-soll)<120&&Math.abs(w.bloecke-w.dauer/40)<2; }
+    return {ok:r.laeuft&&r.datei&&r.inhalt,info:JSON.stringify(r)}; })()`);
+  await pruef('Übungsclip lang: Video hat die erwartete Länge, erstes und letztes Bild zeigen das Paar',`(async()=>{ const r={}, s=document.getElementById('source'); s.value='seq:k_disco1'; s.dispatchEvent(new Event('change'));
+    abs.a=0; abs.b=6; const soll=6/(baseBpm()/60*spd())+1; clipLetzter=null; document.getElementById('clipBtn').click(); await new Promise(x=>setTimeout(x,300));
+    for(let i=0;i<3000&&(clip||!clipLetzter);i++) await new Promise(x=>setTimeout(x,100)); abs.a=abs.b=null;
+    r.datei=!!clipLetzter; if(!clipLetzter) return {ok:false,info:'keine Datei'};
+    const v=document.createElement('video'); v.muted=true; v.src=URL.createObjectURL(clipLetzter.blob);
+    await new Promise(x=>{ v.onloadedmetadata=x; v.onerror=x; setTimeout(x,5000); });
+    r.meta=+v.duration.toFixed(2); if(!isFinite(v.duration)||v.duration<1){ r.ohneLaenge=true; v.currentTime=1e6; await new Promise(x=>{ v.onseeked=x; setTimeout(x,3000); }); }
+    const d=v.duration; r.laenge=isFinite(d)&&Math.abs(d-soll)<.15;
+    const hell=async t=>{ v.currentTime=t; await new Promise(x=>{ v.onseeked=x; setTimeout(x,3000); }); const c=document.createElement('canvas'); c.width=96; c.height=54; const g=c.getContext('2d'); g.drawImage(v,0,0,96,54);
+      const p=g.getImageData(0,0,96,54).data; let m=0; for(let i=0;i<p.length;i+=4) m+=p[i]+p[i+1]+p[i+2]; return m/(p.length/4); };
+    await hell(.5); const h0=await hell(.05), h1=await hell(Math.max(0,d-.1)); r.bilder=h0>15&&h1>15;   // erster Sprung nur zum Aufwärmen des Dekoders
+    return {ok:r.datei&&r.laenge&&r.bilder,info:JSON.stringify(r)+' Länge '+(+d).toFixed(2)+' s (soll '+soll.toFixed(2)+'), hell '+h0.toFixed(0)+'/'+h1.toFixed(0)+', '+clipLetzter.name}; })()`);
   await pruef('Wege von oben: drei Paare im Quickstep, Wege gezeichnet, Begegnungen anklickbar',`(()=>{ const r={}, n=document.getElementById('pairsN'), n0=n.value; n.value='3'; n.dispatchEvent(new Event('change'));
     const s=document.getElementById('source'); s.value='seq:k_quick1'; s.dispatchEvent(new Event('change')); setPlaying(false);
     document.getElementById('raumBtn').click(); r.offen=!document.getElementById('raum').hidden&&raumDaten.wege.length===3&&raumDaten.wege[0].length>10;

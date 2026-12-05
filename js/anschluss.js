@@ -18,7 +18,7 @@ function anschlussStart(i){
   if(typeof fq!=='undefined'&&fq) fquizEnde(false);
   if(typeof lupe!=='undefined'&&lupe) lupeEnde(false); if(typeof fuq!=='undefined'&&fuq) fuqEnde(false);
   if(typeof lernEnd==='function') lernEnd(); if(typeof proEnd==='function'&&typeof pro!=='undefined'&&pro) proEnd();
-  ans={w,phase:'zeigen',wahl:null,quelle:src,item:i,spielte:playing,
+  ans={w,phase:'zeigen',wahl:null,quelle:src,abs:absMerken(),item:i,spielte:playing,
     saved:{loop:$('loopFig').checked,trainer:$('trainer').checked,countIn:$('countIn').checked,speed:speedEl.value}};
   $('loopFig').checked=false; $('trainer').checked=false; $('countIn').checked=false;
   document.body.classList.add('anschluss'); $('anschluss').hidden=false;
@@ -95,7 +95,7 @@ function anschlussEnde(zurueck){
   if(!ans) return; const a=ans; ans=null; schleife=null; stepTarget=null;
   $('anschluss').hidden=true; document.body.classList.remove('anschluss');
   $('loopFig').checked=a.saved.loop; $('trainer').checked=a.saved.trainer; $('countIn').checked=a.saved.countIn; speedEl.value=a.saved.speed; updBpm();
-  if(zurueck){ setSource(a.quelle); const r=itemRange(a.item); if(r) jumpTo(r[0]); setPlaying(false); }
+  if(zurueck){ setSource(a.quelle); const r=itemRange(a.item); if(r) jumpTo(r[0]); setPlaying(false); absWieder(a.abs); }
 }
 $('ansZu').onclick=()=>anschlussEnde(true);
 /* Anderer Tanz oder andere Folge gewählt, Lernmodus gestartet: Trainer beenden, ohne die alte Folge zurückzuholen */
