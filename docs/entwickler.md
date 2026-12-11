@@ -226,6 +226,20 @@ Lenkt die Engine das Paar vom Rand weg (Zusatzdrehung `extra` je Schritt des Her
 
 `bogenweg()` (am Ende von `simBlock`) prüft jeden Schritt der Dame: Führt ihr Weg (Fuß `from→to`, Gewicht `supB→supA`) näher als `BOGEN.r` an der Position des Herrn zur Schrittmitte vorbei, bekommt der Schritt einen Wegpunkt `via`/`supVia` im Abstand `BOGEN.w`; `evalRaw` folgt dann einer Kurve durch diesen Punkt.
 
+## Fachliche Prüfung
+
+Die Figuren der neun Kerntänze (`KERNTAENZE` in `js/figurdaten.js`) prüft ein Tanzlehrer. Ablauf:
+
+1. `pruefliste.html` öffnen und drucken. Sie zeigt je Kerntanz die Figuren bis Bronze (`prueflisteFiguren(tanz, bisStufe)`), unter jeder Figur steht ihr **Prüfcode**.
+2. Mit dem Tanzlehrer die Liste durchgehen, unklare Figuren gemeinsam in der App ansehen.
+3. Abweichungen in den Figurendaten korrigieren. Eine korrigierte Figur bekommt einen neuen Prüfcode und wird erst nach erneuter Durchsicht eingetragen.
+4. Für jede bestätigte Figur einen Eintrag erzeugen: `node tests/geprueft.js b_w_box b_d_gs --datum=2027-01-15 --anmerkung="…"`. Die Ausgabe in `GEPRUEFT` in `figuren/geprueft.js` einfügen. Der Code in der Ausgabe muss mit dem auf der Liste übereinstimmen.
+5. `node tests/test.js` ausführen.
+
+Der Prüfcode (`figurSignatur(F)`) ist ein FNV-1a-Wert über Fuß, Richtung, Länge, Dauer, Drehung und Haltung aller Schritte von Herr und Dame. `figMeta` setzt `geprueft` nur, wenn der gespeicherte Code noch zum aktuellen passt; dann zeigen die Karte „Zur Figur“ und die Tanzlehrer-Ansicht „✓ vom Tanzlehrer geprüft“.
+
+**Wenn der Test „Schritte seit der Prüfung geändert“ meldet:** Eine geprüfte Figur wurde verändert. Entweder die Änderung zurücknehmen, oder die Figur neu prüfen lassen und den Eintrag mit neuem Code ersetzen. Eine unbekannte Figur in `GEPRUEFT` (Tippfehler, umbenannte ID) meldet derselbe Test.
+
 ## Offene Folgeaufgaben
 
 - Figurgenaue Technikdaten: Belegt sind 73 Figuren (`TECHNIK_DATEN`), alle übrigen Technikangaben sind abgeleitet.

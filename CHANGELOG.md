@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## 2026-12-11: Prüfliste für den Tanzlehrer, Prüfstatus, Lizenz
+
+- **Prüfliste** (`pruefliste.html`): die Figuren der neun Kerntänze (Discofox, Langsamer Walzer, Wiener Walzer, Foxtrott, Cha-Cha-Cha, Rumba, Jive, Tango, Slowfox) bis Bronze zum Ausdrucken, insgesamt 145. Je Figur Schrittdiagramm, Schritte von Herr und Dame, internationaler Name, Stufe, Zählung, Prüfcode und Kästchen zum Ankreuzen. Öffnet per Doppelklick, `?tanz=Rumba` zeigt einen Tanz.
+- **Prüfstatus:** Vom Tanzlehrer bestätigte Figuren stehen in `figuren/geprueft.js` und zeigen in der Karte „Zur Figur“ und der Tanzlehrer-Ansicht „✓ vom Tanzlehrer geprüft“. Ändern sich ihre Schritte, passt der Prüfcode nicht mehr: das Kennzeichen verschwindet und ein Test schlägt fehl. `node tests/geprueft.js <ID> …` erzeugt die Einträge.
+- **Schrittplan zum Ausdrucken** liegt jetzt in `js/schrittplan.js` (vorher in `js/app.js`) und wird von der Druckfunktion und der Prüfliste genutzt. `esc` liegt in `js/basis.js`. Ein Test stellt sicher, dass kein globaler Name in zwei Skripten deklariert ist.
+- **Lizenz:** MIT (`LICENSE`), Abschnitt im README. Beschreibungstexte mit Quelle stichprobenartig gegen die Quellen geprüft: eigene Formulierungen.
+- **Aufgeräumt:** `Vorstellung/` und `docs/claude-code-prompt.md` stehen in `.gitignore`.
+- **Tests:** Kerntänze, Auswahl der Prüffiguren, doppelte globale Namen, Wiederherstellung von Raum und Lenkung im Schrittplan, Skripte der Prüfliste, Prüfcode, geänderte und unbekannte geprüfte Figuren, Kennzeichen.
+
 ## 2026-12-05 (2): Feste Kursstufen für alle Figuren
 
 - **Keine geschätzten Stufen mehr:** 205 Figuren hatten keine festgelegte Kursstufe, sondern eine aus dem Schwierigkeitsgrad geschätzte (in der App „geschätzt“, im Katalog mit *). Betroffen waren vor allem Foxtrott, Blues, Rock'n'Roll, Polka, Bachata, Merengue, Boogie-Woogie, Tango Argentino, West Coast Swing und die übrigen Tänze des Welttanzprogramms. Alle stehen jetzt fest in `figuren/info.js`.

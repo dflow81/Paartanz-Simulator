@@ -75,8 +75,16 @@ function figMeta(F,id){
   if(al) m.alias={ziel:al[0],text:al[1]};
   if(typeof QUELLEN!=='undefined'&&id&&QUELLEN[id]){ m.quelle=QUELLEN[id]; m.quelleName=quelleName(m.quelle); }
   m.beleg=belegStatus(id);
+  const gp=typeof GEPRUEFT!=='undefined'&&id&&GEPRUEFT[id];
+  m.geprueft=gp&&gp.code===figurSignatur(F)?{datum:gp.datum,von:gp.von,anmerkung:gp.anmerkung||''}:false;
   if(typeof RHYTHMUS_VARIANTE!=='undefined'&&id&&RHYTHMUS_VARIANTE[id]) m.rhythmusVariante=RHYTHMUS_VARIANTE[id];
   return m;
+}
+/* Prüfcode einer Figur: 8 Hex-Zeichen (FNV-1a, 32 bit) über die Schritte von Herr und Dame. Ändert sich ein Schritt, ändert sich der Code. */
+function figurSignatur(F){
+  const t=JSON.stringify([F.steps.map(s=>[s.f,s.dir,s.len,s.d,+s.turn||0,s.hold||'zu']),F.dame?F.dame.map(s=>[s.f,s.dir,s.len,s.d,+s.turn||0]):0]);
+  let h=0x811c9dc5; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+  return h.toString(16).padStart(8,'0');
 }
 /* Kerntänze: die Tänze, die ein Tanzlehrer fachlich prüft (docs/superpowers/specs/2026-12-11-ausrichtung.md) */
 const KERNTAENZE=['Discofox','Langsamer Walzer','Wiener Walzer','Foxtrott','Cha-Cha-Cha','Rumba','Jive','Tango','Slowfox'];

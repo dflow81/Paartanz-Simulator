@@ -11,7 +11,7 @@ const D=lauf(c,String.raw`(()=>{ const neu=new Set(NEU), kurz=n=>n.replace(/\s*\
     return {id:k,tanz:F.dance,name:F.name,stufe:m.stufe,fest:m.stufeFest,schwer:m.schwer,art:ARTEN[m.art],rhythmus:m.rhythmus,schlaege:m.schlaege,herr:m.herr,dame:m.dame,
       halt:H_(m.haltStart)+(m.haltEnde!==m.haltStart?' → '+H_(m.haltEnde):''),an:an.slice(0,3).map(x=>kurz(BUILTIN[x].name)),anzahl:an.length,neu:neu.has(k),v:m.vereinfacht,s:m.schematisch,alias:m.alias?{ziel:BUILTIN[m.alias.ziel].name,text:m.alias.text}:null,quelle:m.quelle||'',quelleName:m.quelleName||'',beleg:m.beleg.art,variante:m.rhythmusVariante||'',belegt:!!td,
       fuss:t.map(x=>x.technik).join(' '),rise:[...new Set(t.map(x=>x.rise))].join(', '),cbm:t.filter(x=>x.cbm).map(x=>x.nr).join(','),cbmp:t.filter(x=>x.cbmp).map(x=>x.nr).join(','),sway:t.map(x=>x.sway[0]).join(''),
-      sig:JSON.stringify([F.steps.map(s=>[s.f,s.dir,s.len,s.d,+s.turn||0,s.hold||'zu']),F.dame?F.dame.map(s=>[s.f,s.dir,s.len,s.d,+s.turn||0]):0])}; });
+      sig:figurSignatur(F)}; });
   const q=qualitaetAlle();
   const syll=Object.entries(SYLLABUS).map(([d,st])=>({tanz:d,st:Object.entries(st).map(([s,l])=>({stufe:+s,da:l.filter(e=>e.includes('=')).map(e=>e.split('=')),fehlt:l.filter(e=>!e.includes('=')).map(n=>OFFEN_GRUND[d+'|'+n]?n+' – offen: '+OFFEN_GRUND[d+'|'+n]:n)}))}));
   let seed=20261118; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;

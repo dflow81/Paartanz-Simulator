@@ -152,6 +152,7 @@ table.tech{font-size:10.5px;margin-top:2px} table.tech th,table.tech td{padding:
 #speicherMeldung button{margin-left:8px;padding:2px 10px}
 /* Herkunft der Technikangaben: belegt (aus der Quelle) oder abgeleitet */
 .beleg{margin-top:6px;font-size:.92em;padding:4px 7px;border-left:3px solid #888;background:#ffffff0d}
+.geprueft{margin-top:6px;font-size:.92em;color:#5fc26a;font-weight:600}
 .beleg-technik{border-color:#4caf50}.beleg-quelle{border-color:#e0a030}.beleg-abgeleitet{border-color:#888}
 table.tech td.q{font-weight:600;color:#7fd67f}
 /* Einstieg in den Lernmodus (js/lernen.js) */

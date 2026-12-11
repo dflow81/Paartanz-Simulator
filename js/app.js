@@ -416,6 +416,7 @@ function zeigeFigInfo(){
     <div>Füße (Start → Gewicht am Ende): Herr ${fn(m.herr)} · Dame ${fn(m.dame)}</div>
     <div>Haltung: ${HOLDS[m.haltStart][0]}${m.haltEnde!==m.haltStart?' → '+HOLDS[m.haltEnde][0]:''}${m.drehung?' · '+drehText(m.drehung):''}</div>
     <div class="txt">${esc(m.text)}${m.vereinfacht?' <i>Vereinfachte Darstellung: die Armführung wird nicht gezeigt.</i>':''}${m.schematisch?' <i>Schrittfolge schematisch, nicht mit einem Technikbuch abgeglichen.</i>':''}${m.alias?` <i>Alias: ${esc(m.alias.text)}.</i>`:''}${m.rhythmusVariante?` <i>Rhythmusvariante: ${esc(m.rhythmusVariante)}.</i>`:''}</div>
+    ${m.geprueft?`<div class="geprueft">✓ vom Tanzlehrer geprüft (${esc(m.geprueft.datum)})${m.geprueft.anmerkung?': '+esc(m.geprueft.anmerkung):''}</div>`:''}
     <div class="beleg beleg-${m.beleg.art}">${m.quelle?`Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(m.quelleName)}</a>. `:''}${esc(m.beleg.text)}</div>
     ${nx.length?`<div><small>Passt danach z. B.: ${nx.map(esc).join(', ')}</small></div>`:'<div><small>Keine passende Anschlussfigur in diesem Tanz.</small></div>'}`;
 }

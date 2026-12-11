@@ -57,6 +57,13 @@ test('Prüfliste-Seite lädt alle nötigen Skripte in der Reihenfolge der Haupts
   const soll=skripte().filter(f=>/^(js\/basis|figuren\/|js\/speicher|js\/engine|js\/figurdaten|js\/technik)/.test(f)).concat(['js/schrittplan.js','js/pruefliste.js']);
   return JSON.stringify(s)===JSON.stringify(soll)||'Abweichung: '+soll.filter((f,i)=>s[i]!==f).slice(0,3).join(', '); });
 test('js/pruefliste.js lässt sich übersetzen',()=>{ new vm.Script(fs.readFileSync(path.join(ROOT,'js/pruefliste.js'),'utf8')); return true; });
+test('Prüfcode: 8 Hex-Zeichen, gleich für gleiche Schritte, anders bei geänderter Länge',()=>R(`(()=>{ const F=BUILTIN.b_w_box, a=figurSignatur(F), b=figurSignatur(structuredClone(F)), G=structuredClone(F); G.steps[0].len+=5;
+  return /^[0-9a-f]{8}$/.test(a)&&a===b&&figurSignatur(G)!==a; })()`)||'Prüfcode falsch');
+test('geprüfte Figuren: jede ID existiert und wurde seit der Prüfung nicht geändert',()=>liste(R(`Object.entries(GEPRUEFT).flatMap(([k,e])=>!BUILTIN[k]?[k+': unbekannte Figur']:e.code!==figurSignatur(BUILTIN[k])?[k+': Schritte seit der Prüfung am '+e.datum+' geändert – neu prüfen lassen oder Änderung zurücknehmen']:[])`)));
+test('figMeta: geprüft nur bei passendem Code',()=>R(`(()=>{ const k='b_w_box', F=BUILTIN[k], alt=GEPRUEFT[k];
+  try{ GEPRUEFT[k]={datum:'2027-01-01',von:'Tanzlehrer',code:figurSignatur(F)}; const ja=!!figMeta(F,k).geprueft;
+       GEPRUEFT[k].code='00000000'; const nein=!figMeta(F,k).geprueft; return ja&&nein; } finally{ if(alt) GEPRUEFT[k]=alt; else delete GEPRUEFT[k]; } })()`)||'Kennzeichen falsch');
+test('Kennzeichen-Text in Figurenkarte und Tanzlehrer-Ansicht',()=>['js/app.js','js/profi.js'].every(f=>fs.readFileSync(path.join(ROOT,f),'utf8').includes('✓ vom Tanzlehrer geprüft'))||'Text fehlt');
 test('Speichern meldet Erfolg und verständlichen Grund bei vollem oder gesperrtem Browserspeicher',()=>{ const r=R(`(()=>{ const o=localStorage.setItem, e=(n,c)=>{ const x=new Error('x'); x.name=n; if(c) x.code=c; return x; }, out=[];
   out.push(saveStore()===true&&speicherFehler==='');
   localStorage.setItem=()=>{ throw e('QuotaExceededError',22); }; out.push(saveStore()===false&&/voll/.test(speicherFehler));

@@ -25,7 +25,7 @@ function lehrerZeigen(){
   $('lehrerTitel').textContent='👩‍🏫 '+figTitle(a.F);
   $('lehrerInhalt').innerHTML=`<div class="info">${STUFEN[m.stufe]}${m.stufeFest?'':' (geschätzt)'} · ${ARTEN[m.art]} · Zählzeiten ${esc(m.rhythmus)}</div>
     <h4>Figurenbeschreibung</h4><p>${esc(d.beschreibung)}</p>${m.schematisch?'<p class="info">Schrittfolge schematisch dargestellt, nicht mit einem Technikbuch abgeglichen.</p>':''}
-    ${m.alias?`<p class="info">Alias: ${esc(m.alias.text)}.</p>`:''}<p class="info beleg beleg-${m.beleg.art}">${m.quelle?`Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(m.quelleName)}</a>. `:''}${esc(m.beleg.text)}</p>
+    ${m.alias?`<p class="info">Alias: ${esc(m.alias.text)}.</p>`:''}${m.geprueft?`<p class="info geprueft">✓ vom Tanzlehrer geprüft (${esc(m.geprueft.datum)})${m.geprueft.anmerkung?': '+esc(m.geprueft.anmerkung):''}</p>`:''}<p class="info beleg beleg-${m.beleg.art}">${m.quelle?`Quelle: <a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(m.quelleName)}</a>. `:''}${esc(m.beleg.text)}</p>
     <h4>Technik</h4>${ul(d.technik)}<h4>Typische Fehler</h4>${ul(d.fehler)}<h4>Hinweise für Herren</h4>${ul(d.herr)}<h4>Hinweise für Damen</h4>${ul(d.dame)}`;
   $('lehrer').hidden=false;
 }
