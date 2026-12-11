@@ -127,6 +127,12 @@ tanz('Foxtrott',120,{
 4. `node tests/doku.js` ausführen. Das aktualisiert die Kataloge unter `docs/`.
 5. Die `?v=`-Nummer in `tanzsimulator.html` hochsetzen, damit Browser die neue Version laden.
 
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). three.js im Ordner `lib/` hat eine eigene MIT-Lizenz (`lib/LICENSE-three.txt`).
+
+Die Schrittfolgen der Figuren sind eigene Umsetzungen. Bei Figuren mit Quelle steht der Link in der App (Karte „Zur Figur“) und im [Figurenkatalog](docs/figurenkatalog.md). Die Beschreibungen sind eigene Texte und keine Übersetzungen der Quellen.
+
 ## Hinweis
 
 Die Figuren sind vereinfachte Tanzschul-Versionen und können von dem abweichen, was in deiner Tanzschule unterrichtet wird. Korrekturen und Ergänzungen sind willkommen.
