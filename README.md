@@ -127,6 +127,12 @@ tanz('Foxtrott',120,{
 4. `node tests/doku.js` ausführen. Das aktualisiert die Kataloge unter `docs/`.
 5. Die `?v=`-Nummer in `tanzsimulator.html` hochsetzen, damit Browser die neue Version laden.
 
+## Fachliche Prüfung
+
+Die Figuren der neun Kerntänze (Discofox, Langsamer Walzer, Wiener Walzer, Foxtrott, Cha-Cha-Cha, Rumba, Jive, Tango, Slowfox) sollen von einem Tanzlehrer geprüft werden. Dafür gibt es die **Prüfliste** `pruefliste.html`: per Doppelklick öffnen, oben den Tanz wählen und **Drucken**. Mit `pruefliste.html?tanz=Rumba` öffnet sie direkt einen Tanz.
+
+Sie enthält die Figuren der Stufen Einsteiger und Bronze, Grundschritte zuerst: Schrittdiagramm von oben, Schritte von Herr und Dame mit Zählzeit, internationaler Name, Stufe und Kästchen zum Ankreuzen. Das sind zurzeit 145 Figuren: Discofox 26, Langsamer Walzer 22, Cha-Cha-Cha 18, Foxtrott 17, Rumba 15, Tango 14, Jive 12, Slowfox 12, Wiener Walzer 9.
+
 ## Lizenz
 
 Der Code steht unter der [MIT-Lizenz](LICENSE). three.js im Ordner `lib/` hat eine eigene MIT-Lizenz (`lib/LICENSE-three.txt`).

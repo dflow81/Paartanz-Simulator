@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfliste – Paartanz-Simulator</title>
+<!-- Prüfliste für den Tanzlehrer: Figuren der Kerntänze bis Bronze zum Ausdrucken. Öffnen per Doppelklick, ?tanz=Rumba zeigt nur einen Tanz. -->
+<style id="stil"></style>
+<style>
+  nav{margin-bottom:12px;font-size:14px} nav a{margin-right:10px} nav button{margin-left:8px}
+  h1.tanz{page-break-before:always;margin-top:28px} h1.tanz:first-of-type{page-break-before:auto}
+  .info{font-size:13px;color:#333;margin:6px 0 2px} .kaestchen{font-size:15px;margin:8px 0 4px}
+  .anm{border-bottom:1px solid #999;height:22px;margin:0;font-size:13px;color:#555}
+  @media print{nav{display:none}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<div id="inhalt"></div>
+<script src="js/basis.js?v=2612111500"></script>
+<script src="figuren/standard.js?v=2612111500"></script>
+<script src="figuren/latein.js?v=2612111500"></script>
+<script src="figuren/gesellschaft.js?v=2612111500"></script>
+<script src="figuren/karibik.js?v=2612111500"></script>
+<script src="figuren/weitere.js?v=2612111500"></script>
+<script src="figuren/mehr.js?v=2612111500"></script>
+<script src="figuren/wtp.js?v=2612111500"></script>
+<script src="figuren/neu.js?v=2612111500"></script>
+<script src="figuren/kurs.js?v=2612111500"></script>
+<script src="figuren/profi.js?v=2612111500"></script>
+<script src="figuren/belegt.js?v=2612111500"></script>
+<script src="figuren/folgen.js?v=2612111500"></script>
+<script src="figuren/info.js?v=2612111500"></script>
+<script src="figuren/lehrplan.js?v=2612111500"></script>
+<script src="figuren/quellen.js?v=2612111500"></script>
+<script src="figuren/annemarie.js?v=2612111500"></script>
+<script src="figuren/kreistanz.js?v=2612111500"></script>
+<script src="figuren/arme.js?v=2612111500"></script>
+<script src="figuren/syllabus.js?v=2612111500"></script>
+<script src="figuren/aliase.js?v=2612111500"></script>
+<script src="js/speicher.js?v=2612111500"></script>
+<script src="js/engine.js?v=2612111500"></script>
+<script src="js/figurdaten.js?v=2612111500"></script>
+<script src="js/technik.js?v=2612111500"></script>
+<script src="js/schrittplan.js?v=2612111500"></script>
+<script src="js/pruefliste.js?v=2612111500"></script>
+<script>
+document.getElementById('stil').textContent=SCHRITTPLAN_CSS;
+const wahl=new URLSearchParams(location.search).get('tanz'), taenze=KERNTAENZE.includes(wahl)?[wahl]:KERNTAENZE;
+document.getElementById('nav').innerHTML=KERNTAENZE.map(d=>`<a href="?tanz=${encodeURIComponent(d)}">${esc(d)}</a>`).join('')+'<a href="?">alle</a><button onclick="print()">Drucken</button>';
+document.getElementById('inhalt').innerHTML=prueflisteHTML(taenze);
+</script>
+</body>
+</html>

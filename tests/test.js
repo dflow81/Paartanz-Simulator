@@ -53,6 +53,10 @@ test('jeder globale Name ist in den Seitenskripten nur einmal deklariert',()=>{ 
   for(const f of skripte().filter(f=>f.startsWith('js/'))) for(const m of fs.readFileSync(path.join(ROOT,f),'utf8').matchAll(/^(?:const|let|function)\s+([A-Za-z_$][\w$]*)/gm)){ if(seen[m[1]]&&seen[m[1]]!==f) bad.push(m[1]+': '+seen[m[1]]+' und '+f); seen[m[1]]=f; }
   return liste(bad); });
 test('Schrittplan stellt Raum und Lenkung wieder her',()=>/finally\s*\{[^}]*ROOM\.w=[^}]*lastSteer=/.test(fs.readFileSync(path.join(ROOT,'js/schrittplan.js'),'utf8'))||'kein finally mit ROOM und lastSteer');
+test('Prüfliste-Seite lädt alle nötigen Skripte in der Reihenfolge der Hauptseite',()=>{ const h=fs.readFileSync(path.join(ROOT,'pruefliste.html'),'utf8'), s=[...h.matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]);
+  const soll=skripte().filter(f=>/^(js\/basis|figuren\/|js\/speicher|js\/engine|js\/figurdaten|js\/technik)/.test(f)).concat(['js/schrittplan.js','js/pruefliste.js']);
+  return JSON.stringify(s)===JSON.stringify(soll)||'Abweichung: '+soll.filter((f,i)=>s[i]!==f).slice(0,3).join(', '); });
+test('js/pruefliste.js lässt sich übersetzen',()=>{ new vm.Script(fs.readFileSync(path.join(ROOT,'js/pruefliste.js'),'utf8')); return true; });
 test('Speichern meldet Erfolg und verständlichen Grund bei vollem oder gesperrtem Browserspeicher',()=>{ const r=R(`(()=>{ const o=localStorage.setItem, e=(n,c)=>{ const x=new Error('x'); x.name=n; if(c) x.code=c; return x; }, out=[];
   out.push(saveStore()===true&&speicherFehler==='');
   localStorage.setItem=()=>{ throw e('QuotaExceededError',22); }; out.push(saveStore()===false&&/voll/.test(speicherFehler));
