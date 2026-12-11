@@ -44,6 +44,15 @@ test('Kursstufe 1–7, Typ und Schwierigkeit 1–5 für jede Figur',()=>liste(R(
 test('Einträge in figuren/info.js gehören zu vorhandenen Figuren und haben gültige Werte',()=>liste(R(`Object.entries(INFO).filter(([k,v])=>!BUILTIN[k]||!(v[0]>=1&&v[0]<=7)||(v[1]&&!ARTEN[v[1]])).map(([k])=>k)`)));
 test('neue Kursfiguren haben eine festgelegte Stufe und Beschreibung',()=>liste(R(`['b_d_pwr','b_d_hegoes','b_d_tunnel','b_d_hammer','b_d_schal','b_d_brezel','b_d_zu','b_w_impetus','b_w_kchasse','b_t_rechts','b_t_fuenf','b_t_aussen',
   'b_c_hip','b_c_open','b_r_hip','b_r_open','b_j_pwrl','b_j_amspin','b_j_stopgo','b_sa_pbota','b_sa_swalk'].filter(k=>{ const F=BUILTIN[k]; if(!F) return true; const m=figMeta(F,k); return !m.stufeFest||!INFO[k][2]; })`)));
+/* ---------- Kerntänze und Prüfliste ---------- */
+test('Kerntänze: genau die 9 festgelegten Tänze, alle vorhanden',()=>R(`JSON.stringify(KERNTAENZE)`)===JSON.stringify(['Discofox','Langsamer Walzer','Wiener Walzer','Foxtrott','Cha-Cha-Cha','Rumba','Jive','Tango','Slowfox'])&&R(`KERNTAENZE.every(d=>DANCES.includes(d))`)||'falsche Liste');
+test('Prüfliste: nur Figuren des Tanzes bis Bronze, ohne Aliasse, Grundschritte zuerst',()=>liste(R(`KERNTAENZE.flatMap(d=>{ const l=prueflisteFiguren(d), b=[]; if(!l.length) b.push(d+': leer');
+  l.forEach((k,i)=>{ const m=figMeta(BUILTIN[k],k); if(m.tanz!==d||m.stufe>2||m.alias) b.push(k); if(i&&m.art==='gs'&&figMeta(BUILTIN[l[i-1]],l[i-1]).art!=='gs') b.push(k+' Grundschritt nicht vorn'); }); return b; })`)));
+test('Prüfliste: Umfang 80–160 Figuren für eine Sitzung',()=>{ const n=R(`KERNTAENZE.reduce((a,d)=>a+prueflisteFiguren(d).length,0)`); return n>=80&&n<=160||n+' Figuren'; });
+test('jeder globale Name ist in den Seitenskripten nur einmal deklariert',()=>{ const seen={}, bad=[];
+  for(const f of skripte().filter(f=>f.startsWith('js/'))) for(const m of fs.readFileSync(path.join(ROOT,f),'utf8').matchAll(/^(?:const|let|function)\s+([A-Za-z_$][\w$]*)/gm)){ if(seen[m[1]]&&seen[m[1]]!==f) bad.push(m[1]+': '+seen[m[1]]+' und '+f); seen[m[1]]=f; }
+  return liste(bad); });
+test('Schrittplan stellt Raum und Lenkung wieder her',()=>/finally\s*\{[^}]*ROOM\.w=[^}]*lastSteer=/.test(fs.readFileSync(path.join(ROOT,'js/schrittplan.js'),'utf8'))||'kein finally mit ROOM und lastSteer');
 test('Speichern meldet Erfolg und verständlichen Grund bei vollem oder gesperrtem Browserspeicher',()=>{ const r=R(`(()=>{ const o=localStorage.setItem, e=(n,c)=>{ const x=new Error('x'); x.name=n; if(c) x.code=c; return x; }, out=[];
   out.push(saveStore()===true&&speicherFehler==='');
   localStorage.setItem=()=>{ throw e('QuotaExceededError',22); }; out.push(saveStore()===false&&/voll/.test(speicherFehler));

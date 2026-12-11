@@ -78,6 +78,13 @@ function figMeta(F,id){
   if(typeof RHYTHMUS_VARIANTE!=='undefined'&&id&&RHYTHMUS_VARIANTE[id]) m.rhythmusVariante=RHYTHMUS_VARIANTE[id];
   return m;
 }
+/* Kerntänze: die Tänze, die ein Tanzlehrer fachlich prüft (docs/superpowers/specs/2026-12-11-ausrichtung.md) */
+const KERNTAENZE=['Discofox','Langsamer Walzer','Wiener Walzer','Foxtrott','Cha-Cha-Cha','Rumba','Jive','Tango','Slowfox'];
+/* Figuren eines Tanzes für die Prüfliste: bis zur Stufe bisStufe, ohne Aliasse; Grundschritte zuerst, dann nach Stufe, Schwierigkeit und Name */
+function prueflisteFiguren(tanz,bisStufe=2){
+  return Object.entries(BUILTIN).filter(([k,F])=>F.dance===tanz).map(([k,F])=>[k,figMeta(F,k)]).filter(([k,m])=>m.stufe<=bisStufe&&!m.alias)
+    .sort(([,a],[,b])=>(b.art==='gs')-(a.art==='gs')||a.stufe-b.stufe||a.schwer-b.schwer||a.name.localeCompare(b.name,'de')).map(([k])=>k);
+}
 /* Name einer Quelle aus ihrer Adresse (für Figurenkarte und Technikansicht) */
 const QUELLEN_NAMEN=[[/djurredeboer\.nl|ballroomguide/,'BallroomGuide (Djurre de Boer)'],[/couple-linedance-potsdam\.com/,'Couple-Linedance Potsdam (Tanzbeschreibung von Bernhard & Bianca)'],[/dancecentral\.info/,'Dance Central']];
 function quelleName(url){ const u=String(url||''); for(const [re,n] of QUELLEN_NAMEN) if(re.test(u)) return n; const h=u.split('/')[2]; return h?h.replace(/^www\./,''):'Quelle'; }

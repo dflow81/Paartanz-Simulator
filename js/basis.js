@@ -50,3 +50,5 @@ function tanz(dance,bpm,figs){
 /* folge('id','Name', Tempo, [['figurId', Wiederholungen], ...]) */
 function folge(id,name,bpm,items){ DEFAULT_SEQS[id]={name,bpm,items:items.map(([fig,rep=1])=>({fig,rep}))}; }
 const figTitle=F=>F.builtin?F.dance+' – '+F.name:F.name;
+/* HTML-Sonderzeichen maskieren (für alle Texte, die in innerHTML landen) */
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
