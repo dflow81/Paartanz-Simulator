@@ -236,7 +236,7 @@ Die Figuren der neun Kerntänze (`KERNTAENZE` in `js/figurdaten.js`) prüft ein 
 4. Für jede bestätigte Figur einen Eintrag erzeugen: `node tests/geprueft.js b_w_box b_d_gs --datum=2027-01-15 --anmerkung="…"`. Die Ausgabe in `GEPRUEFT` in `figuren/geprueft.js` einfügen. Der Code in der Ausgabe muss mit dem auf der Liste übereinstimmen.
 5. `node tests/test.js` ausführen.
 
-Der Prüfcode (`figurSignatur(F)`) ist ein FNV-1a-Wert über Fuß, Richtung, Länge, Dauer, Drehung und Haltung aller Schritte von Herr und Dame. `figMeta` setzt `geprueft` nur, wenn der gespeicherte Code noch zum aktuellen passt; dann zeigen die Karte „Zur Figur“ und die Tanzlehrer-Ansicht „✓ vom Tanzlehrer geprüft“.
+Der Prüfcode (`figurSignatur(F)`) ist ein FNV-1a-Wert über das, was die Prüfliste zeigt: die getanzten Schritte von Herr und Dame (Fuß, Richtung, Länge, Drehung, Zählzeit, Führungshinweis) und die Haltung je Schritt. Die Dame-Schritte kommen aus der Engine. Deshalb ändert sich der Code auch, wenn sich die Spiegelung in `js/engine.js` ändert. `figMeta` setzt `geprueft` nur, wenn der gespeicherte Code noch zum aktuellen passt; dann zeigen die Karte „Zur Figur“ und die Tanzlehrer-Ansicht „✓ vom Tanzlehrer geprüft“.
 
 **Wenn der Test „Schritte seit der Prüfung geändert“ meldet:** Eine geprüfte Figur wurde verändert. Entweder die Änderung zurücknehmen, oder die Figur neu prüfen lassen und den Eintrag mit neuem Code ersetzen. Eine unbekannte Figur in `GEPRUEFT` (Tippfehler, umbenannte ID) meldet derselbe Test.
 

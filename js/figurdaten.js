@@ -80,9 +80,14 @@ function figMeta(F,id){
   if(typeof RHYTHMUS_VARIANTE!=='undefined'&&id&&RHYTHMUS_VARIANTE[id]) m.rhythmusVariante=RHYTHMUS_VARIANTE[id];
   return m;
 }
-/* Prüfcode einer Figur: 8 Hex-Zeichen (FNV-1a, 32 bit) über die Schritte von Herr und Dame. Ändert sich ein Schritt, ändert sich der Code. */
+/* Prüfcode einer Figur: 8 Hex-Zeichen (FNV-1a, 32 bit) über das, was die Prüfliste zeigt: die getanzten Schritte von Herr und Dame
+   (Fuß, Richtung, Länge, Drehung, Zählzeit, Führungshinweis) und die Haltung je Schritt. Die Dame-Schritte kommen aus der Engine,
+   also auch bei gegengleich getanzten Figuren. Ändert sich etwas davon, ändert sich der Code. */
 function figurSignatur(F){
-  const t=JSON.stringify([F.steps.map(s=>[s.f,s.dir,s.len,s.d,+s.turn||0,s.hold||'zu']),F.dame?F.dame.map(s=>[s.f,s.dir,s.len,s.d,+s.turn||0]):0]);
+  const ls=lastSteer; let t;
+  try{ const figs={__pruef:F}, tl=simulate(flatten({items:[{fig:'__pruef',rep:1}]},figs),{H:startH(),noSteer:true,figs});
+    const zeilen=w=>tl[w].filter(s=>s.kind!=='halt').map(s=>[s.f,s.dir,s.len,+s.turn||0,String(s.c??''),s.tip||'']);
+    t=JSON.stringify([zeilen('H'),zeilen('D'),F.steps.map(s=>s.hold||'zu')]); } finally { lastSteer=ls; }
   let h=0x811c9dc5; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
   return h.toString(16).padStart(8,'0');
 }

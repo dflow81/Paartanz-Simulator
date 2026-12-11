@@ -59,6 +59,8 @@ test('Prüfliste-Seite lädt alle nötigen Skripte in der Reihenfolge der Haupts
 test('js/pruefliste.js lässt sich übersetzen',()=>{ new vm.Script(fs.readFileSync(path.join(ROOT,'js/pruefliste.js'),'utf8')); return true; });
 test('Prüfcode: 8 Hex-Zeichen, gleich für gleiche Schritte, anders bei geänderter Länge',()=>R(`(()=>{ const F=BUILTIN.b_w_box, a=figurSignatur(F), b=figurSignatur(structuredClone(F)), G=structuredClone(F); G.steps[0].len+=5;
   return /^[0-9a-f]{8}$/.test(a)&&a===b&&figurSignatur(G)!==a; })()`)||'Prüfcode falsch');
+test('Prüfcode ändert sich mit der Zählzeit',()=>R(`(()=>{ const F=BUILTIN.b_w_box, G=structuredClone(F); G.steps[0].c='1&'; return figurSignatur(G)!==figurSignatur(F); })()`)||'Zählzeit nicht im Prüfcode');
+test('Prüfcode ändert sich mit den berechneten Schritten der Dame (Richtung df am Herrenschritt)',()=>R(`(()=>{ const F=BUILTIN.b_w_box, G=structuredClone(F); G.steps[0].df='seit'; return !G.dame&&figurSignatur(G)!==figurSignatur(F); })()`)||'Dame-Schritte nicht im Prüfcode');
 test('geprüfte Figuren: jede ID existiert und wurde seit der Prüfung nicht geändert',()=>liste(R(`Object.entries(GEPRUEFT).flatMap(([k,e])=>!BUILTIN[k]?[k+': unbekannte Figur']:e.code!==figurSignatur(BUILTIN[k])?[k+': Schritte seit der Prüfung am '+e.datum+' geändert – neu prüfen lassen oder Änderung zurücknehmen']:[])`)));
 test('figMeta: geprüft nur bei passendem Code',()=>R(`(()=>{ const k='b_w_box', F=BUILTIN[k], alt=GEPRUEFT[k];
   try{ GEPRUEFT[k]={datum:'2027-01-01',von:'Tanzlehrer',code:figurSignatur(F)}; const ja=!!figMeta(F,k).geprueft;
