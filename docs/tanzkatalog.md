@@ -14,26 +14,26 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Samba | 4/4 | 1 a 2 | 2 | 100 | federnd | 24 | 9 | 3 | 5 | 8 | 6 | 2 | 0 | 0 |
 | Jive | 4/4 | 1 2 3 a 4 5 a 6 | 2 | 150 | federnd | 28 | 10 | 7 | 5 | 9 | 4 | 3 | 0 | 0 |
 | Paso Doble | 4/4 | 1–8 | 2 | 120 | Standard ohne Heben und Senken | 24 | 8 | 4 | 10 | 5 | 5 | 0 | 0 | 0 |
-| Foxtrott | 4/4 | S Q | 2 | 120 | Schwungtanz mit Heben und Senken | 17 | 5 | 9 | 6 | 0 | 2 | 0 | 0 | 0 |
+| Foxtrott | 4/4 | S Q | 2 | 120 | Schwungtanz mit Heben und Senken | 17 | 5 | 9 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Discofox | 4/4 | 1 2 3 (Schritt, Schritt, Tap) | 3 | 120 | Gesellschaftstanz | 39 | 16 | 17 | 10 | 8 | 4 | 0 | 0 | 0 |
-| Blues | 4/4 | 1–4 | 2 | 80 | Gesellschaftstanz | 10 | 3 | 5 | 4 | 0 | 1 | 0 | 0 | 0 |
-| Rock'n'Roll | 4/4 | 1–6 | 2 | 150 | federnd | 7 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 0 |
-| Polka | 4/4 | 1 & 2 | 2 | 120 | federnd | 9 | 3 | 0 | 7 | 2 | 0 | 0 | 0 | 0 |
-| Salsa | 4/4 | 1 2 3 – 5 6 7 | 4 | 170 | Latein mit Hüftaktion | 25 | 9 | 3 | 10 | 7 | 5 | 0 | 0 | 0 |
-| Bachata | 4/4 | 1 2 3 Tap | 4 | 125 | Latein mit Hüftaktion | 12 | 3 | 10 | 0 | 0 | 2 | 0 | 0 | 0 |
-| Merengue | 4/4 | 1–8 | 2 | 130 | Latein mit Hüftaktion | 12 | 3 | 7 | 3 | 0 | 2 | 0 | 0 | 0 |
-| Boogie-Woogie | 4/4 | 1–6 | 2 | 160 | federnd | 10 | 4 | 7 | 2 | 0 | 1 | 0 | 0 | 0 |
-| Tango Argentino | 4/4 | frei, meist 1–8 | 2 | 110 | Standard ohne Heben und Senken | 12 | 4 | 7 | 3 | 2 | 0 | 0 | 0 | 0 |
-| West Coast Swing | 4/4 | 1–6 | 2 | 105 | Gesellschaftstanz | 7 | 3 | 2 | 1 | 0 | 4 | 0 | 0 | 0 |
+| Blues | 4/4 | 1–4 | 2 | 80 | Gesellschaftstanz | 10 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| Rock'n'Roll | 4/4 | 1–6 | 2 | 150 | federnd | 7 | 3 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Polka | 4/4 | 1 & 2 | 2 | 120 | federnd | 9 | 3 | 4 | 4 | 1 | 0 | 0 | 0 | 0 |
+| Salsa | 4/4 | 1 2 3 – 5 6 7 | 4 | 170 | Latein mit Hüftaktion | 25 | 9 | 3 | 10 | 8 | 4 | 0 | 0 | 0 |
+| Bachata | 4/4 | 1 2 3 Tap | 4 | 125 | Latein mit Hüftaktion | 12 | 3 | 11 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Merengue | 4/4 | 1–8 | 2 | 130 | Latein mit Hüftaktion | 12 | 3 | 10 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Boogie-Woogie | 4/4 | 1–6 | 2 | 160 | federnd | 10 | 4 | 7 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Tango Argentino | 4/4 | frei, meist 1–8 | 2 | 110 | Standard ohne Heben und Senken | 12 | 4 | 7 | 5 | 0 | 0 | 0 | 0 | 0 |
+| West Coast Swing | 4/4 | 1–6 | 2 | 105 | Gesellschaftstanz | 7 | 3 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Walzer-Musette | 3/4 | 1 2 3 | 3 | 180 | Schwungtanz mit Heben und Senken | 10 | 2 | 4 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Tangowalzer | 3/4 | 1 2 3 | 3 | 180 | Standard ohne Heben und Senken | 9 | 2 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
-| Disco-Samba | 4/4 | 1 a 2 | 2 | 120 | federnd | 8 | 2 | 5 | 2 | 0 | 1 | 0 | 0 | 0 |
-| Two Step | 4/4 | S S Q Q | 2 | 160 | Gesellschaftstanz | 9 | 3 | 5 | 3 | 0 | 1 | 0 | 0 | 0 |
-| Bugg | 4/4 | 1–4 | 2 | 140 | federnd | 9 | 2 | 6 | 0 | 0 | 3 | 0 | 0 | 0 |
-| Cumbia | 4/4 | 1–8 | 4 | 100 | Latein mit Hüftaktion | 8 | 2 | 7 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Disco-Samba | 4/4 | 1 a 2 | 2 | 120 | federnd | 8 | 2 | 5 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Two Step | 4/4 | S S Q Q | 2 | 160 | Gesellschaftstanz | 9 | 3 | 5 | 4 | 0 | 0 | 0 | 0 | 0 |
+| Bugg | 4/4 | 1–4 | 2 | 140 | federnd | 9 | 2 | 8 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Cumbia | 4/4 | 1–8 | 4 | 100 | Latein mit Hüftaktion | 8 | 2 | 7 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Tango Americano | 4/4 | S Q | 2 | 120 | Standard ohne Heben und Senken | 8 | 2 | 5 | 3 | 0 | 0 | 0 | 0 | 0 |
 | Nordic Tango | 4/4 | S Q | 2 | 116 | Standard ohne Heben und Senken | 9 | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
-| Mambo | 4/4 | 1 2 3 – 5 6 7 | 4 | 190 | Latein mit Hüftaktion | 8 | 2 | 6 | 1 | 0 | 1 | 0 | 0 | 0 |
+| Mambo | 4/4 | 1 2 3 – 5 6 7 | 4 | 190 | Latein mit Hüftaktion | 8 | 2 | 6 | 2 | 0 | 0 | 0 | 0 | 0 |
 | Marschfox | 4/4 | S S | 2 | 120 | Schwungtanz mit Heben und Senken | 10 | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 |
 | Annemarie-Polka | 4/4 | 1–8 (Hacke), 1&2 3&4 5&6 7&8 (Shuffle) | 8 | 120 | federnd | 3 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sixteen Step | 4/4 | 1–8 (Tippen, Stampfen, Drehung), 1&2 3&4 5&6 7&8 (Shuffle) | 8 | 124 | federnd | 4 | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -92,13 +92,13 @@ Je Medaillenstufe automatisch erzeugt, mit gültigen Übergängen. In der App er
 ### Salsa
 
 - **Bronze:** Platzwechsel mit Damendrehung → Cumbia-Schritt → Platzwechsel → Dile que no → Damendrehung links → Grundschritt rückwärts
-- **Silber:** Dile que no → Platzwechsel mit Damendrehung → Sácala → Platzwechsel → Damendrehung rechts → Damendrehung links → Grundschritt → Setenta → Exhíbela → Sombrero → Suzie Q
-- **Gold:** Montaña → Sombrero → Copa → Vacílala → Adiós → Setenta → Kentucky → Sácala → Herrendrehung rechts → Grundschritt
-- **Goldstar:** Montaña → Adiós → Cumbia-Schritt → Grundschritt in offener Haltung → Exhíbela → Tumba Francesa → Herrendrehung rechts → Setenta → Vacílala → Grundschritt in Kreuzhandfassung → Sácala → Kentucky → Copa → Platzwechsel
+- **Silber:** Platzwechsel → Damendrehung links → Copa → Cumbia-Schritt → Damendrehung rechts → Sácala → Exhíbela → Dile que no → Herrendrehung rechts
+- **Gold:** Grundschritt seitlich → Copa → Cumbia-Schritt → Adiós → Grundschritt in offener Haltung → Setenta → Montaña → Herrendrehung rechts → Sácala → Kentucky → Exhíbela → Tumba Francesa → Platzwechsel
+- **Goldstar:** Setenta → Adiós → Grundschritt in offener Haltung → Tumba Francesa → Copa → Kentucky → Sácala → Exhíbela → Montaña → Sombrero → Grundschritt seitlich → Platzwechsel mit Damendrehung → Vacílala → Herrendrehung rechts
 
 ### Discofox
 
-- **Bronze:** Grundschritt am Platz → Platzwechsel → Push & Pull → Platzwechsel → Damendrehung links → Rückführung in die geschlossene Haltung
-- **Silber:** Seitschritte links und rechts → Doppelte Damendrehung rechts → Schal → Push & Pull → Rückführung in die geschlossene Haltung → Grundschritt mit Kick → Wickler → Offene Haltung rückwärts → Push & Pull → Schattenposition → Grundschritt mit Linksdrehung
-- **Gold:** Grundschritt mit Kick → He Goes – She Goes → Schal → Sliding Doors → Seilwurf → Rückführung in die geschlossene Haltung → Seitschritte links und rechts → Lasso → Push & Pull → Handwechsel hinter dem Rücken → Schal → Hammerlock → Grundschritt rückwärts
-- **Goldstar:** Handwechsel hinter dem Rücken → Sliding Doors → Rückführung in die geschlossene Haltung → Grundschritt → Lasso → Schal → Schulterfasser → Doppelte Damendrehung rechts → He Goes – She Goes → Körbchen mit zwei Drehungen → Brezel → Push & Pull → Grundschritt in offener Haltung → Push & Pull → Grundschritt mit Kick
+- **Bronze:** Grundschritt am Platz → Damendrehung links → Push & Pull → Herrensolo → Offene Haltung rückwärts → Push & Pull → Platzwechsel → Rückführung in die geschlossene Haltung
+- **Silber:** Grundschritt mit Rechtsdrehung → Doppelte Damendrehung rechts → Push & Pull → Rückführung in die geschlossene Haltung → Grundschritt am Platz → Platzwechsel → Schal → Handwechsel hinter dem Rücken → Wickler → Grundschritt in offener Haltung → Promenade
+- **Gold:** Grundschritt mit Rechtsdrehung → Schal → Lasso → Push & Pull → Sliding Doors → Rückführung in die geschlossene Haltung → Grundschritt mit Linksdrehung → Seilwurf → Hammerlock → Körbchen mit zwei Drehungen → Tunnel → Offene Haltung rückwärts → Grundschritt
+- **Goldstar:** Grundschritt am Platz → Tunnel → Offene Haltung rückwärts → Handwechsel hinter dem Rücken → Schal → Rückführung in die geschlossene Haltung → Seitschritte links und rechts → Brezel → Push & Pull → Sliding Doors → Körbchen mit zwei Drehungen → Seilwurf → He Goes – She Goes → Doppelte Damendrehung rechts → Promenade

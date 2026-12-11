@@ -124,6 +124,42 @@ set({w_lwhisk:4,w_oimpetus:3,w_cwing:4,w_tlockr:4,sf_ntelemark:3,sf_hcross:3,sf_
    r_closedhip:'Closed Hip Twist: der Herr dreht die Dame zur Seite auf und führt sie in den Fächer. Anschluss: Hockeystick oder Alemana.'},
   {w_lwhisk:'dreh',w_cwing:'pos',w_tlockr:'verb',sf_hcross:'dreh',q_tipsy:'eff',q_rcross:'dreh',t_plink:'verb',t_chase:'prom',t_roswivel:'prom',c_rtop:'dreh',r_rtop:'dreh',c_curl:'solo',r_curl:'solo',r_closedhip:'pos'},
   {w_lwhisk:'s',sf_zigzag:'s',c_rtop:'s',r_rtop:'s',c_curl:'s',r_curl:'s',r_closedhip:'s'});
+
+/* ---------- Festgelegte Stufen für Figuren, deren Stufe bisher geschätzt wurde ----------
+   Die Schätzung aus dem Schwierigkeitsgrad hat einfache Unterarmdrehungen der Gesellschaftstänze auf „Gold“ gesetzt.
+   In Tanzschulkursen kommen sie früh, wie die Damendrehung im Discofox (Stufe 1). Hier stehen die Stufen fest. */
+// Slowfox, Quickstep, Wiener Walzer, Paso Doble, Salsa (Ergänzungen außerhalb der Abgleichliste)
+set({sf_geh:1,sf_rf:2,sf_rdreier:2,sf_lv:2,sf_rsr:3,
+     q_geh:1,q_rumpf:2,
+     ww_pendel:2,ww_rwl:2,ww_balance:2,ww_vor:2,
+     pd_rueck:1,pd_seit:1,pd_dreh:1,pd_drehr:1,pd_chassel:2,
+     s_platz:1,s_offen:1,s_rueck:1,s_cumbia:2,s_herr:3});
+// Foxtrott: Damendrehung in Bronze (wie im Welttanzprogramm nach dem Grundkurs)
+set({f_gs:1,f_rueck:1,f_wiege:1,f_links:1,f_rechts:1,f_seit:1,f_box:1,f_rwiege:1,f_viertelr:1,
+     f_prom:2,f_kreuz:2,f_kreuzh:2,f_lock:2,f_check:2,f_viertel:2,f_solo:2,f_promdreh:2});
+// Blues, Rock'n'Roll, Polka
+set({bl_seit:1,bl_dreh:1,bl_drehr:1,bl_wiege:1,bl_platz:1,bl_vor:2,bl_vorr:2,bl_prom:2,bl_lang:2,bl_solo:2,
+     rr_gs:1,rr_offen:1,rr_dreh:1,rr_platz:1,rr_kreuz:1,rr_solo:1,rr_kbc:2,
+     p_gs:1,p_galopp:1,p_rueck:1,p_seit:1,p_hacke:2,p_prom:2,p_offen:2,p_dreh:2,p_drehl:3});
+// Bachata, Merengue: Damendrehung rechts gehört zum Grundkurs, links folgt danach
+set({b_seit:1,b_vor:1,b_platz:1,b_links:1,b_rechts:1,b_kreuz:1,b_box:1,b_offen:1,b_rueck:1,b_sensual:1,b_dreh:1,b_drehl:2,
+     m_platz:1,m_seit:1,m_vor:1,m_seitr:1,m_dreh:1,m_offen:1,m_kreuz:1,m_paar:1,m_paarr:1,m_solo:1,m_rueck:2,m_solol:2});
+// Boogie-Woogie, Tango Argentino (Ochos gehören zu den ersten Aufbaufiguren)
+set({bw_gs:1,bw_offen:1,bw_kreuz:1,bw_dreh:1,bw_triple:1,bw_drehl:1,bw_rechts:1,bw_kick:2,bw_platz:2,bw_solo:2,
+     ta_geh:1,ta_cunita:1,ta_cambio:1,ta_pausa:1,ta_seit:1,ta_salida:1,ta_giro:1,ta_baldosa:2,ta_gehr:2,ta_ruecksal:2,ta_ocho:2,ta_ochor:2});
+// West Coast Swing: Sugar Push, Left und Right Side Pass und Underarm Turn sind die vier Grundmuster
+set({wc_push:1,wc_start2:1,wc_start:1,wc_left:1,wc_passR:1,wc_turn:1,wc_tuck:2});
+// Übrige Tänze des Welttanzprogramms
+set({mu_gs:1,mu_wiege:1,mu_rechts:1,mu_links:1,mu_pendel:2,mu_wr:2,mu_wl:2,mu_balance:2,mu_vor:2,mu_prom:2,
+     tw_geh:1,tw_gehr:1,tw_links:1,tw_wechsel:2,tw_wiege:2,tw_prom:2,tw_corte:2,tw_seit:2,tw_rechts:2,
+     ds_gs:1,ds_seit:1,ds_dreh:1,ds_platz:1,ds_offen:1,ds_wisch:2,ds_vor:2,ds_solo:2,
+     ts_gs:1,ts_rueck:1,ts_check:1,ts_seit:1,ts_offen:1,ts_links:2,ts_prom:2,ts_rechts:2,ts_solo:2,
+     bg_gs:1,bg_platz:1,bg_dreh:1,bg_seit:1,bg_kreuz:1,bg_zu:1,bg_solo:1,bg_pw:1,bg_solol:2,
+     cu_vor:1,cu_seit:1,cu_rueck:1,cu_offen:1,cu_platz:1,cu_gs:1,cu_paar:1,cu_dreh:2,
+     tam_gs:1,tam_wiege:1,tam_geh:1,tam_seit:1,tam_links:1,tam_corte:2,tam_rueck:2,tam_prom:2,
+     nt_gs:1,nt_rueck:1,nt_seit:1,nt_wiege:1,nt_geh:1,nt_platz:1,nt_links:2,nt_prom:2,nt_rechts:2,
+     ma_gs:1,ma_seit:1,ma_offen:1,ma_platz:1,ma_links:1,ma_rechts:1,ma_kreuz:2,ma_dreh:2,
+     mf_geh:1,mf_rueck:1,mf_seit:1,mf_wiege:1,mf_platz:1,mf_dreh:1,mf_wechsel:2,mf_links:2,mf_rechts:2,mf_prom:2});
 }
 /* Gleiche Schritte unter zwei Namen (Aliasse). Beide Einträge bleiben, damit gespeicherte Folgen gültig bleiben. */
 const ALIAS={

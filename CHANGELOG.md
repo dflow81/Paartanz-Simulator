@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 2026-12-05 (2): Feste Kursstufen für alle Figuren
+
+- **Keine geschätzten Stufen mehr:** 205 Figuren hatten keine festgelegte Kursstufe, sondern eine aus dem Schwierigkeitsgrad geschätzte (in der App „geschätzt“, im Katalog mit *). Betroffen waren vor allem Foxtrott, Blues, Rock'n'Roll, Polka, Bachata, Merengue, Boogie-Woogie, Tango Argentino, West Coast Swing und die übrigen Tänze des Welttanzprogramms. Alle stehen jetzt fest in `figuren/info.js`.
+- **31 Stufen korrigiert:** Die Schätzung setzte einfache Unterarmdrehungen auf „Gold“. Im Discofox ist die Damendrehung aber Einsteiger-Stufe. Jetzt: Damendrehung rechts in Rock'n'Roll, Bachata, Merengue und Bugg sowie Platzwechsel im Bugg auf Einsteiger, in Foxtrott, Blues, Two Step, Disco-Samba, Cumbia und Mambo auf Bronze; Damendrehung links auf Bronze. West Coast Swing: Sugar Push, Left und Right Side Pass, Underarm Turn und Starter Step auf Einsteiger, Sugar Tuck auf Bronze. Polka-Grundschritte (vorwärts, rückwärts, seitwärts, Seitgalopp) auf Einsteiger, Rechtsdrehung auf Bronze. Merengue-Paardrehungen auf Einsteiger, Ochos im Tango Argentino auf Bronze, Salsa-Herrendrehung auf Silber. Keine Stufe wurde angehoben; bestehende Folgen bleiben also innerhalb ihrer Stufe.
+
 ## 2026-12-05: Führung vor dem ersten Schritt, Modi sauber wechseln, Takt-„1“ für Liedteile, Video Bild für Bild
 
 - **Führung vor dem ersten Schritt (Discofox):** Vor jeder Figur mit erhobener Hand (Damendrehung, Platzwechsel, doppelte Drehung …) hebt der Herr die Hand schon im Tap davor. Zum Beginn der Figur ist sie zu drei Vierteln oben. Beim Platzwechsel zieht die Hand dabei schon zu seiner linken Seite, bei der Drehung geht sie gerade hoch. Die Führung in Zeitlupe zeigt „Herr hebt die Hand – schon vor dem ersten Schritt“.

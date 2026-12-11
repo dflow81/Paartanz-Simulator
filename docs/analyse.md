@@ -10,36 +10,36 @@ Diese Datei wird mit `node tests/doku.js` aus den Figurendaten erzeugt. Bitte ni
 | Tanz | Figuren | Stufe festgelegt | Stufe geschätzt |
 |---|---|---|---|
 | Langsamer Walzer | 53 | 53 | 0 |
-| Wiener Walzer | 12 | 8 | 4 |
+| Wiener Walzer | 12 | 12 | 0 |
 | Tango | 35 | 35 | 0 |
-| Slowfox | 34 | 29 | 5 |
-| Quickstep | 29 | 27 | 2 |
+| Slowfox | 34 | 34 | 0 |
+| Quickstep | 29 | 29 | 0 |
 | Cha-Cha-Cha | 36 | 36 | 0 |
 | Rumba | 34 | 34 | 0 |
 | Samba | 24 | 24 | 0 |
 | Jive | 28 | 28 | 0 |
-| Paso Doble | 24 | 19 | 5 |
-| Foxtrott | 17 | 0 | 17 |
+| Paso Doble | 24 | 24 | 0 |
+| Foxtrott | 17 | 17 | 0 |
 | Discofox | 39 | 39 | 0 |
-| Blues | 10 | 0 | 10 |
-| Rock'n'Roll | 7 | 0 | 7 |
-| Polka | 9 | 0 | 9 |
-| Salsa | 25 | 20 | 5 |
-| Bachata | 12 | 0 | 12 |
-| Merengue | 12 | 0 | 12 |
-| Boogie-Woogie | 10 | 0 | 10 |
-| Tango Argentino | 12 | 0 | 12 |
-| West Coast Swing | 7 | 0 | 7 |
-| Walzer-Musette | 10 | 0 | 10 |
-| Tangowalzer | 9 | 0 | 9 |
-| Disco-Samba | 8 | 0 | 8 |
-| Two Step | 9 | 0 | 9 |
-| Bugg | 9 | 0 | 9 |
-| Cumbia | 8 | 0 | 8 |
-| Tango Americano | 8 | 0 | 8 |
-| Nordic Tango | 9 | 0 | 9 |
-| Mambo | 8 | 0 | 8 |
-| Marschfox | 10 | 0 | 10 |
+| Blues | 10 | 10 | 0 |
+| Rock'n'Roll | 7 | 7 | 0 |
+| Polka | 9 | 9 | 0 |
+| Salsa | 25 | 25 | 0 |
+| Bachata | 12 | 12 | 0 |
+| Merengue | 12 | 12 | 0 |
+| Boogie-Woogie | 10 | 10 | 0 |
+| Tango Argentino | 12 | 12 | 0 |
+| West Coast Swing | 7 | 7 | 0 |
+| Walzer-Musette | 10 | 10 | 0 |
+| Tangowalzer | 9 | 9 | 0 |
+| Disco-Samba | 8 | 8 | 0 |
+| Two Step | 9 | 9 | 0 |
+| Bugg | 9 | 9 | 0 |
+| Cumbia | 8 | 8 | 0 |
+| Tango Americano | 8 | 8 | 0 |
+| Nordic Tango | 9 | 9 | 0 |
+| Mambo | 8 | 8 | 0 |
+| Marschfox | 10 | 10 | 0 |
 | Annemarie-Polka | 3 | 3 | 0 |
 | Sixteen Step | 4 | 4 | 0 |
 | Barn Dance | 5 | 5 | 0 |
@@ -182,7 +182,7 @@ Dubletten wurden nicht gelöscht, weil gespeicherte eigene Folgen auf diese Figu
 ## Unvollständige Figuren
 
 - Figuren ohne Schritte, Startfuß oder Endfuß: **0** (wird von `node tests/test.js` geprüft)
-- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **205** von 578
+- Figuren ohne festgelegte Kursstufe (Stufe wird geschätzt): **0** von 578
 
 ## Inkonsistente Figuren (Figuren-Qualitätsprüfung)
 
