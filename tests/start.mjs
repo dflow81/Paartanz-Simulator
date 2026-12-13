@@ -371,6 +371,17 @@ try{
     document.querySelector('.tabs button[data-tab=play]').click(); return {ok:!!o&&o.disabled,info:o?o.textContent:'fehlt'}; })()`);
   await pruef('Figuren-Editor prüft die bearbeitete Figur',`(()=>{ document.querySelector('.tabs button[data-tab=fig]').click(); figEdit={name:'Test',dance:'Langsamer Walzer',bpm:90,steps:[S('L','vor',30,1,'1'),S('L','vor',30,1,'2')]}; renderFigSteps();
     const t=document.getElementById('figQual').textContent; document.querySelector('.tabs button[data-tab=play]').click(); return {ok:/zweimal hintereinander/.test(t)&&/Phrase/.test(t),info:t.slice(0,90)}; })()`);
+  await pruef('Videoclip-Bild bei Grafik hoch mit Umgebungsverdeckung ist nicht schwarz und hat die volle Größe',`(()=>{ const g0=$('gfx').value; $('gfx').value='hoch'; $('gfx').dispatchEvent(new Event('change'));
+    const aktiv=aoAktiv(); zeichne(); const c=document.createElement('canvas'); c.width=64; c.height=40; const g=c.getContext('2d'); g.drawImage(renderer.domElement,0,0,64,40);   // wie js/clip.js direkt nach dem Zeichnen
+    const d=g.getImageData(0,0,64,40).data; let s=0; for(let i=0;i<d.length;i+=4) s+=d[i]+d[i+1]+d[i+2]; const hell=s/(d.length/4), W=renderer.domElement.width;
+    $('gfx').value=g0; $('gfx').dispatchEvent(new Event('change'));
+    return {ok:aktiv&&hell>30&&W===Math.round(innerWidth*renderer.getPixelRatio()),info:'AO aktiv: '+aktiv+', mittlere Helligkeit '+Math.round(hell)+', Breite '+W}; })()`);
+  await pruef('Automatik: zu langsam bei „hoch“ schaltet zuerst nur die Umgebungsverdeckung ab, ein fest gewähltes „hoch“ bleibt mit Verdeckung',`(()=>{ const g0=look.g, a0=look.aoAus;
+    $('gfx').value='auto'; $('gfx').dispatchEvent(new Event('change')); look.ga='hoch'; applyGfx();
+    fpsLast=performance.now(); fpsT=3000; fpsN=10; watchFps(); const nachEins=[gfxQ,aoAktiv()].join();
+    $('gfx').value='hoch'; $('gfx').dispatchEvent(new Event('change')); const fest=aoAktiv();
+    look.g=g0; if(a0===undefined) delete look.aoAus; else look.aoAus=a0; applyGfx();
+    return {ok:nachEins==='hoch,false'&&fest,info:'nach einer langsamen Messung: '+nachEins+' · fest „hoch“: AO '+fest}; })()`);
 }catch(e){ ok=false; console.log('✖ Starttest abgebrochen: '+e.message); }
 finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 for(const f of fehler) console.log('✖ '+f);

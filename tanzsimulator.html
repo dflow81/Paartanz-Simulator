@@ -108,6 +108,7 @@
         <span>Dame</span><input type="color" id="colD" value="#e8365a" style="flex:1;height:26px;padding:1px">
       </div>
       <div class="chk"><input type="checkbox" id="gloss" checked><span>Spiegelndes Parkett (nur bei Grafik „hoch“)</span></div>
+      <div class="chk"><input type="checkbox" id="ao" checked><span>Umgebungsverdeckung: weiche Schatten in Ecken und zwischen den Körpern (nur bei Grafik „hoch“)</span></div>
       <label>Grafik <small id="gfxInfo"></small></label>
       <select id="gfx" class="full" title="Niedriger = flüssiger auf schwächeren Rechnern"><option value="auto">automatisch (passt sich dem Rechner an)</option><option value="hoch">hoch (Spiegelung, weiche Schatten)</option><option value="mittel">mittel (einfache Schatten)</option><option value="niedrig">niedrig (ohne Schatten, am schnellsten)</option></select>
     </details>
@@ -400,6 +401,18 @@
 <script src="lib/umgebung.js?v=2612111600"></script>
 <script src="lib/OrbitControls.js?v=2612111600"></script>
 <script src="lib/Reflector.js?v=2612111600"></script>
+<script src="lib/Pass.js?v=2612111600"></script>
+<script src="lib/CopyShader.js?v=2612111600"></script>
+<script src="lib/ShaderPass.js?v=2612111600"></script>
+<script src="lib/MaskPass.js?v=2612111600"></script>
+<script src="lib/EffectComposer.js?v=2612111600"></script>
+<script src="lib/RenderPass.js?v=2612111600"></script>
+<script src="lib/OutputShader.js?v=2612111600"></script>
+<script src="lib/OutputPass.js?v=2612111600"></script>
+<script src="lib/SimplexNoise.js?v=2612111600"></script>
+<script src="lib/GTAOShader.js?v=2612111600"></script>
+<script src="lib/PoissonDenoiseShader.js?v=2612111600"></script>
+<script src="lib/GTAOPass.js?v=2612111600"></script>
 <script src="js/szene.js?v=2612111600"></script>
 <script src="js/schrittplan.js?v=2612111600"></script>
 <script src="js/app.js?v=2612111600"></script>

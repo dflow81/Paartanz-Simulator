@@ -70,7 +70,7 @@ $('mirror').onchange=()=>setMirror($('mirror').checked);
 /* Aussehen: Farben, Ambiente, Anzahl der Paare – wird im Browser gemerkt */
 const look=(()=>{ try{ return JSON.parse(localStorage.getItem('tanzsim_look'))||{}; }catch(e){ return {}; } })();
 const saveLook=()=>{ try{ localStorage.setItem('tanzsim_look',JSON.stringify(look)); }catch(e){} };
-function applyLook(){ $('colH').value=look.h||'#2f5fd0'; $('colD').value=look.d||'#e8365a'; $('ambiente').value=look.a||'schule'; $('outfit').value=look.o||'auto';
+function applyLook(){ aoOn=look.ao!==false; $('ao').checked=aoOn; $('colH').value=look.h||'#2f5fd0'; $('colD').value=look.d||'#e8365a'; $('ambiente').value=look.a||'schule'; $('outfit').value=look.o||'auto';
   herr.setColor($('colH').value); dame.setColor($('colD').value); setAmbience($('ambiente').value); applyGfx(); }
 $('colH').oninput=()=>{ look.h=$('colH').value; herr.setColor(look.h); saveLook(); };
 $('colD').oninput=()=>{ look.d=$('colD').value; dame.setColor(look.d); saveLook(); };
@@ -82,17 +82,19 @@ function dress(sty){ const o=look.o||'auto', w=o!=='auto'?o:sty.std?'standard':s
   for(const p of [{H:herr,D:dame},...extra]){ p.H.setOutfit(w==='standard'?'anzug':w); p.D.setOutfit(w==='standard'?'ball':w); } }
 $('outfit').onchange=()=>{ look.o=$('outfit').value; saveLook(); dressed=''; };
 $('gloss').onchange=()=>{ glossOn=$('gloss').checked; setGfx(gfxQ); };
+$('ao').onchange=()=>{ aoOn=$('ao').checked; look.ao=aoOn; saveLook(); };
 /* Grafik: „automatisch“ misst die Bildrate und schaltet eine Stufe herunter, wenn der Rechner nicht mitkommt (wird gemerkt) */
 const GFX=['hoch','mittel','niedrig'];
 function applyGfx(){ const g=look.g||'auto'; $('gfx').value=g; setGfx(g==='auto'?(look.ga||'hoch'):g);
   $('gfxInfo').textContent=g==='auto'?'zurzeit: '+gfxQ:''; }
-$('gfx').onchange=()=>{ look.g=$('gfx').value; if(look.g==='auto') delete look.ga; saveLook(); applyGfx(); };
+$('gfx').onchange=()=>{ look.g=$('gfx').value; if(look.g==='auto'){ delete look.ga; delete look.aoAus; } saveLook(); applyGfx(); };
 let fpsT=0,fpsN=0,fpsLast=0;
 function watchFps(){ const now=performance.now(), d=now-fpsLast; fpsLast=now;
   if(d>1500||document.hidden){ fpsT=fpsN=0; return; }   // Pause, anderer Tab
   fpsT+=d; fpsN++;
   if(fpsT>=3000){ const fps=fpsN*1000/fpsT; fpsT=fpsN=0;
-    if(fps<27&&(look.g||'auto')==='auto'&&gfxQ!=='niedrig'){ look.ga=GFX[GFX.indexOf(gfxQ)+1]; saveLook(); applyGfx(); } } }
+    if(fps<27&&(look.g||'auto')==='auto'&&gfxQ!=='niedrig'){ if(aoAktiv()) look.aoAus=true;   // zuerst nur die Umgebungsverdeckung abschalten, erst danach eine Stufe herunter
+      else look.ga=GFX[GFX.indexOf(gfxQ)+1]; saveLook(); applyGfx(); } } }
 $('prints').onchange=$('printWho').onchange=()=>{ clearPrints(); clearDiagram(); };
 
 /* ---------- Tanz-Auswahl: filtert alle Listen ---------- */
@@ -686,11 +688,11 @@ function animate(){
       const pos=c.clone(); if(cm==='oben'){ pos.y=7; pos.z-=.02; } else { const dn=cm==='herr'?herr:dame; mx(pos.copy(dn.P).addScaledVector(dn.fw,-2.6)); pos.y=2; }
       const k=Math.min(1,dt*(cm==='oben'?4:2)); camera.position.lerp(pos,k); controls.target.lerp(cm==='oben'?c.clone().setY(0):c,Math.min(1,dt*5)); }
   }
-  controls.update(); renderer.render(scene,camera);
+  controls.update(); zeichne();
 }
 applyLook();
 /* Buildnummer: steht als ?v=JJMMTTHHMM an den Skripten und wird bei jedem Hochladen neu gesetzt */
 (()=>{ const m=/[?&]v=(\d{10})/.exec((document.querySelector('script[src*="app.js"]')||{}).src||''); if(!m) return;
   const v=m[1]; $('build').textContent='Build '+v; $('build').title='Version vom '+v.slice(4,6)+'.'+v.slice(2,4)+'.20'+v.slice(0,2)+', '+v.slice(6,8)+':'+v.slice(8,10)+' Uhr'; })();
 animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+addEventListener('resize',groesse);

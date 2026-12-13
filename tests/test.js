@@ -473,6 +473,19 @@ test('lib-Skripte stehen vor js/szene.js und in Abhängigkeitsreihenfolge',()=>{
   if(!(i('lib/three.js')<i('lib/RGBELoader.js'))) bad.push('RGBELoader vor three.js');
   return liste(bad); });
 
+const GTAO_LIBS=['lib/Pass.js','lib/CopyShader.js','lib/ShaderPass.js','lib/MaskPass.js','lib/EffectComposer.js','lib/RenderPass.js','lib/OutputShader.js','lib/OutputPass.js','lib/SimplexNoise.js','lib/GTAOShader.js','lib/PoissonDenoiseShader.js','lib/GTAOPass.js'];
+test('GTAO-Bausteine laden ohne Fehler, GTAOPass lässt sich erzeugen',()=>{ const g=ladeThree(GTAO_LIBS);
+  const t=lauf(g,`typeof THREE.EffectComposer+typeof THREE.OutputPass+typeof THREE.RenderPass+typeof THREE.GTAOPass`);
+  if(t!=='functionfunctionfunctionfunction') return t;
+  return lauf(g,`new THREE.GTAOPass(new THREE.Scene(),new THREE.PerspectiveCamera(),64,64).isPass===true`)||'kein Pass'; });
+test('GTAOPass blendet durchsichtige Objekte im Normalen-Durchgang aus und stellt sie wieder her',()=>{ const g=ladeThree(GTAO_LIBS);
+  return lauf(g,`(()=>{ const s=new THREE.Scene(), m=new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({transparent:true,opacity:.1})), f=new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial()); s.add(m,f);
+    const p=new THREE.GTAOPass(s,new THREE.PerspectiveCamera(),8,8); p.overrideVisibility(); const v=[m.visible,f.visible]; p.restoreVisibility(); return v.join()+'/'+[m.visible,f.visible].join(); })()`)==='false,true/true,true'||'Sichtbarkeit falsch'; });
+test('GTAO-Bausteine stehen in Abhängigkeitsreihenfolge vor js/szene.js',()=>{ const s=skripte(), i=f=>s.indexOf(f), bad=[];
+  GTAO_LIBS.forEach((f,k)=>{ if(i(f)<0||i(f)>i('js/szene.js')||(k&&i(f)<i(GTAO_LIBS[k-1]))) bad.push(f); }); return liste(bad); });
+test('Renderaufruf läuft über zeichne(), Größenänderung über groesse()',()=>{ const app=fs.readFileSync(path.join(ROOT,'js/app.js'),'utf8');
+  return /\bzeichne\(\)/.test(app)&&!/renderer\.render\(scene,camera\)/.test(app)&&/addEventListener\('resize',\s*groesse\)/.test(app)||'app.js rendert noch direkt'; });
+
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);
 for(const f of fehler) console.log('  ✖ '+f);

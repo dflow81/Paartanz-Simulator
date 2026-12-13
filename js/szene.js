@@ -131,7 +131,23 @@ function setGfx(q){ gfxQ=q; const hi=q==='hoch', lo=q==='niedrig';
   renderer.shadowMap.type=hi?THREE.PCFSoftShadowMap:THREE.PCFShadowMap; renderer.shadowMap.needsUpdate=true;
   const n=hi?2048:1024; if(sun.shadow.mapSize.x!==n){ sun.shadow.mapSize.set(n,n); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
   sun.castShadow=!lo; gloss.visible=glossOn&&hi; setAmbience(ambiente);
-  scene.traverse(o=>{ if(o.material){ for(const m of [].concat(o.material)) m.needsUpdate=true; } }); }
+  scene.traverse(o=>{ if(o.material){ for(const m of [].concat(o.material)) m.needsUpdate=true; } }); groesse(); }
+/* Umgebungsverdeckung (GTAO): nur bei Grafik „hoch“, mit Häkchen, nicht wenn die Automatik sie abgeschaltet hat und nicht bei mehreren Paaren.
+   Dann rendert ein EffectComposer: Szene → GTAO → OutputPass (Tonwerte und Farbraum wie beim direkten Rendern). */
+let aoOn=true, composer=null, gtao=null, composerKaputt=false;
+function aoAktiv(){ return gfxQ==='hoch'&&aoOn&&!composerKaputt&&!(typeof look!=='undefined'&&look.aoAus&&(look.g||'auto')==='auto')&&!(typeof extra!=='undefined'&&extra.some(p=>p.on)); }
+function composerHolen(){
+  if(!composer){ composer=new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene,camera));
+    gtao=new THREE.GTAOPass(scene,camera,innerWidth,innerHeight); gtao.updateGtaoMaterial({samples:16,radius:.25}); gtao.blendIntensity=1; composer.addPass(gtao);
+    composer.addPass(new THREE.OutputPass()); groesse(); }
+  return composer; }
+/* Ein Bild zeichnen: mit Umgebungsverdeckung über den Composer, sonst direkt */
+function zeichne(){
+  if(aoAktiv()){ try{ composerHolen().render(); return; }catch(e){ composerKaputt=true; console.warn('Umgebungsverdeckung abgeschaltet: '+e.message); } }
+  renderer.render(scene,camera); }
+/* Fenstergröße oder Pixeldichte geändert: Kamera, Renderer und Composer anpassen */
+function groesse(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);
+  if(composer){ composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth,innerHeight); } }
 function setAmbience(a){ ambiente=a; envStaerke(a); const b=a==='ball', z=a==='saal';
   hemi.intensity=b?.26:z?.95:.72; sun.intensity=b?.35:z?1.0:1.3; rim.intensity=b?.3:.55; spot.intensity=b?30:0; spot.visible=b; spot.castShadow=b&&gfxQ==='hoch'; leuchter.visible=spiegel3d.visible=spiegelRahmen.visible=b; if(gfxQ==='niedrig') spiegel3d.visible=false; saal.visible=z;
   floor.material.map=z?texHell:tex; floor.material.needsUpdate=true;
