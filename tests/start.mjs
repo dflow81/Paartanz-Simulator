@@ -337,11 +337,12 @@ try{
     const p0=herr.j.haL.position.clone(); return new Promise(r=>setTimeout(()=>{ const d=herr.j.haL.position.distanceTo(p0); r({ok:d>.01&&isFinite(d),info:'linke Hand des Herrn bewegt sich '+d.toFixed(2)+' m'}); },4000)); })()`;
   await pruef('Armführung: New Yorker (Linie)',arme('b_c_ny'));
   await pruef('Armführung: Rope Spinning (Hand kreist über dem Kopf)',arme('b_c_rope'));
-  await pruef('Einwickeln: ins Körbchen führt ein Händepaar über den Kopf, normaler Wechsel nur kleiner Bogen',`(()=>{ const sty=Object.values(STYLES)[0]; 
+  await pruef('Einwickeln: ins Körbchen führt ein Händepaar über den Kopf, normaler Wechsel nur kleiner Bogen',`new Promise(res=>{ const p0=playing, b0=beat; setPlaying(false); beat=4.2;   // feste Stelle: das Ergebnis hängt von der Haltung der Tänzer ab
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ const r=(()=>{ const sty=Object.values(STYLES)[0]; 
     const a=handTargets('zu',sty,herr,dame), e=handTargets('korb',sty,herr,dame), w=wickelWeg(handTargets('korb',sty,herr,dame),a,.5,'zu','korb',herr,dame);
     const n=wickelWeg(handTargets('offen',sty,herr,dame),handTargets('zu',sty,herr,dame),.5,'zu','offen',herr,dame);
     const kopf=Math.min(herr.headPos.y,dame.headPos.y), hoch=Math.max(...Object.values(w).map(v=>v.y)), nh=Math.max(...Object.values(n).map(v=>v.y));
-    return {ok:hoch>kopf&&nh<kopf,info:'Körbchen '+hoch.toFixed(2)+' m, offen '+nh.toFixed(2)+' m, Kopf '+kopf.toFixed(2)+' m'}; })()`);
+    return {ok:hoch>kopf&&nh<kopf,info:'Körbchen '+hoch.toFixed(2)+' m, offen '+nh.toFixed(2)+' m, Kopf '+kopf.toFixed(2)+' m'}; })(); beat=b0; setPlaying(p0); res(r); })); })`);
   const durch=fig=>`new Promise(res=>{ const s=document.getElementById('source'); s.value='fig:${fig}'; s.dispatchEvent(new Event('change')); speedEl.value=150; setPlaying(true); beat=0;
     const segD=(p,a,b)=>{ const ab=b.clone().sub(a), t=Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/Math.max(ab.lengthSq(),1e-9))); return a.clone().addScaledVector(ab,t).distanceTo(p); };
     const segSeg=(a,b,c,d)=>{ let m=9; for(let i=0;i<=8;i++) m=Math.min(m,segD(a.clone().lerp(b,i/8),c,d)); return m; };
