@@ -1,7 +1,7 @@
 /* Tests für Figuren, Übergangsprüfung und Folgen-Generator.  Aufruf:  node tests/test.js
    Braucht nur Node (ab Version 18), keine weiteren Pakete. Lädt die Dateien in derselben Reihenfolge wie die Seite. */
 const fs=require('fs'), path=require('path'), vm=require('vm');
-const {ROOT,skripte,ladeAlles,lauf}=require('./lade.js');
+const {ROOT,skripte,ladeAlles,lauf,ladeThree}=require('./lade.js');
 let ok=0, fail=0; const fehler=[];
 const test=(name,fn)=>{ const t0=Date.now(); try{ const r=fn(); if(r===true||r===undefined){ ok++; } else { fail++; fehler.push(name+': '+r); } } catch(e){ fail++; fehler.push(name+': '+e.message); } if(process.env.ZEIT) console.log((Date.now()-t0+' ms').padStart(9),name); };
 const liste=(arr,max=8)=>arr.length?arr.slice(0,max).join(' | ')+(arr.length>max?` … (${arr.length})`:''):true;
@@ -461,6 +461,17 @@ test('WebM-Datei: Länge, Bildzeiten, Schlüsselbilder und Sprungtabelle stimmen
   const w=webmLesen(webmBauen({breite:640,hoehe:360,codec:'V_VP9',bilder:b,dauer:40000}));
   const zeitOk=w.zeiten.every((t,i)=>t===i*40);
   return [w.codec,w.breite,w.hoehe,w.dauer,w.bloecke,w.keys,w.cues,zeitOk].join(); })()`); return r==='V_VP9,640,360,40000,1000,20,20,true'||r; });
+
+/* ---------- Grafik: verpackte three.js-Bausteine und eingebettetes HDRI ---------- */
+test('HDRI: lib/umgebung.js enthält ein RGBE-Bild, das RGBELoader dekodiert',()=>{
+  const g=ladeThree(['lib/RGBELoader.js','lib/umgebung.js']), buf=Buffer.from(lauf(g,'UMGEBUNG_HDR'),'base64');
+  if(buf.slice(0,10).toString()!=='#?RADIANCE') return 'Kopf: '+JSON.stringify(buf.slice(0,10).toString());
+  const r=lauf(g,`(()=>{ const d=new THREE.RGBELoader().parse(Uint8Array.from(atob(UMGEBUNG_HDR),ch=>ch.charCodeAt(0)).buffer); return d.width+'×'+d.height+' '+d.data.length; })()`);
+  return /^1024×512 \d+$/.test(r)&&+r.split(' ')[1]>=1024*512*4||r; });
+test('lib-Skripte stehen vor js/szene.js und in Abhängigkeitsreihenfolge',()=>{ const s=skripte(), i=f=>s.indexOf(f), bad=[];
+  for(const f of ['lib/three.js','lib/RGBELoader.js','lib/umgebung.js']) if(!(i(f)>=0&&i(f)<i('js/szene.js'))) bad.push(f);
+  if(!(i('lib/three.js')<i('lib/RGBELoader.js'))) bad.push('RGBELoader vor three.js');
+  return liste(bad); });
 
 /* ---------- Ergebnis ---------- */
 console.log(`${ok} Tests bestanden, ${fail} fehlgeschlagen`);

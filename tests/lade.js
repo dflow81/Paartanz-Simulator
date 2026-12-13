@@ -19,4 +19,10 @@ function ladeAlles(profil){
   return c;
 }
 const lauf=(c,code)=>vm.runInContext(code,c);
-module.exports={ROOT,skripte,ladeAlles,lauf};
+/* Lädt three.js und die angegebenen lib/-Dateien (verpackte Bausteine, eingebettetes HDRI) ohne Browserfenster */
+function ladeThree(dateien=[]){
+  const c={console,Math,atob,btoa,TextDecoder,TextEncoder}; c.window=c; c.self=c; vm.createContext(c);
+  for(const f of ['lib/three.js',...dateien]) vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),c,{filename:f});
+  return c;
+}
+module.exports={ROOT,skripte,ladeAlles,lauf,ladeThree};

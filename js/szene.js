@@ -5,11 +5,22 @@ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x1b1d24);
 /* Alles Sichtbare hängt an „world“. Für die Spiegelbild-Ansicht wird diese Gruppe seitenverkehrt (x → −x). */
 const world=new THREE.Group(); scene.add(world);
-/* Umgebung für Spiegelungen und Glanz (Stoff, Lack, Haut): ein kleiner Raum mit Deckenlicht, nur für die Tänzer und das Parkett */
-const ENV=(()=>{ try{ const es=new THREE.Scene(); es.background=new THREE.Color(0x0c0d12);
+/* Umgebung für Spiegelungen und weiches Licht: das eingebettete HDRI (lib/umgebung.js, Poly Haven, CC0).
+   Rückfall, falls es fehlt oder sich nicht dekodieren lässt: ein kleiner gebauter Raum mit Deckenlicht. */
+const ENV=(()=>{ const pm=new THREE.PMREMGenerator(renderer);
+  try{ const d=new THREE.RGBELoader().parse(Uint8Array.from(atob(UMGEBUNG_HDR),ch=>ch.charCodeAt(0)).buffer);
+    const t=new THREE.DataTexture(d.data,d.width,d.height,THREE.RGBAFormat,d.type); t.colorSpace=THREE.LinearSRGBColorSpace; t.mapping=THREE.EquirectangularReflectionMapping;
+    t.minFilter=t.magFilter=THREE.LinearFilter; t.generateMipmaps=false; t.flipY=true; t.needsUpdate=true;
+    const env=pm.fromEquirectangular(t).texture; t.dispose(); return env; }catch(e){}
+  try{ const es=new THREE.Scene(); es.background=new THREE.Color(0x0c0d12);
   const pan=(w,h,p,r,c)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(...c),side:THREE.DoubleSide})); m.position.set(...p); m.rotation.set(...r); es.add(m); };
   pan(5,5,[0,4,0],[Math.PI/2,0,0],[2.6,2.5,2.3]); pan(8,3,[0,1.5,-5],[0,0,0],[.5,.55,.7]); pan(8,3,[5,1.5,0],[0,Math.PI/2,0],[.7,.6,.5]); pan(8,3,[-5,1.5,0],[0,Math.PI/2,0],[.35,.4,.55]); pan(12,12,[0,-1,0],[Math.PI/2,0,0],[.3,.2,.12]);
-  return new THREE.PMREMGenerator(renderer).fromScene(es,.03).texture; }catch(e){ return null; } })();
+  return pm.fromScene(es,.03).texture; }catch(e){ return null; } })();
+/* Alle Materialien mit Umgebung; ihre Grundstärke steht in userData.envBasis, envStaerke() passt sie je Ambiente an */
+const ENV_MATS=[];
+function envMat(m){ m.userData.envBasis=m.envMapIntensity; ENV_MATS.push(m); return m; }
+const ENV_FAKTOR={schule:.6,saal:.6,ball:.15};
+function envStaerke(a){ const f=ENV_FAKTOR[a]??1; for(const m of ENV_MATS) m.envMapIntensity=m.userData.envBasis*f; }
 let mirrored=false;
 function setMirror(m){ mirrored=m; world.scale.x=m?-1:1; clearDiagram(); }
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.05,100);
@@ -29,7 +40,7 @@ for(let y=0;y<16;y++)for(let x=-1;x<4;x++){ const px=x*256+(y%2)*128, py=y*64, l
   g.strokeStyle='#0007'; g.lineWidth=1.5; g.strokeRect(px,py,256,64); }
 const tex=new THREE.CanvasTexture(cv); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.anisotropy=8;
 tex.colorSpace=THREE.SRGBColorSpace;
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:tex,roughness:.42,metalness:.05,envMap:ENV,envMapIntensity:.35}));
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),envMat(new THREE.MeshStandardMaterial({map:tex,roughness:.42,metalness:.05,envMap:ENV,envMapIntensity:.35})));
 floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; world.add(floor);
 /* Glanz: eine fast durchsichtige Spiegelfläche knapp über dem Parkett (abschaltbar, kostet Rechenleistung) */
 const gloss=new THREE.Reflector(new THREE.PlaneGeometry(1,1),{textureWidth:Math.min(1024,innerWidth),textureHeight:Math.min(1024,innerHeight),clipBias:.003});
@@ -121,8 +132,8 @@ function setGfx(q){ gfxQ=q; const hi=q==='hoch', lo=q==='niedrig';
   const n=hi?2048:1024; if(sun.shadow.mapSize.x!==n){ sun.shadow.mapSize.set(n,n); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
   sun.castShadow=!lo; gloss.visible=glossOn&&hi; setAmbience(ambiente);
   scene.traverse(o=>{ if(o.material){ for(const m of [].concat(o.material)) m.needsUpdate=true; } }); }
-function setAmbience(a){ ambiente=a; const b=a==='ball', z=a==='saal';
-  hemi.intensity=b?.32:z?1.15:.9; sun.intensity=b?.35:z?1.05:1.4; rim.intensity=b?.3:.55; spot.intensity=b?30:0; spot.visible=b; spot.castShadow=b&&gfxQ==='hoch'; leuchter.visible=spiegel3d.visible=spiegelRahmen.visible=b; if(gfxQ==='niedrig') spiegel3d.visible=false; saal.visible=z;
+function setAmbience(a){ ambiente=a; envStaerke(a); const b=a==='ball', z=a==='saal';
+  hemi.intensity=b?.26:z?.95:.72; sun.intensity=b?.35:z?1.0:1.3; rim.intensity=b?.3:.55; spot.intensity=b?30:0; spot.visible=b; spot.castShadow=b&&gfxQ==='hoch'; leuchter.visible=spiegel3d.visible=spiegelRahmen.visible=b; if(gfxQ==='niedrig') spiegel3d.visible=false; saal.visible=z;
   floor.material.map=z?texHell:tex; floor.material.needsUpdate=true;
   walls.material.color.set(b?0x4a2530:z?0x6d77b6:0x565d78); skirting.material.color.set(b?0x2a1418:z?0x3a3f5c:0x2a2d3a); scene.background.set(b?0x0d0b10:0x1b1d24); }
 function overview(){ const w=ROOM.w,d=ROOM.d; camera.position.set(w*.5,Math.max(w,d)*.62+1.5,-d*.5-Math.max(w,d)*.75); controls.target.set(0,.7,0); }
@@ -151,8 +162,8 @@ class Dancer{
   constructor(color,fem){
     const k=this.k=fem?.93:1; this.fem=fem; this.shW=fem?.17:.2;
     this.mats=[]; this.meshes=[];
-    const M=(c,r=.55,o={})=>{ const m=new THREE.MeshStandardMaterial({color:c,roughness:r,envMap:ENV,envMapIntensity:.45,...o}); this.mats.push(m); return m; };
-    const stoff=(c,r,o={})=>{ const m=new THREE.MeshPhysicalMaterial({color:c,roughness:r,envMap:ENV,envMapIntensity:.5,sheen:fem?1:.5,sheenRoughness:fem?.35:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color(0xffffff),.5),...o}); this.mats.push(m); return m; };
+    const M=(c,r=.55,o={})=>{ const m=envMat(new THREE.MeshStandardMaterial({color:c,roughness:r,envMap:ENV,envMapIntensity:.45,...o})); this.mats.push(m); return m; };
+    const stoff=(c,r,o={})=>{ const m=envMat(new THREE.MeshPhysicalMaterial({color:c,roughness:r,envMap:ENV,envMapIntensity:.5,sheen:fem?1:.5,sheenRoughness:fem?.35:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color(0xffffff),.5),...o})); this.mats.push(m); return m; };
     const add=(geo,mat,parent)=>{ const m=mk(geo,mat,parent); this.meshes.push(m); geo.computeBoundingSphere();
       if(geo.boundingSphere.radius<.03){ m.castShadow=false; m.userData.klein=true; } return m; };   // Kleinteile (Augen, Knöpfe, Schmuck) werfen keinen Schatten: spart Rechenzeit
     const dark=new THREE.Color(color).multiplyScalar(.28);
