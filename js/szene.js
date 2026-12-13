@@ -45,13 +45,39 @@ floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; world.add(floor);
 /* Glanz: eine fast durchsichtige Spiegelfläche knapp über dem Parkett (abschaltbar, kostet Rechenleistung) */
 const gloss=new THREE.Reflector(new THREE.PlaneGeometry(1,1),{textureWidth:Math.min(1024,innerWidth),textureHeight:Math.min(1024,innerHeight),clipBias:.003});
 gloss.material.transparent=true; gloss.material.depthWrite=false; gloss.rotation.x=-Math.PI/2; gloss.position.y=.004; scene.add(gloss);
+/* Weiche Kontaktschatten (nach dem three.js-Beispiel „webgl_shadow_contact“): eine Kamera blickt von unten durch das Parkett nach oben,
+   zeichnet nur die Tänzer (eigener Layer) als Tiefe, die nach oben ausläuft, und zeichnet das Bild zweimal weich.
+   Das Ergebnis liegt als durchsichtige Fläche knapp über dem Parkett. Hängt an „world“ und wird deshalb mit gespiegelt. */
+const KONTAKT_LAYER=2;
+const kontakt=(()=>{ const N=512, HOEHE=1.8, rt=new THREE.WebGLRenderTarget(N,N), rtBlur=new THREE.WebGLRenderTarget(N,N); rt.texture.generateMipmaps=rtBlur.texture.generateMipmaps=false;
+  const gruppe=new THREE.Group(); gruppe.position.y=.0045; world.add(gruppe);
+  const geo=new THREE.PlaneGeometry(1,1).rotateX(Math.PI/2);
+  const flaeche=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:rt.texture,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide})); flaeche.scale.y=-1; gruppe.add(flaeche);
+  const blur=new THREE.Mesh(geo); blur.visible=false; blur.layers.set(KONTAKT_LAYER); gruppe.add(blur);
+  const cam=new THREE.OrthographicCamera(-.5,.5,.5,-.5,0,HOEHE); cam.rotation.x=Math.PI/2; cam.layers.set(KONTAKT_LAYER); gruppe.add(cam);
+  const tiefe=new THREE.MeshDepthMaterial({side:THREE.DoubleSide}); tiefe.userData.dunkel={value:1.8};
+  tiefe.onBeforeCompile=sh=>{ sh.uniforms.dunkel=tiefe.userData.dunkel;
+    sh.fragmentShader='uniform float dunkel;\n'+sh.fragmentShader.replace('gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );','gl_FragColor = vec4( vec3( 0.0 ), pow( 1.0 - fragCoordZ, 3.0 ) * dunkel );'); };
+  tiefe.depthTest=tiefe.depthWrite=false;
+  const hBlur=new THREE.ShaderMaterial(THREE.HorizontalBlurShader), vBlur=new THREE.ShaderMaterial(THREE.VerticalBlurShader); hBlur.depthTest=vBlur.depthTest=false; hBlur.side=vBlur.side=THREE.DoubleSide;   // beidseitig: in der Spiegelansicht ist die Wicklung umgedreht
+  return {rt,rtBlur,gruppe,flaeche,blur,cam,tiefe,hBlur,vBlur,N}; })();
+function kontaktRaum(w,d){ const k=kontakt; k.flaeche.scale.set(w,-1,d); k.blur.scale.set(w,1,d); Object.assign(k.cam,{left:-w/2,right:w/2,top:d/2,bottom:-d/2}); k.cam.updateProjectionMatrix(); }
+function kontaktWeich(st){ const k=kontakt; k.blur.visible=true;
+  k.blur.material=k.hBlur; k.hBlur.uniforms.tDiffuse.value=k.rt.texture; k.hBlur.uniforms.h.value=st/256; renderer.setRenderTarget(k.rtBlur); renderer.render(k.blur,k.cam);
+  k.blur.material=k.vBlur; k.vBlur.uniforms.tDiffuse.value=k.rtBlur.texture; k.vBlur.uniforms.v.value=st/256; renderer.setRenderTarget(k.rt); renderer.render(k.blur,k.cam);
+  k.blur.visible=false; }
+function kontaktSchatten(){ const k=kontakt, bg=scene.background, alpha=renderer.getClearAlpha();
+  scene.background=null; scene.overrideMaterial=k.tiefe; renderer.setClearAlpha(0);
+  renderer.setRenderTarget(k.rt); renderer.clear(); renderer.render(scene,k.cam);
+  scene.overrideMaterial=null; kontaktWeich(1.6); kontaktWeich(.7);
+  renderer.setRenderTarget(null); renderer.setClearAlpha(alpha); scene.background=bg; }
 // Raum: Wände sind nur von innen sichtbar, damit man von außen hineinschauen kann
 const walls=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x565d78,roughness:.95,side:THREE.BackSide}));
 walls.receiveShadow=true; world.add(walls);
 const skirting=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x2a2d3a,roughness:.8,side:THREE.BackSide})); world.add(skirting);
 function buildRoom(w,d){
   ROOM.w=w; ROOM.d=d;
-  floor.scale.set(w,d,1); gloss.scale.set(w,d,1); tex.repeat.set(w/3,d/3); texHell.repeat.set(w/3.2,d/3.2); buildSaal(w,d);
+  floor.scale.set(w,d,1); gloss.scale.set(w,d,1); kontaktRaum(w,d); tex.repeat.set(w/3,d/3); texHell.repeat.set(w/3.2,d/3.2); buildSaal(w,d);
   walls.scale.set(w,3.25,d); walls.position.y=1.575; skirting.scale.set(w-.05,.17,d-.05); skirting.position.y=.035;   // Böden der Kästen liegen 5 cm unter dem Parkett
   leuchter.position.set(0,2.72,0); spiegel3d.scale.set(w-1,2.3,1); spiegel3d.position.set(0,1.32,d/2-.03); spiegelRahmen.scale.set(w-.84,2.46,1); spiegelRahmen.position.set(0,1.32,d/2-.02);
   overview();
@@ -130,7 +156,7 @@ function setGfx(q){ gfxQ=q; const hi=q==='hoch', lo=q==='niedrig';
   renderer.setPixelRatio(hi?Math.min(devicePixelRatio,2):lo?Math.min(devicePixelRatio,1)*.75:Math.min(devicePixelRatio,1)); renderer.setSize(innerWidth,innerHeight);
   renderer.shadowMap.type=hi?THREE.PCFSoftShadowMap:THREE.PCFShadowMap; renderer.shadowMap.needsUpdate=true;
   const n=hi?2048:1024; if(sun.shadow.mapSize.x!==n){ sun.shadow.mapSize.set(n,n); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
-  sun.castShadow=!lo; gloss.visible=glossOn&&hi; setAmbience(ambiente);
+  sun.castShadow=!lo; gloss.visible=glossOn&&hi; kontakt.flaeche.visible=!lo; setAmbience(ambiente);
   scene.traverse(o=>{ if(o.material){ for(const m of [].concat(o.material)) m.needsUpdate=true; } }); groesse(); }
 /* Umgebungsverdeckung (GTAO): nur bei Grafik „hoch“, mit Häkchen, nicht wenn die Automatik sie abgeschaltet hat und nicht bei mehreren Paaren.
    Dann rendert ein EffectComposer: Szene → GTAO → OutputPass (Tonwerte und Farbraum wie beim direkten Rendern). */
@@ -143,6 +169,7 @@ function composerHolen(){
   return composer; }
 /* Ein Bild zeichnen: mit Umgebungsverdeckung über den Composer, sonst direkt */
 function zeichne(){
+  if(kontakt.flaeche.visible) kontaktSchatten();
   if(aoAktiv()){ try{ composerHolen().render(); return; }catch(e){ composerKaputt=true; console.warn('Umgebungsverdeckung abgeschaltet: '+e.message); } }
   renderer.render(scene,camera); }
 /* Fenstergröße oder Pixeldichte geändert: Kamera, Renderer und Composer anpassen */
@@ -271,10 +298,11 @@ class Dancer{
         for(let i=0;i<3;i++) add(new THREE.BoxGeometry(.03*k,.003,.004),this.band??=M(0x55555c,.5),g).position.set(0,-.019,(.05+i*.018)*k); }
       if(!fem) add(new THREE.CylinderGeometry(.05*k,.045*k,.05,10),legs,g).position.set(0,-.005,0);   // Hosensaum
       this.feet[s]=g; }
+    for(const m of this.meshes) m.layers.enable(KONTAKT_LAYER);   // für die Kontaktschatten
     this.outfit=fem?'auto':'anzug'; this.reset();
   }
   /* Tänzer fast durchsichtig zeigen (damit man den Partner allein sieht) */
-  setGhost(on){ for(const m of this.mats){ m.transparent=on; m.opacity=on?.12:1; m.depthWrite=!on; m.needsUpdate=true; } for(const m of this.meshes) m.castShadow=!on&&!m.userData.klein; }
+  setGhost(on){ for(const m of this.mats){ m.transparent=on; m.opacity=on?.12:1; m.depthWrite=!on; m.needsUpdate=true; } for(const m of this.meshes){ m.castShadow=!on&&!m.userData.klein; if(on) m.layers.disable(KONTAKT_LAYER); else m.layers.enable(KONTAKT_LAYER); } }
   /* Kleidung: Herr anzug | latein (Hemd, schwarze Hose) | freizeit (Hemd, Jeans); Dame ball (langes Kleid) | latein (kurz) | freizeit (knielang, ohne Kette) */
   setOutfit(o){ if(this.outfit===o) return; this.outfit=o;
     if(this.fem){ this.lenO={ball:1.62,latein:.7,freizeit:.95}[o]; this.wideO=o==='ball'?1.24:1; this.kette.visible=this.vis!==false&&o!=='freizeit'; }

@@ -382,6 +382,13 @@ try{
     $('gfx').value='hoch'; $('gfx').dispatchEvent(new Event('change')); const fest=aoAktiv();
     look.g=g0; if(a0===undefined) delete look.aoAus; else look.aoAus=a0; applyGfx();
     return {ok:nachEins==='hoch,false'&&fest,info:'nach einer langsamen Messung: '+nachEins+' · fest „hoch“: AO '+fest}; })()`);
+  await pruef('Kontaktschatten: dunkler, weicher Fleck unter dem Paar bei „mittel“, keiner bei „niedrig“',`(()=>{ const g0=$('gfx').value, r={};
+    for(const q of ['mittel','niedrig']){ $('gfx').value=q; $('gfx').dispatchEvent(new Event('change')); zeichne();
+      const rt=kontakt.rt, n=rt.width, buf=new Uint8Array(n*n*4); renderer.readRenderTargetPixels(rt,0,0,n,n,buf);
+      let max=0, weich=0; for(let i=3;i<buf.length;i+=4){ if(buf[i]>max) max=buf[i]; if(buf[i]>5&&buf[i]<max*.5) weich++; }
+      r[q]={sichtbar:kontakt.flaeche.visible,max,weich}; }
+    $('gfx').value=g0; $('gfx').dispatchEvent(new Event('change'));
+    return {ok:r.mittel.sichtbar&&r.mittel.max>60&&r.mittel.weich>200&&!r.niedrig.sichtbar,info:JSON.stringify(r)}; })()`);
 }catch(e){ ok=false; console.log('✖ Starttest abgebrochen: '+e.message); }
 finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 for(const f of fehler) console.log('✖ '+f);

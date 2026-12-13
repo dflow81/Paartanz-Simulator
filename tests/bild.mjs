@@ -2,6 +2,7 @@
    und speichert je Einstellung ein Bild (Grafikstufe, Ambiente, Nahaufnahmen, durchsichtig, gespiegelt).
    Aufruf:  node --experimental-websocket tests/bild.mjs <zielordner>      (Node 20; ab Node 22 ohne die Option)
             NUR="gesicht|fuesse" node --experimental-websocket tests/bild.mjs <zielordner>   nimmt nur passende Bilder auf
+   BILD_JS="…" führt vor jeder Aufnahme zusätzlichen Code in der Seite aus (zum Untersuchen, z. B. eine Fläche einfärben).
    Endet mit Code 1, wenn die Seite dabei einen Skriptfehler meldet. */
 import {spawn} from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'), PORT=9343;
@@ -44,7 +45,7 @@ try{
     const info=await ev(`new Promise(res=>{ const setze=(id,v)=>{ const e=$(id); if(e.type==='checkbox') e.checked=v; else e.value=v; e.dispatchEvent(new Event('change')); };
       setze('gfx',${JSON.stringify(a.gfx)}); setze('ambiente',${JSON.stringify(a.amb)}); setze('show',${JSON.stringify(a.show||'HD')}); setze('mirror',${!!a.mirror}); setze('cam','frei');
       document.getElementById('ui').style.display='none';
-      setPlaying(false); beat=6.5;
+      setPlaying(false); beat=6.5; ${process.env.BILD_JS||''}
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         const mxv=v=>{ if(mirrored) v.x=-v.x; return v; };
         const c=herr.P.clone().add(dame.P).multiplyScalar(.5), fw=herr.fw.clone();
