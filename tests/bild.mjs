@@ -13,6 +13,8 @@ if(!exe){ console.log('Chromium nicht gefunden'); process.exit(2); }
 const profil=fs.mkdtempSync(path.join(os.tmpdir(),'tanzsim-bild-'));
 const ch=spawn(exe,['--headless=new','--remote-debugging-port='+PORT,'--user-data-dir='+profil,'--use-angle=swiftshader','--enable-unsafe-swiftshader','--window-size=1280,800','--hide-scrollbars','--allow-file-access-from-files','about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)); const fehler=[], pend=new Map(); let ws, id=0, ok=true;
+/* Notbremse: hängt die Seite (z. B. Skriptfehler beim Laden), nach 6 Minuten abbrechen statt ewig zu warten */
+const notbremse=setTimeout(()=>{ console.log('✖ Zeitüberschreitung – die Seite reagiert nicht'); for(const f of fehler) console.log('✖ '+f); try{ ch.kill(); }catch(e){} try{ fs.rmSync(profil,{recursive:true,force:true}); }catch(e){} process.exit(1); },360000);
 /* Aufnahmen: Einstellungen und Kamera (k: Abstand vor dem Paar, h: Kamerahöhe, ziel: 'paar' | 'kopf' | 'boden') */
 const AUFNAHMEN=[
   {name:'paar-hoch',gfx:'hoch',amb:'schule',k:2.6,h:1.5,ziel:'paar'},
@@ -62,5 +64,6 @@ try{
   }
 }catch(e){ ok=false; console.log('✖ Aufnahme abgebrochen: '+e.message); }
 finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
+clearTimeout(notbremse);
 for(const f of fehler) console.log('✖ '+f);
 process.exit(ok&&!fehler.length?0:1);

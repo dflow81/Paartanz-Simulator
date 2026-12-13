@@ -186,9 +186,15 @@ buildRoom(ROOM.w,ROOM.d); setAmbience('schule');
 const UP=new THREE.Vector3(0,1,0), V3=THREE.Vector3;
 function mk(geo,mat,parent=world){ const m=new THREE.Mesh(geo,mat); m.castShadow=true; parent.add(m); return m; }
 /* Gliedmaße mit Form (Muskel, Verjüngung): prof = [[Anteil der Länge, Dicke], …] vom Körper weg */
-function limb(r,mat,prof=[[0,1],[1,.8]]){ const pts=[]; for(let i=0;i<=16;i++){ const t=i/16; let j=0; while(j<prof.length-2&&t>prof[j+1][0]) j++;
-    const [t0,a]=prof[j],[t1,b]=prof[j+1], u=clamp((t-t0)/(t1-t0),0,1), w=u*u*(3-2*u); pts.push(new THREE.Vector2(r*(a+(b-a)*w),t)); }
-  return mk(new THREE.LatheGeometry(pts,16),mat); }
+/* L = Länge des Knochens (fest durch die Gelenkberechnung): die Enden werden halbkugelig geschlossen und ragen um ihren Radius über das Gelenk hinaus.
+   So gehen Ober- und Unterschenkel bzw. Ober- und Unterarm ohne sichtbare Gelenkkugel ineinander über, auch gebeugt. */
+function limb(r,mat,prof=[[0,1],[1,.8]],L=.45){ const pts=[], CAP=5;
+  const rad=t=>{ let j=0; while(j<prof.length-2&&t>prof[j+1][0]) j++; const [t0,a]=prof[j],[t1,b]=prof[j+1], u=clamp((t-t0)/(t1-t0),0,1), w=u*u*(3-2*u); return r*(a+(b-a)*w); };
+  const r0=rad(0), r1=rad(1);
+  for(let i=0;i<CAP;i++){ const a=-Math.PI/2+i/CAP*Math.PI/2; pts.push(new THREE.Vector2(r0*Math.cos(a)+1e-4,r0*Math.sin(a)/L)); }
+  for(let i=0;i<=16;i++){ const t=i/16; pts.push(new THREE.Vector2(rad(t),t)); }
+  for(let i=1;i<=CAP;i++){ const a=i/CAP*Math.PI/2; pts.push(new THREE.Vector2(r1*Math.cos(a)+1e-4,1+r1*Math.sin(a)/L)); }
+  return mk(new THREE.LatheGeometry(pts,20),mat); }
 const SHAPE={thigh:[[0,1.02],[.18,1.12],[.55,.98],[1,.74]],calf:[[0,.98],[.1,1.02],[.3,1.16],[.6,.86],[1,.6]],hose:[[0,1.1],[.5,1],[1,.92]],hose2:[[0,1.12],[1,1.08]],
   upper:[[0,1.06],[.3,1.12],[.8,.9],[1,.84]],fore:[[0,1],[.22,1.1],[.7,.76],[1,.62]],aermel:[[0,1.1],[1,.94]],aermel2:[[0,1.02],[1,.9]]};
 function placeLimb(m,a,b){ const d=new V3().subVectors(b,a), len=d.length();
@@ -200,6 +206,16 @@ function ik(a,b,l1,l2,bend){ // Zwei-Knochen-IK: j = Gelenk, e = erreichter Endp
   const perp=bend.clone().addScaledVector(dir,-bend.dot(dir)); if(perp.lengthSq()<1e-8) perp.set(0,0,1); perp.normalize();
   return {j:a.clone().addScaledVector(dir,x).addScaledVector(perp,hgt), e:a.clone().addScaledVector(dir,dist)};
 }
+/* Rumpf plastischer formen (vor dem Skalieren, Lathe-Koordinaten: y nach oben, z nach vorn):
+   angedeutete Schulterblätter hinten, schmalere Taille, bei der Dame eine weiche Brustform */
+function formRumpf(geo,fem,k){ const p=geo.attributes.position, g=(v,m,b)=>Math.exp(-(((v-m)/b)**2));
+  for(let i=0;i<p.count;i++){ let x=p.getX(i), y=p.getY(i)/k, z=p.getZ(i); const ax=Math.abs(x)/k;
+    if(z<0) z-=.012*k*g(ax,.065,.035)*g(y,.29,.06);                       // Schulterblätter
+    x*=1-.07*g(y,fem?.06:.04,.07);                                           // Taille
+    if(fem&&z>0) z+=.02*k*g(ax,.045,.03)*g(y,.2,.045);                       // Brust
+    else if(z>0) z+=.006*k*g(ax,.05,.04)*g(y,.27,.06);                       // Brustmuskel unter dem Hemd
+    p.setXYZ(i,x,y*k,z); }
+  geo.computeVertexNormals(); return geo; }
 const lathe=(pts,k,seg=28)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r*k,y*k)),seg);
 class Dancer{
   constructor(color,fem){
@@ -218,16 +234,16 @@ class Dancer{
     const pel=add(new THREE.SphereGeometry(.13*k,20,14),fem?top:legs,this.hipG); pel.scale.set(fem?.92:1.2,fem?.7:.78,fem?.78:.85);   // bei der Dame schmal, damit nichts durch den Rock sticht
     if(fem){ // Rock: schwingender Glockenrock mit hellerem Saum
       const sm_=this.skM=stoff(color,.42,{side:THREE.DoubleSide});
-      this.skirt=add(lathe([[.1,.06],[.122,0],[.15,-.09],[.18,-.19],[.215,-.29],[.26,-.38],[.3,-.44]],1,40),sm_);
+      this.skirt=add(lathe([[.1,.06],[.135,0],[.18,-.09],[.212,-.19],[.236,-.29],[.265,-.38],[.3,-.44]],1,40),sm_);
       const hem=add(lathe([[.293,-.43],[.312,-.455]],1,40),this.hemM=M(new THREE.Color(color).lerp(new THREE.Color(0xffffff),.45),.4,{side:THREE.DoubleSide}),this.skirt);
       // Oberteil: Taille, Brust, darüber Schultern und Dekolleté in Hautfarbe
-      const bod=add(lathe([[.001,-.03],[.1,-.03],[.086,.05],[.092,.13],[.118,.24],[.112,.31],[.09,.345]],k),top,this.chestG); bod.scale.set(1.2,1,.82);
+      const bod=add(formRumpf(lathe([[.001,-.03],[.1,-.03],[.086,.05],[.092,.13],[.118,.24],[.112,.31],[.09,.345]],k,40),true,k),top,this.chestG); bod.scale.set(1.2,1,.82);
       const shd=add(lathe([[.1,.29],[.116,.35],[.095,.405],[.05,.44],[.001,.45]],k),skin,this.chestG); shd.scale.set(1.3,1,.72);
       const gold=this.gold=M(0xe2b955,.3,{metalness:.8});
       for(const sg of [1,-1]){ const tr=add(new THREE.CylinderGeometry(.006,.006,.14*k,6),top,this.chestG); tr.position.set(sg*.085*k,.37*k,.045*k); tr.rotation.set(-.35,0,sg*.22); }   // Träger
       const kette=this.kette=add(new THREE.TorusGeometry(.052*k,.003,6,24),gold,this.chestG); kette.rotation.x=1.2; kette.position.set(0,.43*k,.03*k);
     } else { // Jackett mit Hemdbrust und Krawatte
-      const jac=add(lathe([[.001,-.14],[.122,-.14],[.126,-.02],[.118,.09],[.132,.24],[.142,.33],[.115,.40],[.055,.44],[.001,.45]],k),top,this.chestG); jac.scale.set(1.4,1,.8);
+      const jac=add(formRumpf(lathe([[.001,-.14],[.122,-.14],[.126,-.02],[.118,.09],[.132,.24],[.142,.33],[.115,.40],[.055,.44],[.001,.45]],k,40),false,k),top,this.chestG); jac.scale.set(1.4,1,.8);
       const n0=this.meshes.length, shirt=add(new THREE.SphereGeometry(.06*k,14,10),white,this.chestG); shirt.scale.set(.62,1.75,.35); shirt.position.set(0,.31*k,.092*k);
       const tie=add(new THREE.BoxGeometry(.024*k,.15*k,.012),M(0x7a1322,.5),this.chestG); tie.position.set(0,.29*k,.113*k);
       const kr=add(new THREE.TorusGeometry(.047*k,.013*k,8,20),white,this.chestG); kr.rotation.x=Math.PI/2; kr.position.y=.445*k; kr.scale.set(1,1,1.5);   // Hemdkragen
@@ -260,11 +276,13 @@ class Dancer{
     // Gliedmaßen und Gelenke
     const arm=fem?skin:top;
     const pT=fem?SHAPE.thigh:SHAPE.hose, pS=fem?SHAPE.calf:SHAPE.hose2, pU=fem?SHAPE.upper:SHAPE.aermel, pF=fem?SHAPE.fore:SHAPE.aermel2;
-    this.limbs={thL:limb(.066*k,legs,pT),thR:limb(.066*k,legs,pT),shL:limb((fem?.043:.05)*k,legs,pS),shR:limb((fem?.043:.05)*k,legs,pS),
-      uaL:limb((fem?.036:.046)*k,arm,pU),uaR:limb((fem?.036:.046)*k,arm,pU),faL:limb((fem?.031:.04)*k,arm,pF),faR:limb((fem?.031:.04)*k,arm,pF)};
+    const Lt=.46*k, Ls=.44*k, Lu=.29*k, Lf=.27*k;   // Knochenlängen wie in update() und arms()
+    this.limbs={thL:limb(.066*k,legs,pT,Lt),thR:limb(.066*k,legs,pT,Lt),shL:limb((fem?.043:.05)*k,legs,pS,Ls),shR:limb((fem?.043:.05)*k,legs,pS,Ls),
+      uaL:limb((fem?.036:.046)*k,arm,pU,Lu),uaR:limb((fem?.036:.046)*k,arm,pU,Lu),faL:limb((fem?.031:.04)*k,arm,pF,Lf),faR:limb((fem?.031:.04)*k,arm,pF,Lf)};
     this.meshes.push(...Object.values(this.limbs));
     this.j={}; const ball=(n,r,m,sc)=>{for(const s of 'LR'){ this.j[n+s]=add(new THREE.SphereGeometry(r*k,12,10),m); if(sc) this.j[n+s].scale.set(...sc); }};
-    ball('kn',.053,legs); ball('el',fem?.031:.04,arm); ball('so',fem?.045:.058,fem?skin:top);
+    for(const n of ['kn','el']) for(const s of 'LR'){ this.j[n+s]=new THREE.Object3D(); world.add(this.j[n+s]); }   // Knie und Ellbogen: nur noch Gelenkpunkte, die Gliedmaßen schließen rund
+    ball('so',fem?.045:.058,fem?skin:top,[1,1.3,1]);   // Schulter als Deltamuskel, in arms() zur Oberarmrichtung gedreht
     // Hände: Handfläche, vier Finger (leicht gebeugt) und Daumen; sie zeigen in Richtung des Unterarms
     for(const s of 'LR'){ const sg=s==='L'?1:-1, hg=new THREE.Group(); world.add(hg); this.j['ha'+s]=hg;
       const palm=add(new THREE.SphereGeometry(.03*k,12,10),skin,hg); palm.scale.set(.95,1.3,.42); palm.position.y=.032*k;
@@ -380,6 +398,7 @@ class Dancer{
       const r=ik(this.sh[s],h,.29*k,.27*k,bend);
       placeLimb(this.limbs['ua'+s],this.sh[s],r.j); placeLimb(this.limbs['fa'+s],r.j,r.e);
       this.j['el'+s].position.copy(r.j);
+      const ob=r.j.clone().sub(this.sh[s]); if(ob.lengthSq()>1e-8){ ob.normalize(); const so=this.j['so'+s]; so.quaternion.setFromUnitVectors(UP,ob); so.position.copy(this.sh[s]).addScaledVector(ob,.025*k); }
       const hd=this.j['ha'+s], dir=r.e.clone().sub(r.j); if(dir.lengthSq()>1e-8){ dir.normalize(); hd.quaternion.setFromUnitVectors(UP,dir); hd.position.copy(r.e).addScaledVector(dir,-.03*k); } }
   }
 }

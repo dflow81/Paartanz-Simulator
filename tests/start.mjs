@@ -389,6 +389,10 @@ try{
       r[q]={sichtbar:kontakt.flaeche.visible,max,weich}; }
     $('gfx').value=g0; $('gfx').dispatchEvent(new Event('change'));
     return {ok:r.mittel.sichtbar&&r.mittel.max>60&&r.mittel.weich>200&&!r.niedrig.sichtbar,info:JSON.stringify(r)}; })()`);
+  await pruef('Figuren: keine sichtbaren Gelenkkugeln an Knie und Ellbogen, Dreiecke je Tänzer unter 60 000',`(()=>{ const r={};
+    for(const [n,d] of [['Herr',herr],['Dame',dame]]){ const kugeln=['knL','knR','elL','elR'].filter(k=>d.j[k].isMesh&&d.j[k].visible).length;
+      let tri=0; for(const m of d.meshes) if(m.geometry){ const g=m.geometry; tri+=(g.index?g.index.count:g.attributes.position.count)/3; } r[n]=kugeln+' Kugeln, '+Math.round(tri)+' Dreiecke'; r[n+'ok']=kugeln===0&&tri<60000; }
+    return {ok:r.Herrok&&r.Dameok,info:r.Herr+' · '+r.Dame}; })()`);
 }catch(e){ ok=false; console.log('✖ Starttest abgebrochen: '+e.message); }
 finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 for(const f of fehler) console.log('✖ '+f);
