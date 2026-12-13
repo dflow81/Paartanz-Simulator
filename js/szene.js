@@ -159,22 +159,32 @@ function setGfx(q){ gfxQ=q; const hi=q==='hoch', lo=q==='niedrig';
   sun.castShadow=!lo; gloss.visible=glossOn&&hi; kontakt.flaeche.visible=!lo; setAmbience(ambiente);
   scene.traverse(o=>{ if(o.material){ for(const m of [].concat(o.material)) m.needsUpdate=true; } }); groesse(); }
 /* Umgebungsverdeckung (GTAO): nur bei Grafik „hoch“, mit Häkchen, nicht wenn die Automatik sie abgeschaltet hat und nicht bei mehreren Paaren.
-   Dann rendert ein EffectComposer: Szene → GTAO → OutputPass (Tonwerte und Farbraum wie beim direkten Rendern). */
-let aoOn=true, composer=null, gtao=null, composerKaputt=false;
-function aoAktiv(){ return gfxQ==='hoch'&&aoOn&&!composerKaputt&&!(typeof look!=='undefined'&&look.aoAus&&(look.g||'auto')==='auto')&&!(typeof extra!=='undefined'&&extra.some(p=>p.on)); }
-function composerHolen(){
-  if(!composer){ composer=new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene,camera));
-    gtao=new THREE.GTAOPass(scene,camera,innerWidth,innerHeight); gtao.updateGtaoMaterial({samples:16,radius:.25}); gtao.blendIntensity=1; composer.addPass(gtao);
-    composer.addPass(new THREE.OutputPass()); groesse(); }
-  return composer; }
-/* Ein Bild zeichnen: mit Umgebungsverdeckung über den Composer, sonst direkt */
+   Die Szene wird wie sonst direkt gezeichnet (gleiche Farben, gleicher Hintergrund, gleiche Durchsichtigkeit); danach rechnet GTAO nur das
+   Verdeckungsbild aus, und das wird auf das fertige Bild multipliziert – es kann also nur abdunkeln. */
+let aoOn=true, gtao=null, aoZiel=null, aoQuad=null, aoKaputt=false;
+function aoAktiv(){ return gfxQ==='hoch'&&aoOn&&!aoKaputt&&!(typeof look!=='undefined'&&look.aoAus&&(look.g||'auto')==='auto')&&!(typeof extra!=='undefined'&&extra.some(p=>p.on)); }
+function aoHolen(){
+  if(!gtao){ gtao=new THREE.GTAOPass(scene,camera,1,1); gtao.output=THREE.GTAOPass.OUTPUT.Denoise; gtao.updateGtaoMaterial({samples:16,radius:.25});
+    aoZiel=new THREE.WebGLRenderTarget(1,1);
+    aoQuad=new THREE.FullScreenQuad(new THREE.ShaderMaterial({uniforms:{tAO:{value:aoZiel.texture},staerke:{value:1}},
+      vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
+      fragmentShader:'uniform sampler2D tAO; uniform float staerke; varying vec2 vUv; void main(){ gl_FragColor=vec4(vec3(mix(1.,texture2D(tAO,vUv).r,staerke)),1.); }',
+      blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcColorFactor,depthTest:false,depthWrite:false}));   // Bild × Verdeckung
+    groesse(); }
+  return gtao; }
+/* Ein Bild zeichnen: Kontaktschatten, Szene, bei Bedarf Umgebungsverdeckung */
 function zeichne(){
   if(kontakt.flaeche.visible) kontaktSchatten();
-  if(aoAktiv()){ try{ composerHolen().render(); return; }catch(e){ composerKaputt=true; console.warn('Umgebungsverdeckung abgeschaltet: '+e.message); } }
-  renderer.render(scene,camera); }
-/* Fenstergröße oder Pixeldichte geändert: Kamera, Renderer und Composer anpassen */
+  renderer.render(scene,camera);
+  if(!aoAktiv()) return;
+  const su=renderer.shadowMap.autoUpdate, ac=renderer.autoClear;
+  try{ aoHolen(); renderer.shadowMap.autoUpdate=false;   // Schattenkarten sind für dieses Bild schon gerechnet
+    gtao.render(renderer,aoZiel,null); renderer.setRenderTarget(null); renderer.autoClear=false; aoQuad.render(renderer); }
+  catch(e){ aoKaputt=true; console.warn('Umgebungsverdeckung abgeschaltet: '+e.message); }
+  finally{ renderer.shadowMap.autoUpdate=su; renderer.autoClear=ac; renderer.setRenderTarget(null); } }
+/* Fenstergröße oder Pixeldichte geändert: Kamera, Renderer und Umgebungsverdeckung anpassen */
 function groesse(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);
-  if(composer){ composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth,innerHeight); } }
+  if(gtao){ const pr=renderer.getPixelRatio(), w=Math.round(innerWidth*pr), h=Math.round(innerHeight*pr); gtao.setSize(w,h); aoZiel.setSize(w,h); } }
 function setAmbience(a){ ambiente=a; envStaerke(a); const b=a==='ball', z=a==='saal';
   hemi.intensity=b?.26:z?.95:.72; sun.intensity=b?.35:z?1.0:1.3; rim.intensity=b?.3:.55; spot.intensity=b?30:0; spot.visible=b; spot.castShadow=b&&gfxQ==='hoch'; leuchter.visible=spiegel3d.visible=spiegelRahmen.visible=b; if(gfxQ==='niedrig') spiegel3d.visible=false; saal.visible=z;
   floor.material.map=z?texHell:tex; floor.material.needsUpdate=true;

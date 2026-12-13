@@ -397,6 +397,14 @@ try{
   await pruef('Neuer Kopf: kein Comic-Mund (Torus) und keine Kegelnase, alter Kopf bleibt als kopfAlt im Code',`(()=>{ const r={};
     for(const [n,d] of [['Herr',herr],['Dame',dame]]){ const g=[]; d.headG.traverse(o=>{ if(o.isMesh) g.push(o.geometry.type); }); r[n]=g.includes('TorusGeometry')||g.includes('ConeGeometry'); }
     return {ok:!r.Herr&&!r.Dame&&typeof Dancer.prototype.kopfAlt==='function'&&typeof Dancer.prototype.kopfNeu==='function',info:'Comic-Teile Herr '+r.Herr+', Dame '+r.Dame}; })()`);
+  await pruef('Umgebungsverdeckung: macht nichts heller, Hintergrund bleibt gleich, wirkt auch in der Übersicht von außerhalb des Raums',`(()=>{ const g0=$('gfx').value, a0=aoOn, sh=$('show').value;
+    $('gfx').value='hoch'; $('gfx').dispatchEvent(new Event('change')); $('show').value='H'; $('show').dispatchEvent(new Event('change')); overview(); controls.update();
+    const bild=()=>{ zeichne(); const c=document.createElement('canvas'); c.width=160; c.height=100; const x=c.getContext('2d'); x.drawImage(renderer.domElement,0,0,160,100); return x.getImageData(0,0,160,100).data; };
+    aoOn=true; const mit=bild(); aoOn=false; const ohne=bild(); aoOn=a0;
+    let heller=0, dunkler=0, ecke=0; for(let i=0;i<mit.length;i+=4){ const d=(mit[i]+mit[i+1]+mit[i+2])-(ohne[i]+ohne[i+1]+ohne[i+2]); if(d>9) heller++; if(d<-15) dunkler++; }
+    for(let i=0;i<3;i++) ecke=Math.max(ecke,Math.abs(mit[i]-ohne[i]));
+    $('show').value=sh; $('show').dispatchEvent(new Event('change')); $('gfx').value=g0; $('gfx').dispatchEvent(new Event('change'));
+    return {ok:heller<20&&ecke<=2&&dunkler>40,info:'heller: '+heller+' Pixel, dunkler: '+dunkler+' Pixel, Ecke (Hintergrund) Abweichung '+ecke}; })()`);
 }catch(e){ ok=false; console.log('✖ Starttest abgebrochen: '+e.message); }
 finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 for(const f of fehler) console.log('✖ '+f);
