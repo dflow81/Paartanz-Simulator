@@ -1,5 +1,5 @@
 /* Bildschirmfotos für Grafikvergleiche: öffnet tanzsimulator.html in Chromium ohne Fenster, hält den Discofox-Kurs an einer festen Stelle an
-   und speichert je Einstellung ein Bild (Grafikstufe, Ambiente, Nahaufnahmen, durchsichtig, gespiegelt).
+   und speichert je Einstellung ein Bild (Grafikstufe, Ambiente, Nahaufnahmen von Herr und Dame, durchsichtig, gespiegelt).
    Aufruf:  node --experimental-websocket tests/bild.mjs <zielordner>      (Node 20; ab Node 22 ohne die Option)
             NUR="gesicht|fuesse" node --experimental-websocket tests/bild.mjs <zielordner>   nimmt nur passende Bilder auf
    BILD_JS="…" führt vor jeder Aufnahme zusätzlichen Code in der Seite aus (zum Untersuchen, z. B. eine Fläche einfärben).
@@ -23,6 +23,7 @@ const AUFNAHMEN=[
   {name:'paar-ball',gfx:'hoch',amb:'ball',k:2.6,h:1.5,ziel:'paar'},
   {name:'paar-saal',gfx:'hoch',amb:'saal',k:2.6,h:1.5,ziel:'paar'},
   {name:'nah-gesicht',gfx:'hoch',amb:'schule',k:.7,h:0,ziel:'kopf'},
+  {name:'nah-dame',gfx:'hoch',amb:'schule',k:.7,h:0,ziel:'kopfD'},
   {name:'nah-fuesse',gfx:'hoch',amb:'schule',k:1.2,h:.4,ziel:'boden',schraeg:.8},
   {name:'geist',gfx:'hoch',amb:'schule',k:2.6,h:1.5,ziel:'paar',show:'H'},
   {name:'spiegel',gfx:'hoch',amb:'schule',k:2.6,h:1.5,ziel:'paar',mirror:true},
@@ -53,6 +54,7 @@ try{
         const c=herr.P.clone().add(dame.P).multiplyScalar(.5), fw=herr.fw.clone();
         let pos, tgt;
         if(${JSON.stringify(a.ziel)}==='kopf'){ tgt=herr.headPos.clone().add(new THREE.Vector3(0,.08,0)); pos=tgt.clone().addScaledVector(fw,${a.k}).add(new THREE.Vector3(.15,0,0)); }
+        else if(${JSON.stringify(a.ziel)}==='kopfD'){ tgt=dame.headPos.clone().add(new THREE.Vector3(0,.08,0)); pos=tgt.clone().addScaledVector(dame.fw,${a.k}*.6).addScaledVector(dame.left,${a.k}*.75); }   // schräg seitlich, der Herr steht direkt vor ihr
         else if(${JSON.stringify(a.ziel)}==='boden'){ tgt=c.clone().setY(.08); const sw=new THREE.Vector3(fw.z,0,-fw.x); pos=tgt.clone().addScaledVector(sw,${a.k}).addScaledVector(fw,${a.schraeg||0}); pos.y=${a.h}; }
         else { tgt=c.clone().setY(1.0); const sw=new THREE.Vector3(fw.z,0,-fw.x); pos=c.clone().addScaledVector(sw,${a.k}); pos.y=${a.h}; }
         camera.position.copy(mxv(pos)); controls.target.copy(mxv(tgt)); controls.update();

@@ -394,6 +394,9 @@ try{
     for(const [n,d] of [['Herr',herr],['Dame',dame]]){ const kugeln=['knL','knR','elL','elR'].filter(k=>d.j[k].isMesh&&d.j[k].visible).length;
       let tri=0; for(const m of d.meshes) if(m.geometry){ const g=m.geometry; tri+=(g.index?g.index.count:g.attributes.position.count)/3; } r[n]=kugeln+' Kugeln, '+Math.round(tri)+' Dreiecke'; r[n+'ok']=kugeln===0&&tri<60000; }
     return {ok:r.Herrok&&r.Dameok,info:r.Herr+' · '+r.Dame}; })()`);
+  await pruef('Neuer Kopf: kein Comic-Mund (Torus) und keine Kegelnase, alter Kopf bleibt als kopfAlt im Code',`(()=>{ const r={};
+    for(const [n,d] of [['Herr',herr],['Dame',dame]]){ const g=[]; d.headG.traverse(o=>{ if(o.isMesh) g.push(o.geometry.type); }); r[n]=g.includes('TorusGeometry')||g.includes('ConeGeometry'); }
+    return {ok:!r.Herr&&!r.Dame&&typeof Dancer.prototype.kopfAlt==='function'&&typeof Dancer.prototype.kopfNeu==='function',info:'Comic-Teile Herr '+r.Herr+', Dame '+r.Dame}; })()`);
 }catch(e){ ok=false; console.log('✖ Starttest abgebrochen: '+e.message); }
 finally{ try{ ws&&ws.close(); }catch(e){} ch.kill(); await sleep(800); fs.rmSync(profil,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 for(const f of fehler) console.log('✖ '+f);

@@ -227,7 +227,8 @@ class Dancer{
       if(geo.boundingSphere.radius<.03){ m.castShadow=false; m.userData.klein=true; } return m; };   // Kleinteile (Augen, Knöpfe, Schmuck) werfen keinen Schatten: spart Rechenzeit
     const dark=new THREE.Color(color).multiplyScalar(.28);
     // Herr: Anzug (Jackett in seiner Farbe, dunkle Hose, weißes Hemd). Dame: Kleid in ihrer Farbe, Arme und Beine frei.
-    const top=this.topM=stoff(color,fem?.42:.78), skin=M(0xeebf9c,.58), legs=fem?skin:(this.legM=M(dark,.85)), shoe=M(fem?0x7a1630:0x101014,.25), hair=M(fem?0x5a3418:0x2a1f16,.85), white=M(0xf4f4f0,.6), eye=M(0x1c1c22,.4);
+    const top=this.topM=stoff(color,fem?.42:.78), skin=this.skinM=envMat(new THREE.MeshPhysicalMaterial({color:0xe9b996,roughness:.62,sheen:.35,sheenRoughness:.8,sheenColor:new THREE.Color(0xffdccb),envMap:ENV,envMapIntensity:.45})), legs=fem?skin:(this.legM=M(dark,.85)), shoe=M(fem?0x7a1630:0x101014,.25), hair=M(fem?0x5a3418:0x2a1f16,.85), white=M(0xf4f4f0,.6), eye=M(0x1c1c22,.4);
+    this.mats.push(skin);   // Haut wird wie alle anderen Materialien im Durchsichtig-Modus umgeschaltet
     this.P=new V3(); this.sh={L:new V3(),R:new V3()}; this.headPos=new V3(); this.fw=new V3(0,0,1); this.left=new V3(1,0,0);
     this.hipG=new THREE.Group(); this.chestG=new THREE.Group(); this.headG=new THREE.Group(); world.add(this.hipG,this.chestG);
     // Becken
@@ -255,24 +256,8 @@ class Dancer{
     // Hals, Kopf, Gesicht, Haare
     add(new THREE.CylinderGeometry(.04*k,.046*k,.1*k,12),skin,this.chestG).position.y=.47*k;
     this.chestG.add(this.headG); this.headG.position.y=.5*k;
-    const head=add(new THREE.SphereGeometry(.1*k,24,20),skin,this.headG); head.position.y=.1*k; head.scale.set(.9,1.08,.98);
-    const nose=add(new THREE.ConeGeometry(.013,.034,8),skin,this.headG); nose.position.set(0,.09*k,.1*k); nose.rotation.x=Math.PI/2;
-    const lip=M(fem?0xb5263c:0xa5665a,.45), iris=M(fem?0x3d2a1c:0x2c3a4a,.3);
-    for(const sg of [1,-1]){ const w=add(new THREE.SphereGeometry(.0155*k,12,10),white,this.headG); w.position.set(.034*k*sg,.118*k,.079*k); w.scale.set(1.15,.72,.8);
-      add(new THREE.SphereGeometry(.0078*k,10,8),iris,this.headG).position.set(.034*k*sg,.118*k,.0895*k);
-      add(new THREE.SphereGeometry(.0038*k,8,6),eye,this.headG).position.set(.034*k*sg,.118*k,.0955*k);
-      const br=add(new THREE.BoxGeometry(.03*k,.0055*k,.006),hair,this.headG); br.position.set(.035*k*sg,.146*k,.087*k); br.rotation.set(0,sg*.3,sg*.03);   // gehoben und geschwungen: freundlicher Blick
-      if(fem){ const li=add(new THREE.BoxGeometry(.03*k,.003,.004),eye,this.headG); li.position.set(.035*k*sg,.127*k,.089*k); li.rotation.y=sg*.3; }               // Lidstrich
-      const ear=add(new THREE.SphereGeometry(.022*k,10,8),skin,this.headG); ear.position.set(.088*k*sg,.105*k,-.005); ear.scale.set(.4,1,.7);
-      if(fem) add(new THREE.SphereGeometry(.008*k,8,6),this.gold,this.headG).position.set(.091*k*sg,.078*k,-.003); }                                              // Ohrring
-    // Lächeln: Mund als nach oben offener Bogen mit etwas Zahnweiß
-    const bog=Math.PI*.62, mouth=add(new THREE.TorusGeometry(.03*k,(fem?.0062:.005)*k,6,14,bog),lip,this.headG); mouth.rotation.z=-Math.PI/2-bog/2; mouth.position.set(0,.079*k,.084*k); mouth.scale.set(1,1,.9);
-    const zahn=add(new THREE.SphereGeometry(.012*k,10,8),white,this.headG); zahn.position.set(0,.0555*k,.088*k); zahn.scale.set(1.5,.42,.35);
-    const chin=add(new THREE.SphereGeometry(.04*k,12,10),skin,this.headG); chin.position.set(0,.03*k,.036*k); chin.scale.set(1.1,.75,.95);
-    if(!fem){ const hb=add(new THREE.SphereGeometry(.094*k,16,12),hair,this.headG); hb.position.set(0,.105*k,-.022*k); hb.scale.set(.94,.98,.92); }               // Haare am Hinterkopf
-    const hr=add(new THREE.SphereGeometry(.106*k,22,14,0,Math.PI*2,0,Math.PI*.46),hair,this.headG); hr.position.y=.105*k; hr.rotation.x=-.5; hr.scale.set(.93,1.06,1);
-    if(fem){ add(new THREE.SphereGeometry(.052*k,14,10),hair,this.headG).position.set(0,.19*k,-.085*k);   // Dutt
-      const back=add(new THREE.SphereGeometry(.09*k,16,12),hair,this.headG); back.position.set(0,.08*k,-.035*k); back.scale.set(.98,1.05,.9); }
+    const h={add,M,skin,hair,white,eye,fem,k};
+    this.kopfNeu(h);   // der alte Comic-Kopf (kopfAlt) bleibt bis zur Abnahme des neuen Gesichts im Code
     // Gliedmaßen und Gelenke
     const arm=fem?skin:top;
     const pT=fem?SHAPE.thigh:SHAPE.hose, pS=fem?SHAPE.calf:SHAPE.hose2, pU=fem?SHAPE.upper:SHAPE.aermel, pF=fem?SHAPE.fore:SHAPE.aermel2;
@@ -318,6 +303,67 @@ class Dancer{
       this.feet[s]=g; }
     for(const m of this.meshes) m.layers.enable(KONTAKT_LAYER);   // für die Kontaktschatten
     this.outfit=fem?'auto':'anzug'; this.reset();
+  }
+  /* Bisheriger Kopf (Comic-Gesicht mit Lächeln): bleibt, bis das neue Gesicht abgenommen ist. h = {add, M, skin, hair, white, eye, fem, k} */
+  kopfAlt(h){ const {add,M,skin,hair,white,eye,fem,k}=h;
+    const head=add(new THREE.SphereGeometry(.1*k,24,20),skin,this.headG); head.position.y=.1*k; head.scale.set(.9,1.08,.98);
+    const nose=add(new THREE.ConeGeometry(.013,.034,8),skin,this.headG); nose.position.set(0,.09*k,.1*k); nose.rotation.x=Math.PI/2;
+    const lip=M(fem?0xb5263c:0xa5665a,.45), iris=M(fem?0x3d2a1c:0x2c3a4a,.3);
+    for(const sg of [1,-1]){ const w=add(new THREE.SphereGeometry(.0155*k,12,10),white,this.headG); w.position.set(.034*k*sg,.118*k,.079*k); w.scale.set(1.15,.72,.8);
+      add(new THREE.SphereGeometry(.0078*k,10,8),iris,this.headG).position.set(.034*k*sg,.118*k,.0895*k);
+      add(new THREE.SphereGeometry(.0038*k,8,6),eye,this.headG).position.set(.034*k*sg,.118*k,.0955*k);
+      const br=add(new THREE.BoxGeometry(.03*k,.0055*k,.006),hair,this.headG); br.position.set(.035*k*sg,.146*k,.087*k); br.rotation.set(0,sg*.3,sg*.03);   // gehoben und geschwungen: freundlicher Blick
+      if(fem){ const li=add(new THREE.BoxGeometry(.03*k,.003,.004),eye,this.headG); li.position.set(.035*k*sg,.127*k,.089*k); li.rotation.y=sg*.3; }               // Lidstrich
+      const ear=add(new THREE.SphereGeometry(.022*k,10,8),skin,this.headG); ear.position.set(.088*k*sg,.105*k,-.005); ear.scale.set(.4,1,.7);
+      if(fem) add(new THREE.SphereGeometry(.008*k,8,6),this.gold,this.headG).position.set(.091*k*sg,.078*k,-.003); }                                              // Ohrring
+    // Lächeln: Mund als nach oben offener Bogen mit etwas Zahnweiß
+    const bog=Math.PI*.62, mouth=add(new THREE.TorusGeometry(.03*k,(fem?.0062:.005)*k,6,14,bog),lip,this.headG); mouth.rotation.z=-Math.PI/2-bog/2; mouth.position.set(0,.079*k,.084*k); mouth.scale.set(1,1,.9);
+    const zahn=add(new THREE.SphereGeometry(.012*k,10,8),white,this.headG); zahn.position.set(0,.0555*k,.088*k); zahn.scale.set(1.5,.42,.35);
+    const chin=add(new THREE.SphereGeometry(.04*k,12,10),skin,this.headG); chin.position.set(0,.03*k,.036*k); chin.scale.set(1.1,.75,.95);
+    if(!fem){ const hb=add(new THREE.SphereGeometry(.094*k,16,12),hair,this.headG); hb.position.set(0,.105*k,-.022*k); hb.scale.set(.94,.98,.92); }               // Haare am Hinterkopf
+    const hr=add(new THREE.SphereGeometry(.106*k,22,14,0,Math.PI*2,0,Math.PI*.46),hair,this.headG); hr.position.y=.105*k; hr.rotation.x=-.5; hr.scale.set(.93,1.06,1);
+    if(fem){ add(new THREE.SphereGeometry(.052*k,14,10),hair,this.headG).position.set(0,.19*k,-.085*k);   // Dutt
+      const back=add(new THREE.SphereGeometry(.09*k,16,12),hair,this.headG); back.position.set(0,.08*k,-.035*k); back.scale.set(.98,1.05,.9); }
+  }
+  /* Neuer Kopf: ruhiger, realistischer, bewusst schlicht. Kopfform aus einer verformten Kugel (Kiefer, Wangen, Augenhöhlen, Hinterkopf),
+     modellierte Nase, geschlossene Lippen, Augen mit Oberlid, geschwungene Brauen, vollere Haare. */
+  kopfNeu(h){ const {add,M,skin,hair,white,eye,fem,k}=h, R=.1*k, gs=(v,m,b)=>Math.exp(-(((v-m)/b)**2));
+    const rot=this.skinRot=M(fem?0xe2a491:0xdc9f86,.6);   // leicht gerötet: Ohren, Nasenspitze
+    const kg=new THREE.SphereGeometry(R,40,30), p=kg.attributes.position;
+    for(let i=0;i<p.count;i++){ let x=p.getX(i)/R, y=p.getY(i)/R, z=p.getZ(i)/R;
+      if(y<0) x*=1-.2*Math.pow(-y,1.4);                                            // Kiefer schmaler
+      if(y<-.55&&z>0) z+=.06*(-y-.55);                                              // Kinn
+      x*=1+.04*gs(y,-.05,.2)*Math.max(0,z);                                         // Wangenknochen
+      z-=.07*Math.max(0,z)*gs(Math.abs(x),.34,.13)*gs(y,.14,.12);                  // Augenhöhlen
+      if(z<0&&y>-.2) z*=1.05;                                                      // Hinterkopf voller
+      p.setXYZ(i,x*R,y*R,z*R); }
+    kg.computeVertexNormals();
+    const kopf=add(kg,skin,this.headG); kopf.position.y=.1*k; kopf.scale.set(.88,1.1,.98);
+    // Nase: Rücken und Spitze mit Nasenflügeln
+    const nr=add(new THREE.SphereGeometry(.0095*k,14,10),skin,this.headG); nr.position.set(0,.097*k,.094*k); nr.scale.set(.85,2.3,.9); nr.rotation.x=-.28;
+    add(new THREE.SphereGeometry(.0085*k,12,10),rot,this.headG).position.set(0,.079*k,.1*k);
+    for(const sg of [1,-1]) add(new THREE.SphereGeometry(.006*k,10,8),skin,this.headG).position.set(sg*.0085*k,.076*k,.095*k);
+    // Lippen: geschlossen, entspannt
+    const lipM=M(fem?0xb5505e:0xb57f73,.5);
+    const ol=add(new THREE.SphereGeometry(.018*k,16,10),lipM,this.headG); ol.position.set(0,.057*k,.085*k); ol.scale.set(1.1,.26,.3);
+    const ul=add(new THREE.SphereGeometry(.016*k,16,10),lipM,this.headG); ul.position.set(0,.05*k,.083*k); ul.scale.set(1.05,.3,.32);
+    // Augen mit Oberlid, Brauen als geschwungene Röhren, Ohren
+    const iris=M(fem?0x4a3322:0x3a4a5a,.3);
+    for(const sg of [1,-1]){ const ex=.034*k*sg, ey=.112*k, ez=.08*k;
+      const w=add(new THREE.SphereGeometry(.0145*k,14,10),white,this.headG); w.position.set(ex,ey,ez); w.scale.set(1.05,.8,.7);
+      add(new THREE.SphereGeometry(.0072*k,12,8),iris,this.headG).position.set(ex,ey,ez+.0092*k);
+      add(new THREE.SphereGeometry(.0036*k,8,6),eye,this.headG).position.set(ex,ey,ez+.0118*k);
+      const lid=add(new THREE.SphereGeometry(.0158*k,14,8,0,Math.PI*2,0,Math.PI*.42),fem?M(0x9c6f63,.55):skin,this.headG); lid.position.set(ex,ey+.001*k,ez); lid.scale.set(1.05,.85,.76); lid.rotation.x=.35;
+      const bc=new THREE.QuadraticBezierCurve3(new THREE.Vector3(sg*.014*k,.135*k,.091*k),new THREE.Vector3(sg*.036*k,.146*k,.093*k),new THREE.Vector3(sg*.056*k,.133*k,.078*k));
+      add(new THREE.TubeGeometry(bc,10,(fem?.0022:.0032)*k,5,false),hair,this.headG);
+      const ear=add(new THREE.SphereGeometry(.022*k,12,10),rot,this.headG); ear.position.set(.086*k*sg,.1*k,-.004*k); ear.scale.set(.35,1,.68); ear.rotation.y=sg*.25;
+      if(fem) add(new THREE.SphereGeometry(.007*k,8,6),this.gold,this.headG).position.set(.089*k*sg,.074*k,-.002*k); }   // Ohrring
+    // Haare
+    const kappe=add(new THREE.SphereGeometry(.108*k,32,18,0,Math.PI*2,0,Math.PI*.52),hair,this.headG); kappe.position.set(0,.107*k,-.006*k); kappe.rotation.x=fem?-.62:-.42; kappe.scale.set(.92,1.04,1.02);   // Dame: Haar aus der Stirn gekämmt
+    const nacken=add(new THREE.SphereGeometry(.097*k,24,16),hair,this.headG); nacken.position.set(0,(fem?.085:.1)*k,-.03*k); nacken.scale.set(.94,fem?1.05:.95,.9);
+    if(fem){ add(new THREE.SphereGeometry(.05*k,18,12),hair,this.headG).position.set(0,.18*k,-.098*k);                     // Dutt
+      const d2=add(new THREE.SphereGeometry(.042*k,16,12),hair,this.headG); d2.position.set(0,.205*k,-.075*k); d2.scale.set(1.1,.8,1); }
+    else { const tolle=add(new THREE.SphereGeometry(.07*k,20,12),hair,this.headG); tolle.position.set(-.008*k,.165*k,.012*k); tolle.scale.set(1.2,.6,1.1); tolle.rotation.z=.1; }   // etwas Volumen oben, Scheitel angedeutet
   }
   /* Tänzer fast durchsichtig zeigen (damit man den Partner allein sieht) */
   setGhost(on){ for(const m of this.mats){ m.transparent=on; m.opacity=on?.12:1; m.depthWrite=!on; m.needsUpdate=true; } for(const m of this.meshes){ m.castShadow=!on&&!m.userData.klein; if(on) m.layers.disable(KONTAKT_LAYER); else m.layers.enable(KONTAKT_LAYER); } }
