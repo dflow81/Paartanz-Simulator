@@ -135,7 +135,7 @@ Sie enthält die Figuren der Stufen Einsteiger und Bronze, Grundschritte zuerst:
 
 ## Lizenz
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). three.js im Ordner `lib/` hat eine eigene MIT-Lizenz (`lib/LICENSE-three.txt`).
+Der Code steht unter der [MIT-Lizenz](LICENSE). three.js und die verpackten three.js-Bausteine im Ordner `lib/` haben eine eigene MIT-Lizenz (`lib/LICENSE-three.txt`). Das Umgebungslicht (`lib/umgebung.js`) ist das HDRI [„Photo Studio Loft Hall“ von Poly Haven](https://polyhaven.com/a/photo_studio_loft_hall) unter CC0 (gemeinfrei).
 
 Die Schrittfolgen der Figuren sind eigene Umsetzungen. Bei Figuren mit Quelle steht der Link in der App (Karte „Zur Figur“) und im [Figurenkatalog](docs/figurenkatalog.md). Die Beschreibungen sind eigene Texte und keine Übersetzungen der Quellen.
 

@@ -19,7 +19,9 @@ Der Simulator ist eine statische Webseite ohne Build-Schritt. Alle Skripte sind 
 | `js/engine.js` | Schrittsimulation von Herr und Dame, Raumlenkung | nein |
 | `js/figurdaten.js` | `figMeta`, `uebergang`, `schleifePruefen`, `folgePruefen`, `folgeErzeugen`, `folgeFuerStufe` | nein |
 | `js/technik.js` | `technikVon`, `ausrichtung`, `lehrerDaten`, `qualitaetFigur`, `qualitaetAlle` | nein |
-| `js/szene.js` | 3D-Szene und Tänzer | ja |
+| `lib/three.js`, `lib/*.js` | three.js r160 und verpackte Bausteine (siehe „Grafik“) | ja |
+| `lib/umgebung.js` | eingebettetes HDRI (`UMGEBUNG_HDR`, base64) | nein |
+| `js/szene.js` | 3D-Szene und Tänzer, Umgebung (`ENV`), Umgebungsverdeckung (`zeichne`, `aoAktiv`), Kontaktschatten (`kontakt`) | ja |
 | `js/app.js` | Wiedergabe, Menüs, Editoren, Musik | ja |
 | `js/lernen.js` | Lernmodus in fünf Stufen, Einstieg für Anfänger | ja |
 | `js/anschluss.js` | Anschluss-Trainer („⇄“ im Ablauf) | ja |
@@ -94,14 +96,25 @@ Die Ergebnisse sind Näherungen. Für Figuren mit Quelle stehen Fußarbeit und S
 ## Prüfen und Dokumentation erzeugen
 
 ```
-node tests/test.js     # Daten, Übergänge, Generator, Technik, Qualität
-node tests/start.mjs   # Seite in Chromium ohne Fenster bedienen (per file://): Lernablauf, Speichern, Folgen abspielen, Takt und Schleife
+node tests/test.js     # Daten, Übergänge, Generator, Technik, Qualität, Grafik-Bausteine und HDRI
+node tests/start.mjs   # Seite in Chromium ohne Fenster bedienen (per file://): Lernablauf, Speichern, Folgen abspielen, Takt und Schleife, Grafik
                        # NUR="Speichern|Lernmodus" node tests/start.mjs  führt nur passende Prüfungen aus
 node tests/offline.mjs # Offline-Update mit Service Worker: unterbrochenes und erfolgreiches Update, Offline-Neustart
+node tests/bild.mjs <ordner>   # Bildschirmfotos für Grafikvergleiche (Paar je Grafikstufe, Ballsaal, Saal, Gesichter, Füße, durchsichtig, gespiegelt)
 node tests/doku.js     # Kataloge unter docs/ neu erzeugen
 ```
 
-Vor jedem Hochladen die `?v=`-Nummer in `tanzsimulator.html` erhöhen.
+Die Browser-Tests (`start.mjs`, `offline.mjs`, `bild.mjs`) brauchen Chromium (`/usr/bin/chromium`). Unter Node 20 mit `node --experimental-websocket tests/….mjs` starten, ab Node 22 ohne die Option.
+
+Vor jedem Hochladen die `?v=`-Nummer in `tanzsimulator.html` und `pruefliste.html` erhöhen.
+
+## Grafik
+
+- **Bausteine:** three.js r160 hat Lader und Nachbearbeitung nur als ES-Module. Sie liegen verpackt als normale Skripte in `lib/` (`RGBELoader`, `Pass`, `EffectComposer`, `RenderPass`, `ShaderPass`, `MaskPass`, `OutputPass`, `GTAOPass` mit Shadern, `SimplexNoise`, Weichzeichner). Neu verpacken: `node tests/verpacke.js <quelle.js> <Name> > lib/<Name>.js`. Eigene Änderungen sind mit `// geändert:` markiert (in `GTAOPass.js`: durchsichtige Objekte erzeugen keine Verdeckung, Normalen beidseitig).
+- **Umgebung:** `lib/umgebung.js` enthält das HDRI „photo_studio_loft_hall“ von Poly Haven (CC0) als base64, damit es auch per Doppelklick (`file://`) ohne Nachladen da ist. Neu erzeugen: `node tests/hdri.js <datei.hdr> [name]`. `ENV` wird daraus gebaut; ohne die Datei gibt es einen gebauten Ersatzraum. Die Stärke je Ambiente steht in `ENV_FAKTOR`.
+- **Umgebungsverdeckung (GTAO):** nur bei Grafik „hoch“, mit Häkchen „Umgebungsverdeckung“ (`look.ao`) und nur bei einem Paar. Gezeichnet wird immer über `zeichne()`. Die Automatik schaltet bei zu niedriger Bildrate zuerst nur die Verdeckung ab (`look.aoAus`), erst danach eine Stufe herunter.
+- **Kontaktschatten:** eine Kamera unter dem Parkett zeichnet die Tänzer (Layer `KONTAKT_LAYER`) als nach oben auslaufende Tiefe und zeichnet das Bild weich (`kontaktSchatten()`), bei „hoch“ und „mittel“.
+- **Tänzer:** Gliedmaßen schließen an den Gelenken rund (`limb` mit fester Knochenlänge), die Schulter ist ein Deltamuskel, der Rumpf ist geformt (`formRumpf`). Der Kopf kommt aus `kopfNeu`; der frühere Comic-Kopf steht noch als `kopfAlt` im Code, bis das neue Gesicht abgenommen ist.
 
 ## Offline-Speicher
 

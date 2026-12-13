@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## 2026-12-13: Grafik realistischer
+
+- **Umgebungslicht aus einem HDRI** (Poly Haven, CC0): weicheres Licht und echte Spiegelungen auf Tänzern und Parkett. Es ist eingebettet und funktioniert deshalb auch per Doppelklick. Im Ballsaal stark gedämpft, damit die Scheinwerferstimmung bleibt.
+- **Umgebungsverdeckung (GTAO)** bei Grafik „hoch“: weiche Schatten in Ecken, unter den Armen und zwischen den Körpern. Eigenes Häkchen. Die Automatik schaltet bei zu niedriger Bildrate zuerst nur sie ab.
+- **Weiche Kontaktschatten** unter den Tänzern (Grafik „hoch“ und „mittel“): die Füße stehen sichtbar auf dem Boden.
+- **Tänzer:** fließende Gelenke statt Kugeln, Deltamuskel an der Schulter, geformter Rumpf, weichere Haut, ein ruhigeres Gesicht statt des Comic-Lächelns, vollere Haare. Der Rock ist oben etwas weiter, damit das Bein nicht mehr durchsticht.
+- **Werkzeuge:** `tests/bild.mjs` (Bildschirmfotos zum Vergleichen), `tests/verpacke.js` (three.js-Module als normale Skripte), `tests/hdri.js` (HDRI einbetten). Neue Prüfungen für Bausteine, HDRI, Videoclip mit Verdeckung, Automatik, Kontaktschatten, Gelenke und Kopf. Die Prüfung „Einwickeln“ misst jetzt an einer festen Stelle.
+
 ## 2026-12-11: Prüfliste für den Tanzlehrer, Prüfstatus, Lizenz
 
 - **Prüfliste** (`pruefliste.html`): die Figuren der neun Kerntänze (Discofox, Langsamer Walzer, Wiener Walzer, Foxtrott, Cha-Cha-Cha, Rumba, Jive, Tango, Slowfox) bis Bronze zum Ausdrucken, insgesamt 145. Je Figur Schrittdiagramm, Schritte von Herr und Dame, internationaler Name, Stufe, Zählung, Prüfcode und Kästchen zum Ankreuzen. Öffnet per Doppelklick, `?tanz=Rumba` zeigt einen Tanz.
